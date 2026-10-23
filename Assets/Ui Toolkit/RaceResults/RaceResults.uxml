@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/Ui%20Toolkit/RaceResults/RaceResults.uss" />
+    <ui:Template name="Scrims" src="project://database/Assets/Ui%20Toolkit/Common/Components/Scrims.uxml" />
+
+    <ui:VisualElement name="root" class="screen res--intro accent-amber" picking-mode="Position">
+        <ui:Instance template="Scrims" class="layer" picking-mode="Ignore" />
+        <ui:VisualElement class="rr-cine" picking-mode="Ignore">
+            <ui:VisualElement class="rr-shaft rr-shaft--a" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-shaft rr-shaft--b" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-shaft rr-shaft--c" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--b1" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--b2" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--b3" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--b4" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--t1" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--t2" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--t3" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--l1" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--l2" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--l3" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--l4" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--r1" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--r2" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--r3" picking-mode="Ignore" />
+            <ui:VisualElement class="rr-vig rr-vig--r4" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="hud" class="layer hud" picking-mode="Ignore">
+
+            <!-- TOP -->
+            <ui:VisualElement class="rr-top" picking-mode="Ignore">
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:Label class="eyebrow eyebrow--accent only-ranked" text="RACE COMPLETE  /  RANKED" picking-mode="Ignore" />
+                    <ui:Label class="eyebrow eyebrow--accent only-unranked" text="RACE COMPLETE  /  UNRANKED" picking-mode="Ignore" />
+                    <ui:Label class="rr-title" text="SOLAR RIDGE" name="res-map" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="rr-top__tags" picking-mode="Ignore">
+                    <ui:Label class="tag tag--sale only-ranked" text="RANKED" picking-mode="Ignore" />
+                    <ui:Label class="tag" text="AURELIA" picking-mode="Ignore" /><ui:Label class="tag" text="3 LAPS" picking-mode="Ignore" /><ui:Label class="tag" text="8 RACERS" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- BODY -->
+            <ui:VisualElement class="rr-body" picking-mode="Ignore">
+                <ui:VisualElement class="rr-hero rr-in rr-in--hero" picking-mode="Ignore">
+                    <ui:Label class="eyebrow" text="YOUR RESULT" picking-mode="Ignore" />
+                    <ui:VisualElement class="rr-pos" picking-mode="Ignore"><ui:Label class="rr-pos__num" text="1" name="res-pos" picking-mode="Ignore" /><ui:Label class="rr-pos__suf" text="ST" name="res-suffix" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:Label class="rr-headline" text="VICTORY" name="res-headline" picking-mode="Ignore" />
+                    <ui:Label class="rr-sub" text="FINISHED IN 05:42.318  /  OUT OF 8 RACERS" name="res-sub" picking-mode="Ignore" />
+                    <ui:VisualElement class="rr-stats" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-stat" picking-mode="Ignore">
+                            <ui:VisualElement class="rr-stat__top" picking-mode="Ignore"><ui:Label class="rr-stat__label" text="BEST LAP" picking-mode="Ignore" /><ui:Label class="tag tag--accent" text="PERSONAL BEST" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="rr-stat__val" text="1:42.318" name="res-bestlap" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="rr-stat rr-stat--r" picking-mode="Ignore">
+                            <ui:VisualElement class="rr-stat__top" picking-mode="Ignore"><ui:Label class="rr-stat__label" text="TOP SPEED" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="rr-stat__val" text="388 KM/H" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="rr-stat" picking-mode="Ignore">
+                            <ui:VisualElement class="rr-stat__top" picking-mode="Ignore"><ui:Label class="rr-stat__label" text="DRIFT SCORE" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="rr-stat__val" text="184,200" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="rr-stat rr-stat--r" picking-mode="Ignore">
+                            <ui:VisualElement class="rr-stat__top" picking-mode="Ignore"><ui:Label class="rr-stat__label" text="OVERTAKES" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="rr-stat__val" text="5" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="rr-center" picking-mode="Ignore">
+                    <ui:VisualElement name="promo" class="rr-promo rr-promo--hidden accent-magenta" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-promo__band" picking-mode="Ignore">
+                            <ui:Label class="eyebrow eyebrow--accent" text="RANK UP" picking-mode="Ignore" />
+                            <ui:Label class="rr-promo__title" text="PLATINUM I" name="promo-title" picking-mode="Ignore" />
+                            <ui:Label class="rr-promo__sub" text="YOU REACHED A NEW RANK" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="rr-table rr-in rr-in--table accent-amber" picking-mode="Ignore">
+                    <ui:VisualElement class="rr-table__head" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="STANDINGS" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="rr-table__count" text="8 RACERS" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="rr-cols" picking-mode="Ignore">
+                        <ui:VisualElement style="width: 70px;" picking-mode="Ignore" />
+                        <ui:Label class="rr-cols__lbl" text="RACER" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:Label class="rr-cols__lbl" style="width: 110px; -unity-text-align: middle-right;" text="TIME" picking-mode="Ignore" />
+                        <ui:Label class="rr-cols__lbl only-ranked" style="width: 74px; margin-left: 12px; -unity-text-align: middle-right;" text="RP" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row rr-row--me" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos pos--1" text="1" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a1" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="NOVA_RUNNER" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="KAI NOVA  /  ZEPHYR GT-X" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="05:42.318" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--up" text="+27" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos pos--2" text="2" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a2" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="VANTA_Q" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="MIRA VOSS  /  OBSIDIAN KING" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+1.204" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--up" text="+18" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos pos--3" text="3" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a3" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="DRIFT_GHOST" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="DAX OROZCO  /  HELIX 88" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+2.880" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--up" text="+11" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos" text="4" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a5" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="JUNO_P" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="JUNO PARK  /  NOMAD LX" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+4.015" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--up" text="+4" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos" text="5" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a4" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="ZERO_7" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="ZERO  /  VOLT R" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+6.730" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--down" text="-3" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos" text="6" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a1" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="LYRA_Q" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="LYRA QUINN  /  ARC 9" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+9.112" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--down" text="-8" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos" text="7" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a2" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="MIRA_V" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="MIRA VOSS  /  OBSIDIAN KING" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="+12.440" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--down" text="-12" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-row rr-row--dnf" picking-mode="Ignore">
+                        <ui:Label class="rr-row__pos" text="8" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__av art-a3" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-row__text" picking-mode="Ignore"><ui:Label class="rr-row__name" text="KAI_PRIME" picking-mode="Ignore" /><ui:Label class="rr-row__car" text="KAI NOVA  /  ZEPHYR GT-X" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-row__time" text="DNF" picking-mode="Ignore" />
+                        <ui:Label class="rr-row__rp only-ranked rr-rp--down" text="-18" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- BOTTOM -->
+            <ui:VisualElement class="rr-bottom rr-in rr-in--bottom" picking-mode="Ignore">
+                <ui:VisualElement class="rr-rewards" picking-mode="Ignore">
+                    <ui:VisualElement class="rr-card  accent-cyan" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-card__top" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="EXPERIENCE" picking-mode="Ignore" /><ui:Label class="tag tag--accent" text="LEVEL UP" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-card__val " text="+1,240 XP" picking-mode="Ignore" />
+                        <ui:Label class="rr-card__sub" text="LEVEL 27  >  28" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-bar" picking-mode="Ignore"><ui:VisualElement class="rr-bar__old" style="width: 62%;" picking-mode="Ignore" /><ui:VisualElement class="rr-bar__new" style="left: 62%; width: 38%;" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-card  accent-amber" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-card__top" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="CREDITS" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-card__val " text="+3,600" picking-mode="Ignore" />
+                        <ui:Label class="rr-card__sub" text="WIN BONUS +1,000" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-bar" picking-mode="Ignore"><ui:VisualElement class="rr-bar__old" style="width: 100%;" picking-mode="Ignore" /><ui:VisualElement class="rr-bar__new" style="left: 100%; width: 0%;" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-card only-ranked accent-magenta" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-card__top" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="RANK POINTS" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-card__val rr-card__val--up" text="+27 RP" picking-mode="Ignore" />
+                        <ui:Label class="rr-card__sub" text="PLATINUM II  /  1,311 RP" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-bar" picking-mode="Ignore"><ui:VisualElement class="rr-bar__old" style="width: 72%;" picking-mode="Ignore" /><ui:VisualElement class="rr-bar__new" style="left: 72%; width: 16%;" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-card only-unranked accent-magenta" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-card__top" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="MISSION" picking-mode="Ignore" /><ui:Label class="tag tag--accent" text="1 / 1" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-card__val " text="WIN A RACE" picking-mode="Ignore" />
+                        <ui:Label class="rr-card__sub" text="DAILY  /  COMPLETED" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-bar" picking-mode="Ignore"><ui:VisualElement class="rr-bar__old" style="width: 100%;" picking-mode="Ignore" /><ui:VisualElement class="rr-bar__new" style="left: 100%; width: 0%;" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rr-card  accent-green" picking-mode="Ignore">
+                        <ui:VisualElement class="rr-card__top" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="EVENT" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="rr-card__val " text="+120 PTS" picking-mode="Ignore" />
+                        <ui:Label class="rr-card__sub" text="NEON GRAND PRIX  /  TIER 10" picking-mode="Ignore" />
+                        <ui:VisualElement class="rr-bar" picking-mode="Ignore"><ui:VisualElement class="rr-bar__old" style="width: 77%;" picking-mode="Ignore" /><ui:VisualElement class="rr-bar__new" style="left: 77%; width: 8%;" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="rr-actions" picking-mode="Position">
+                    <ui:Button name="btn-continue" class="btn btn-cta rr-continue accent-amber"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="CONTINUE" picking-mode="Ignore" /><ui:Label class="rr-continue__sub" text="BACK TO MENU" picking-mode="Ignore" /></ui:Button>
+                    <ui:VisualElement class="rr-actions__row" picking-mode="Position">
+                        <ui:Button name="btn-replay" class="btn btn-ghost accent-cyan"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-ghost__label" text="WATCH REPLAY" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button name="btn-queue-again" class="btn btn-ghost only-ranked accent-magenta"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-ghost__label" text="QUEUE AGAIN" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button name="btn-back-room" class="btn btn-ghost only-unranked accent-cyan"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-ghost__label" text="BACK TO ROOM" picking-mode="Ignore" /></ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

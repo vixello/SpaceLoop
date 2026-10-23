@@ -1,0 +1,197 @@
+/* =====================================================================
+   RACE RESULTS  (requires Common.uss)  /  ranked + unranked, cinematic
+   Same screen for both modes. Put .res--ranked on #root for ranked:
+     .only-ranked   visible only in ranked (RP column, RP card, queue again)
+     .only-unranked visible only in unranked (mission card, back to room)
+
+   Layout (same grid idea as the lobby):
+     top        race title + tags
+     body       hero (your position, stats) | 3D podium scene | standings
+     bottom     reward cards (under hero + scene) | actions (under standings)
+   The 3D scene (winner car / podium) shows through the empty middle.
+
+   Placement colors: put accent-amber (1st), accent-cyan (2nd/3rd) or
+   accent-magenta on #root. Standing numbers use .pos--1 / --2 / --3.
+   Row states: .rr-row--me, .rr-row--dnf. RP delta: .rr-rp--up / --down.
+
+   REVEAL ANIMATION (cinematic): add .res--intro on #root at start, then
+   remove it in steps from C#: add .res--show-hero, then .res--show-table,
+   then .res--show-bottom, 0.35s apart. Elements slide and fade in.
+
+   Promotion banner: remove .rr-promo--hidden and set its text.
+   Image slots: .rr-row__av (avatars).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   0. GRADING (stacked low-alpha bands, no gradients in USS)
+   --------------------------------------------------------------------- */
+.rr-cine { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+.rr-vig { position: absolute; background-color: rgba(3, 6, 13, 0.10); }
+.rr-vig--b1 { left: 0; right: 0; bottom: 0; height: 52%; }
+.rr-vig--b2 { left: 0; right: 0; bottom: 0; height: 38%; }
+.rr-vig--b3 { left: 0; right: 0; bottom: 0; height: 26%; }
+.rr-vig--b4 { left: 0; right: 0; bottom: 0; height: 14%; }
+.rr-vig--t1 { left: 0; right: 0; top: 0; height: 24%; }
+.rr-vig--t2 { left: 0; right: 0; top: 0; height: 14%; }
+.rr-vig--t3 { left: 0; right: 0; top: 0; height: 6%; }
+.rr-vig--l1 { top: 0; bottom: 0; left: 0; width: 44%; }
+.rr-vig--l2 { top: 0; bottom: 0; left: 0; width: 34%; }
+.rr-vig--l3 { top: 0; bottom: 0; left: 0; width: 24%; }
+.rr-vig--l4 { top: 0; bottom: 0; left: 0; width: 14%; }
+.rr-vig--r1 { top: 0; bottom: 0; right: 0; width: 40%; }
+.rr-vig--r2 { top: 0; bottom: 0; right: 0; width: 30%; }
+.rr-vig--r3 { top: 0; bottom: 0; right: 0; width: 20%; }
+.rr-vig--r4 { top: 0; bottom: 0; right: 0; width: 10%; }
+
+.rr-shaft { position: absolute; top: -60%; height: 240%; rotate: 24deg; translate: 0 0; transition-property: translate, opacity; transition-duration: 1.2s; transition-timing-function: ease-out; }
+.rr-shaft--a { left: 38%; width: 240px; background-color: rgba(255, 255, 255, 0.022); }
+.rr-shaft--b { left: 47%; width: 34px; background-color: var(--accent-soft); }
+.rr-shaft--c { left: 48.6%; width: 6px; background-color: var(--accent-mid); }
+.res--intro .rr-shaft { translate: 500px 0; opacity: 0; }
+
+/* reveal: elements wait off-screen until their .res--show-xxx step */
+.rr-in { transition-property: translate, opacity; transition-duration: 0.6s; transition-timing-function: ease-out; }
+.res--intro .rr-in--hero { opacity: 0; translate: -80px 0; }
+.res--intro .rr-in--table { opacity: 0; translate: 80px 0; }
+.res--intro .rr-in--bottom { opacity: 0; translate: 0 50px; }
+.res--show-hero .rr-in--hero { opacity: 1; translate: 0 0; }
+.res--show-table .rr-in--table { opacity: 1; translate: 0 0; }
+.res--show-bottom .rr-in--bottom { opacity: 1; translate: 0 0; }
+
+/* mode switches */
+.only-ranked { display: none; }
+.res--ranked .only-ranked { display: flex; }
+.res--ranked .only-unranked { display: none; }
+
+/* ---------------------------------------------------------------------
+   1. LAYOUT
+   --------------------------------------------------------------------- */
+.rr-top { flex-direction: row; align-items: flex-end; justify-content: space-between; flex-shrink: 0; }
+.rr-top__tags { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.rr-top__tags .tag { margin-left: 8px; }
+.rr-title { font-size: 60px; letter-spacing: 9px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+
+.rr-body { flex-direction: row; flex-grow: 1; margin-top: 10px; }
+.rr-hero { width: 38%; min-width: 520px; max-width: 760px; flex-shrink: 0; }
+.rr-center { flex-grow: 1; flex-shrink: 1; margin: 0 24px 0 24px; }
+.rr-table { width: 34%; min-width: 520px; max-width: 640px; flex-shrink: 0; }
+
+.rr-bottom { flex-direction: row; align-items: stretch; flex-shrink: 0; height: 176px; margin-top: 14px; }
+.rr-rewards { flex-grow: 1; flex-direction: row; margin-right: 24px; }
+.rr-actions { width: 34%; min-width: 520px; max-width: 640px; flex-shrink: 0; }
+
+/* ---------------------------------------------------------------------
+   2. HERO: your result
+   --------------------------------------------------------------------- */
+.rr-pos { flex-direction: row; align-items: flex-start; margin-top: 4px; }
+.rr-pos__num { font-size: 250px; letter-spacing: 2px; color: var(--accent); -unity-font-style: bold-and-italic; -unity-text-align: upper-left; }
+.rr-pos__suf { margin: 40px 0 0 8px; font-size: 76px; letter-spacing: 4px; color: var(--accent); -unity-font-style: bold-and-italic; }
+
+.rr-headline { margin-top: -12px; font-size: 72px; letter-spacing: 14px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.rr-sub { margin-top: 4px; font-size: 14px; letter-spacing: 5px; color: var(--c-text-2); -unity-font-style: bold; -unity-text-align: middle-left; }
+
+.rr-stats { flex-direction: row; flex-wrap: wrap; margin-top: 22px; }
+
+.rr-stat {
+    width: 49%;
+    margin: 0 2% 8px 0;
+    padding: 12px 16px 10px 16px;
+    background-color: rgba(6, 10, 20, 0.8);
+    border-left-width: 3px;
+    border-color: var(--accent);
+}
+
+.rr-stat--r { margin-right: 0; }
+.rr-stat__top { flex-direction: row; align-items: center; justify-content: space-between; }
+.rr-stat__label { font-size: 10px; letter-spacing: 4px; color: var(--c-text-3); -unity-font-style: bold; }
+.rr-stat__val { font-size: 34px; letter-spacing: 2px; color: var(--c-text); -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+
+/* ---------------------------------------------------------------------
+   3. STANDINGS
+   --------------------------------------------------------------------- */
+.rr-table { padding: 18px 18px 10px 18px; background-color: rgba(6, 10, 20, 0.84); border-top-width: 2px; border-color: var(--accent); }
+.rr-table__head { flex-direction: row; align-items: center; flex-shrink: 0; margin-bottom: 12px; }
+.rr-table__count { font-size: 12px; letter-spacing: 4px; color: var(--c-text-2); -unity-font-style: bold; }
+.rr-cols { flex-direction: row; align-items: center; flex-shrink: 0; height: 20px; padding: 0 12px 0 0; }
+.rr-cols__lbl { font-size: 9px; letter-spacing: 4px; color: var(--c-text-3); -unity-font-style: bold; }
+
+.rr-row {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 48px;
+    max-height: 72px;
+    margin-bottom: 6px;
+    padding: 0 14px 0 0;
+    overflow: hidden;
+    background-color: var(--c-fill-soft);
+    border-left-width: 3px;
+    border-color: var(--c-hair-strong);
+}
+
+.rr-row--me { background-color: var(--accent-soft); border-color: var(--accent); }
+.rr-row--dnf { opacity: 0.55; }
+
+.rr-row__pos { width: 56px; flex-shrink: 0; font-size: 26px; color: var(--c-text-2); -unity-font-style: bold-and-italic; -unity-text-align: middle-center; }
+.pos--1 { color: rgb(255, 190, 0); }
+.pos--2 { color: rgb(205, 215, 230); }
+.pos--3 { color: rgb(215, 135, 70); }
+
+.rr-row__av { width: 48px; height: 48px; flex-shrink: 0; margin-right: 14px; overflow: hidden; -unity-background-scale-mode: scale-and-crop; }
+.rr-row__text { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.rr-row__name { font-size: 18px; letter-spacing: 3px; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.rr-row__car { font-size: 10px; letter-spacing: 3px; color: var(--c-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-font-style: bold; -unity-text-align: middle-left; }
+.rr-row__time { width: 110px; flex-shrink: 0; font-size: 14px; letter-spacing: 1px; color: var(--c-text); -unity-font-style: bold; -unity-text-align: middle-right; }
+.rr-row__rp { width: 74px; flex-shrink: 0; margin-left: 12px; font-size: 14px; letter-spacing: 1px; -unity-font-style: bold; -unity-text-align: middle-right; }
+.rr-rp--up { color: var(--c-good); }
+.rr-rp--down { color: rgb(255, 110, 125); }
+
+/* ---------------------------------------------------------------------
+   4. REWARD CARDS
+   --------------------------------------------------------------------- */
+.rr-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 10px;
+    padding: 16px 18px 14px 18px;
+    background-color: rgba(6, 10, 20, 0.84);
+    border-top-width: 2px;
+    border-color: var(--accent);
+}
+
+.rr-card:last-child { margin-right: 0; }
+.rr-card__top { flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.rr-card__val { margin-top: 6px; font-size: 38px; letter-spacing: 2px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.rr-card__val--up { color: var(--c-good); }
+.rr-card__sub { font-size: 11px; letter-spacing: 3px; color: var(--c-text-2); white-space: nowrap; -unity-font-style: bold; -unity-text-align: middle-left; }
+.rr-bar { height: 8px; margin: auto 0 0 0; background-color: var(--c-fill-mid); }
+.rr-bar__old { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--accent-mid); }
+.rr-bar__new { position: absolute; top: 0; bottom: 0; background-color: var(--accent); }
+
+/* ---------------------------------------------------------------------
+   5. ACTIONS
+   --------------------------------------------------------------------- */
+.rr-continue { flex-grow: 1; height: auto; margin: 0 0 10px 0; flex-direction: row; justify-content: space-between; padding: 0 34px 0 38px; }
+.rr-continue .btn-cta__label { font-size: 38px; letter-spacing: 9px; }
+.rr-continue__sub { font-size: 11px; letter-spacing: 4px; color: rgba(3, 6, 13, 0.7); -unity-font-style: bold; }
+.rr-actions__row { flex-direction: row; flex-shrink: 0; height: 64px; }
+.rr-actions__row .btn-ghost { flex-grow: 1; flex-basis: 0; height: 100%; margin-right: 10px; }
+.rr-actions__row .btn-ghost:last-child { margin-right: 0; }
+
+/* ---------------------------------------------------------------------
+   6. PROMOTION BANNER (overlay on the center)
+   --------------------------------------------------------------------- */
+.rr-promo { position: absolute; left: 0; right: 0; top: 18%; align-items: center; }
+.rr-promo--hidden { display: none; }
+.rr-promo__band { align-self: stretch; align-items: center; padding: 20px 0 20px 0; background-color: rgba(6, 10, 20, 0.86); border-top-width: 2px; border-bottom-width: 2px; border-color: var(--accent); }
+.rr-promo__title { font-size: 64px; letter-spacing: 14px; color: var(--accent); -unity-font-style: bold-and-italic; }
+.rr-promo__sub { font-size: 14px; letter-spacing: 6px; color: var(--c-text); -unity-font-style: bold; }
+
+/* Placeholder tints. Replace with avatars via background-image. */
+.art-a1 { background-color: rgba(0, 229, 255, 0.22); }
+.art-a2 { background-color: rgba(255, 46, 176, 0.22); }
+.art-a3 { background-color: rgba(255, 190, 0, 0.20); }
+.art-a4 { background-color: rgba(176, 96, 255, 0.22); }
+.art-a5 { background-color: rgba(70, 255, 160, 0.18); }
