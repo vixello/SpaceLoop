@@ -1,48 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="project://database/Assets/Ui Toolkit/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/Ui Toolkit/Garage/GarageClasses.uss" />
     <ui:Style src="project://database/Assets/Ui Toolkit/Garage/Garage.uss" />
     <ui:Template name="Scrims" src="project://database/Assets/Ui Toolkit/Common/Components/Scrims.uxml" />
     <ui:Template name="ScreenHeader" src="project://database/Assets/Ui Toolkit/Common/Components/ScreenHeader.uxml" />
 
-    <!-- 3D garage scene renders behind. Mode buttons switch the two panes (driver or vehicle). -->
-    <ui:VisualElement class="screen" name="root" picking-mode="Position">
+    <!-- Garage (class based). The 3D scene renders behind the center stage.
+         The bar picks the driver or a vehicle class, each has its own pane.
+         Root class gcls-racer or gcls-fighter follows the selected class;
+         gx-pure on root previews the PURE ruleset. -->
+    <ui:VisualElement class="screen gcls--racer" name="root" picking-mode="Position">
         <ui:VisualElement class="layer drag-zone" name="rotate-drag-zone" picking-mode="Position" />
         <ui:Instance class="layer" template="Scrims" picking-mode="Ignore" />
+
+        <!-- Centerpiece 3D subject frame -->
         <ui:VisualElement class="viewfinder" picking-mode="Ignore">
             <ui:VisualElement class="vf vf--tl" picking-mode="Ignore" />
             <ui:VisualElement class="vf vf--tr" picking-mode="Ignore" />
             <ui:VisualElement class="vf vf--bl" picking-mode="Ignore" />
             <ui:VisualElement class="vf vf--br" picking-mode="Ignore" />
         </ui:VisualElement>
+
         <ui:VisualElement class="layer hud" name="hud" picking-mode="Ignore">
             <ui:Instance template="ScreenHeader" name="screen-header" picking-mode="Ignore">
-                <ui:AttributeOverrides element-name="screen-eyebrow" text="YOUR COLLECTION  /  VEHICLES 4 OF 8  /  DRIVERS 3 OF 6" />
+                <ui:AttributeOverrides element-name="screen-eyebrow" text="COLLECTION  /  RACERS 4 OF 8  /  STARFIGHTERS 4 OF 8  /  DRIVERS 3 OF 6" />
                 <ui:AttributeOverrides element-name="screen-title" text="GARAGE" />
             </ui:Instance>
-            <ui:VisualElement class="mode-row" picking-mode="Ignore">
-                <ui:Button class="btn mode accent-magenta" name="mode-driver-btn">
-                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                    <ui:VisualElement class="mode__bar" picking-mode="Ignore" />
-                    <ui:Label class="mode__eyebrow" text="DRIVER" picking-mode="Ignore" />
-                    <ui:Label class="mode__name" text="KAI NOVA" picking-mode="Ignore" />
+
+  <!-- GARAGE BAR: Mobile-First Colorful Top Tab Strip -->
+            <ui:VisualElement class="gx-bar" picking-mode="Position">
+                <ui:VisualElement class="gx-bumper" picking-mode="Ignore">
+                    <ui:Label class="gx-bumper__t" text="L1" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:Button class="btn gx-tabbar accent-magenta" name="mode-driver-btn">
+                    <ui:VisualElement class="gx-tabbar__wash" picking-mode="Ignore" />
+                    <ui:VisualElement class="gx-tabbar__top" picking-mode="Ignore">
+                        <ui:VisualElement class="gx-tabbar__dot" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__label" text="DRIVER" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__sub" text="KAI NOVA" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gx-tabbar__line" picking-mode="Ignore" />
                 </ui:Button>
-                <ui:VisualElement class="mode__sep" picking-mode="Ignore" />
-                <ui:Button class="btn mode accent-cyan mode--active" name="mode-vehicle-btn">
-                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                    <ui:VisualElement class="mode__bar" picking-mode="Ignore" />
-                    <ui:Label class="mode__eyebrow" text="VEHICLE" picking-mode="Ignore" />
-                    <ui:Label class="mode__name" text="ZEPHYR GT-X" picking-mode="Ignore" />
+
+                <ui:Button class="btn gx-tabbar accent-cyan gx-tabbar--on gx-seg--on" name="class-racer-btn">
+                    <ui:VisualElement class="gx-tabbar__wash" picking-mode="Ignore" />
+                    <ui:VisualElement class="gx-tabbar__top" picking-mode="Ignore">
+                        <ui:VisualElement class="gx-tabbar__dot" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__label" text="RACER" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__sub" text="ZEPHYR GT-X" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gx-tabbar__line" picking-mode="Ignore" />
                 </ui:Button>
+
+                <ui:Button class="btn gx-tabbar accent-red" name="class-fighter-btn">
+                    <ui:VisualElement class="gx-tabbar__wash" picking-mode="Ignore" />
+                    <ui:VisualElement class="gx-tabbar__top" picking-mode="Ignore">
+                        <ui:VisualElement class="gx-tabbar__dot" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__label" text="STARFIGHTER" picking-mode="Ignore" />
+                        <ui:Label class="gx-tabbar__sub" text="VANGUARD MK-IV" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gx-tabbar__line" picking-mode="Ignore" />
+                </ui:Button>
+
+                <ui:VisualElement class="gx-bumper gx-bumper--r" picking-mode="Ignore">
+                    <ui:Label class="gx-bumper__t" text="R1" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="spacer" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement class="page accent-cyan" name="pane-vehicle" picking-mode="Ignore">
+            <!-- RACER PANE -->
+            <ui:VisualElement class="page accent-cyan" name="pane-racer" picking-mode="Ignore">
                 <ui:VisualElement class="body" picking-mode="Ignore">
                     <ui:VisualElement class="col-left" picking-mode="Ignore">
                         <ui:Label class="eyebrow eyebrow--accent" text="CLASS S  /  HYPERCAR" picking-mode="Ignore" />
-                        <ui:Label class="car-title" text="ZEPHYR GT-X" name="car-name" picking-mode="Ignore" />
+                        <ui:Label class="car-title" text="ZEPHYR GT-X" name="racer-name" picking-mode="Ignore" />
                         <ui:VisualElement class="car-meta" picking-mode="Ignore">
                             <ui:Label class="tag tag--accent" text="KAI NOVA SIGNATURE" picking-mode="Ignore" />
                             <ui:Label class="car-meta__text" text="OWNED  /  EQUIPPED" picking-mode="Ignore" />
                         </ui:VisualElement>
+
                         <ui:VisualElement class="pi" picking-mode="Ignore">
                             <ui:VisualElement class="pi__badge" picking-mode="Ignore">
                                 <ui:Label class="pi__class" text="S" picking-mode="Ignore" />
@@ -50,8 +88,8 @@
                             <ui:VisualElement class="pi__text" picking-mode="Ignore">
                                 <ui:Label class="eyebrow" text="PERFORMANCE INDEX" picking-mode="Ignore" />
                                 <ui:VisualElement class="pi__row" picking-mode="Ignore">
-                                    <ui:Label class="pi__value" text="842" name="pi-value" picking-mode="Ignore" />
-                                    <ui:Label class="pi__delta" text="+36" name="pi-delta" picking-mode="Ignore" />
+                                    <ui:Label class="pi__value" text="842" name="racer-pi-value" picking-mode="Ignore" />
+                                    <ui:Label class="pi__delta" text="+36" name="racer-pi-delta" picking-mode="Ignore" />
                                 </ui:VisualElement>
                             </ui:VisualElement>
                             <ui:VisualElement class="spacer" picking-mode="Ignore" />
@@ -59,13 +97,14 @@
                                 <ui:VisualElement class="pi__ring-fill" picking-mode="Ignore" />
                             </ui:VisualElement>
                         </ui:VisualElement>
+
                         <ui:VisualElement class="stats" picking-mode="Ignore">
                             <ui:VisualElement class="stat" picking-mode="Ignore">
                                 <ui:VisualElement class="stat__head" picking-mode="Ignore">
                                     <ui:Label class="stat__label" text="SPEED" picking-mode="Ignore" />
                                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
                                     <ui:Label class="stat__delta" text="+8" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="74" picking-mode="Ignore" />
+                                    <ui:Label class="stat__value" text="82" picking-mode="Ignore" />
                                 </ui:VisualElement>
                                 <ui:VisualElement class="stat__track" picking-mode="Ignore">
                                     <ui:VisualElement class="stat__fill" style="width: 74%;" picking-mode="Ignore" />
@@ -106,7 +145,7 @@
                                     <ui:Label class="stat__label" text="HANDLING" picking-mode="Ignore" />
                                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
                                     <ui:Label class="stat__delta" text="+5" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="81" picking-mode="Ignore" />
+                                    <ui:Label class="stat__value" text="86" picking-mode="Ignore" />
                                 </ui:VisualElement>
                                 <ui:VisualElement class="stat__track" picking-mode="Ignore">
                                     <ui:VisualElement class="stat__fill" style="width: 81%;" picking-mode="Ignore" />
@@ -126,11 +165,12 @@
                                 <ui:VisualElement class="stat__head" picking-mode="Ignore">
                                     <ui:Label class="stat__label" text="BOOST" picking-mode="Ignore" />
                                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                                    <ui:Label class="stat__delta" text="" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="59" picking-mode="Ignore" />
+                                    <ui:Label class="stat__delta" text="+7" picking-mode="Ignore" />
+                                    <ui:Label class="stat__value" text="69" picking-mode="Ignore" />
                                 </ui:VisualElement>
                                 <ui:VisualElement class="stat__track" picking-mode="Ignore">
-                                    <ui:VisualElement class="stat__fill" style="width: 59%;" picking-mode="Ignore" />
+                                    <ui:VisualElement class="stat__fill" style="width: 62%;" picking-mode="Ignore" />
+                                    <ui:VisualElement class="stat__delta-fill" style="left: 62%; width: 7%;" picking-mode="Ignore" />
                                     <ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" />
                                     <ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" />
                                     <ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" />
@@ -144,644 +184,431 @@
                             </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                    <ui:VisualElement class="col-right" picking-mode="Ignore">
-                        <ui:VisualElement class="slots-head" picking-mode="Ignore">
-                            <ui:Label class="eyebrow" text="EQUIPPED PARTS" picking-mode="Ignore" />
-                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                            <ui:Label class="eyebrow eyebrow--accent" text="6 SLOTS" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:VisualElement class="slots" picking-mode="Ignore">
-                            <ui:ScrollView name="slots-carousel" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
 
-                                <ui:Button class="btn slot" name="slot-paint">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--paint" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                    <!-- Open center area for 3D subject -->
+                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
+
+                    <ui:VisualElement class="col-right" picking-mode="Ignore">
+                        <ui:VisualElement class="gx-tabs" picking-mode="Position">
+                            <ui:Button name="tab-racer-parts" class="btn gx-tab gx-tab--on">
+                                <ui:Label class="gx-tab__t" text="PARTS" picking-mode="Ignore" />
+                            </ui:Button>
+                            <ui:Button name="tab-racer-abil" class="btn gx-tab">
+                                <ui:Label class="gx-tab__t" text="ABILITIES &amp; PURE" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="page gx-rp" name="rp-racer-parts" picking-mode="Ignore">
+                            <ui:VisualElement class="slots-head" picking-mode="Ignore">
+                                <ui:Label class="eyebrow" text="EQUIPPED PARTS" picking-mode="Ignore" />
+                                <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                                <ui:Label class="eyebrow eyebrow--accent" text="6 SLOTS" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slots" picking-mode="Ignore">
+                                <ui:ScrollView name="racer-slots" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                                    <ui:Button class="btn slot" name="slot-paint">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="PAINT" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="VOID BLUE  /  METALLIC" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(20,40,120);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn slot" name="slot-wrap">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--wrap" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--paint" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="PAINT" picking-mode="Ignore" /><ui:Label class="slot__value" text="VOID BLUE  /  METALLIC" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="slot__chip" style="background-color: rgb(20,40,120);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                    <ui:Button class="btn slot" name="slot-wrap">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="WRAP" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="CARBON WEAVE" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(60,70,90);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn slot" name="slot-exhaust">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--exhaust" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--wrap" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="WRAP" picking-mode="Ignore" /><ui:Label class="slot__value" text="NEON VEINS" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="slot__chip" style="background-color: rgb(60,70,90);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                    <ui:Button class="btn slot " name="slot-exhaust">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="EXHAUST" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="PLASMA CYAN" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn slot" name="slot-trail">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--trail" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--exhaust" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="EXHAUST" picking-mode="Ignore" /><ui:Label class="slot__value" text="TWIN BLADE" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                    <ui:Button class="btn slot" name="slot-trail">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="ENERGY TRAIL" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="STREAK" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(176,96,255);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn slot" name="slot-glow">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--glow" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--trail" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="TRAIL" picking-mode="Ignore" /><ui:Label class="slot__value" text="PHASE STREAK" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                    <ui:Button class="btn slot" name="slot-glow">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="UNDERGLOW" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="NEON PINK" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(255,46,176);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn slot" name="slot-aero">
-                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                    <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                    <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--aero" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--glow" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="GLOW" picking-mode="Ignore" /><ui:Label class="slot__value" text="CYAN UNDERGLOW" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                    <ui:Button class="btn slot" name="slot-aero">
+                                        <ui:VisualElement class="slot__hfade" picking-mode="Ignore">
+                                            <ui:VisualElement class="slot__f s1" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s2" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s3" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s4" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s5" picking-mode="Ignore" />
+                                            <ui:VisualElement class="slot__f s6" picking-mode="Ignore" />
                                         </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                        <ui:Label class="slot__label" text="AERO KIT" picking-mode="Ignore" />
-                                        <ui:Label class="slot__value" text="DELTA WING" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="slot__chip" style="background-color: rgb(236,244,255);" picking-mode="Ignore" />
-                                    <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                                        <ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--aero" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                                        <ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="AERO" picking-mode="Ignore" /><ui:Label class="slot__value" text="SPLITTER MK2" picking-mode="Ignore" /></ui:VisualElement>
+                                        <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                                    </ui:Button>
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+                            <ui:Button class="btn btn-cta customize-cta" name="btn-customize-racer">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="btn-cta__label" text="CUSTOMIZE VEHICLE" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+
+                        <!-- Mobile-readable ABILITIES & PURE panel -->
+                        <ui:VisualElement class="page page--hidden gx-rp" name="rp-racer-abil" picking-mode="Ignore">
+                            <ui:VisualElement class="gx-mode-switch" picking-mode="Position">
+                                <ui:Button class="btn gx-mode-pill gx-mode-pill--on" name="panel-rules-abilities">
+                                    <ui:Label class="gx-mode-pill__t" text="ABILITIES MODE" picking-mode="Ignore" />
                                 </ui:Button>
+                                <ui:Button class="btn gx-mode-pill gx-mode-pill--pure" name="panel-rules-pure">
+                                    <ui:Label class="gx-mode-pill__t" text="PURE RULESET" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="gx-pure-note" picking-mode="Ignore">
+                                <ui:Label class="gx-pure-note__badge" text="PURE ACTIVE" picking-mode="Ignore" />
+                                <ui:Label class="gx-pure-note__t" text="Abilities &amp; synergy bonuses are disabled. Only raw vehicle &amp; driver base stats apply." picking-mode="Ignore" />
+                            </ui:VisualElement>
+
+                            <ui:ScrollView class="gx-abil-wrap" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" picking-mode="Position">
+                                <ui:VisualElement class="abx" picking-mode="Ignore">
+                                    <ui:VisualElement class="abx__top" picking-mode="Ignore">
+                                        <ui:Label class="abx__src" text="DRIVER PASSIVE  /  KAI NOVA" picking-mode="Ignore" />
+                                        <ui:Label class="abx__use" text="ALL CLASSES" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="abx__name" text="PHASE DRIFT" picking-mode="Ignore" />
+                                    <ui:Label class="abx__desc" text="Drifting charges a phase shield that absorbs the next collision." picking-mode="Ignore" />
+                                    <ui:VisualElement class="abx__tags" picking-mode="Ignore">
+                                        <ui:Label class="abx-tag" text="DRIFT" picking-mode="Ignore" />
+                                        <ui:Label class="abx-tag abx-tag--hit" text="BOOST" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+
+                                <ui:VisualElement class="abx" picking-mode="Ignore">
+                                    <ui:VisualElement class="abx__top" picking-mode="Ignore">
+                                        <ui:Label class="abx__src" text="VEHICLE ABILITY CORE" picking-mode="Ignore" />
+                                        <ui:Label class="abx__use" text="3 VEHICLES" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="abx__name" text="SLIPSTREAM CORE" picking-mode="Ignore" />
+                                    <ui:Label class="abx__desc" text="Staying behind a rival builds a high-velocity speed surge." picking-mode="Ignore" />
+                                    <ui:VisualElement class="abx__tags" picking-mode="Ignore">
+                                        <ui:Label class="abx-tag abx-tag--hit" text="BOOST" picking-mode="Ignore" />
+                                        <ui:Label class="abx-tag" text="DRAFT" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+
+                                <ui:VisualElement class="syn" picking-mode="Ignore">
+                                    <ui:VisualElement class="syn__top" picking-mode="Ignore">
+                                        <ui:Label class="abx__src" text="SYNERGY" picking-mode="Ignore" />
+                                        <ui:Label class="syn__val" text="BOOST MATCH  +12%" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="syn__meter" picking-mode="Ignore">
+                                        <ui:VisualElement class="syn__seg syn__seg--on" picking-mode="Ignore" />
+                                        <ui:VisualElement class="syn__seg syn__seg--on" picking-mode="Ignore" />
+                                        <ui:VisualElement class="syn__seg syn__seg--on" picking-mode="Ignore" />
+                                        <ui:VisualElement class="syn__seg" picking-mode="Ignore" />
+                                        <ui:VisualElement class="syn__seg" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="syn__note" text="Shared BOOST tag between Kai Nova and Slipstream Core boosts efficiency." picking-mode="Ignore" />
+                                </ui:VisualElement>
                             </ui:ScrollView>
 
+                            <ui:Button class="btn btn-cta customize-cta" name="btn-swap-core">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="btn-cta__label" text="SWAP ABILITY CORE" picking-mode="Ignore" />
+                            </ui:Button>
                         </ui:VisualElement>
-                        <ui:Button class="btn btn-cta customize-cta" name="btn-customize-vehicle">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="CUSTOMIZE VEHICLE" picking-mode="Ignore" />
-                        </ui:Button>
                     </ui:VisualElement>
                 </ui:VisualElement>
+
+                <!-- BOTTOM CAROUSEL + EQUIP CTA -->
                 <ui:VisualElement class="bottom" picking-mode="Ignore">
                     <ui:VisualElement class="carousel-wrap" picking-mode="Ignore">
                         <ui:VisualElement class="carousel-head" picking-mode="Ignore">
-                            <ui:Label class="eyebrow" text="VEHICLES" picking-mode="Ignore" />
-                            <ui:Label class="carousel-count" text="4 OWNED   /   4 LOCKED" picking-mode="Ignore" />
+                            <ui:Label class="eyebrow" text="RACERS" picking-mode="Ignore" />
+                            <ui:Label class="carousel-count" text="4 OWNED  /  2 LOCKED" picking-mode="Ignore" />
                             <ui:VisualElement class="spacer" picking-mode="Ignore" />
                             <ui:VisualElement class="chips" picking-mode="Ignore">
-                                <ui:Button class="btn chip chip--active">
-                                    <ui:Label class="chip__label" text="ALL" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn chip">
-                                    <ui:Label class="chip__label" text="OWNED" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn chip">
-                                    <ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" />
-                                </ui:Button>
+                                <ui:Button class="btn chip chip--active"><ui:Label class="chip__label" text="ALL" picking-mode="Ignore" /></ui:Button>
+                                <ui:Button class="btn chip"><ui:Label class="chip__label" text="OWNED" picking-mode="Ignore" /></ui:Button>
+                                <ui:Button class="btn chip"><ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" /></ui:Button>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <!-- Car preview images: set background-image on each .car__preview (name car-preview-N) from C# or USS. -->
-                        <ui:ScrollView class="carousel" name="car-carousel" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn car rarity-epic car--active" name="car-0">
-                                <ui:VisualElement class="car__preview" name="car-preview-0" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:Label class="tag car__sig" text="KAI SIGNATURE" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="ZEPHYR GT-X" picking-mode="Ignore" />
-                                    <ui:Label class="car__state car__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
+                        <ui:ScrollView class="carousel" name="racer-carousel" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                            <ui:Button class="btn car rarity-epic car--active" name="racer-0">
+                                <ui:VisualElement class="car__preview" name="racer-preview-0" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="KAI SIGNATURE" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="ZEPHYR GT-X" picking-mode="Ignore" /><ui:Label class="car__role" text="SLIPSTREAM CORE" picking-mode="Ignore" /><ui:Label class="car__state car__state--on" text="EQUIPPED" picking-mode="Ignore" /></ui:VisualElement>
                             </ui:Button>
-                            <ui:Button class="btn car rarity-rare" name="car-1">
-                                <ui:VisualElement class="car__preview" name="car-preview-1" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="VANTA R9" picking-mode="Ignore" />
-                                    <ui:Label class="car__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
+                            <ui:Button class="btn car rarity-rare" name="racer-1">
+                                <ui:VisualElement class="car__preview" name="racer-preview-1" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="VANTA R9" picking-mode="Ignore" /><ui:Label class="car__role" text="SLIPSTREAM CORE" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement>
                             </ui:Button>
-                            <ui:Button class="btn car rarity-rare" name="car-2">
-                                <ui:VisualElement class="car__preview" name="car-preview-2" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:Label class="tag car__sig" text="DAX SIGNATURE" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="HELIX 88" picking-mode="Ignore" />
-                                    <ui:Label class="car__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
+                            <ui:Button class="btn car rarity-rare" name="racer-2">
+                                <ui:VisualElement class="car__preview" name="racer-preview-2" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="DAX SIGNATURE" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="HELIX 88" picking-mode="Ignore" /><ui:Label class="car__role" text="IRON GRIP CORE" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement>
                             </ui:Button>
-                            <ui:Button class="btn car rarity-common" name="car-3">
-                                <ui:VisualElement class="car__preview" name="car-preview-3" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="NOMAD LX" picking-mode="Ignore" />
-                                    <ui:Label class="car__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
+                            <ui:Button class="btn car rarity-common" name="racer-3">
+                                <ui:VisualElement class="car__preview" name="racer-preview-3" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="NOMAD LX" picking-mode="Ignore" /><ui:Label class="car__role" text="IRON GRIP CORE" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement>
                             </ui:Button>
-                            <ui:Button class="btn car rarity-legendary car--locked" name="car-4">
-                                <ui:VisualElement class="car__preview" name="car-preview-4" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:Label class="tag car__sig" text="MIRA SIGNATURE" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="OBSIDIAN KING" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="UNLOCK MIRA OR 3,200" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
+                            <ui:Button class="btn car rarity-epic car--locked" name="racer-4">
+                                <ui:VisualElement class="car__preview" name="racer-preview-4" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="MIRA SIGNATURE" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="OBSIDIAN KING" picking-mode="Ignore" /><ui:Label class="car__role" text="PHASE CORE" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="UNLOCK MIRA OR 3,200" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
                             </ui:Button>
-                            <ui:Button class="btn car rarity-legendary car--locked" name="car-5">
-                                <ui:VisualElement class="car__preview" name="car-preview-5" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:Label class="tag car__sig" text="ZERO-7 SIGNATURE" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="SPECTRE ONE" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="PILOT LEVEL 35" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn car rarity-epic car--locked" name="car-6">
-                                <ui:VisualElement class="car__preview" name="car-preview-6" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="KRAKEN V12" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="DAX MASTERY 5" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn car rarity-epic car--locked" name="car-7">
-                                <ui:VisualElement class="car__preview" name="car-preview-7" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__info" picking-mode="Ignore">
-                                    <ui:Label class="car__name" text="AURORA ZERO" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="EVENT  /  NEON GRAND PRIX" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
+                            <ui:Button class="btn car rarity-legendary car--locked" name="racer-5">
+                                <ui:VisualElement class="car__preview" name="racer-preview-5" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="AURORA ONE" picking-mode="Ignore" /><ui:Label class="car__role" text="PHASE CORE" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="SEASON 04 PASS" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
                             </ui:Button>
                         </ui:ScrollView>
                     </ui:VisualElement>
                     <ui:VisualElement class="actions accent-cyan" picking-mode="Ignore">
-                        <ui:Button class="btn btn-cta actions__main" name="btn-equip-vehicle">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="EQUIP" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn btn-cta actions__main accent-amber hidden" name="btn-unlock-vehicle">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="UNLOCK" picking-mode="Ignore" />
-                        </ui:Button>
+                        <ui:Button class="btn btn-cta actions__main" name="btn-equip-racer"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="EQUIP RACER" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button class="btn btn-cta actions__main accent-amber hidden" name="btn-unlock-racer"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="UNLOCK RACER" picking-mode="Ignore" /></ui:Button>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="page page--hidden accent-magenta" name="pane-driver" picking-mode="Ignore">
+
+            <!-- STARFIGHTER PANE -->
+            <ui:VisualElement class="page page--hidden accent-red" name="pane-fighter" picking-mode="Ignore">
                 <ui:VisualElement class="body" picking-mode="Ignore">
                     <ui:VisualElement class="col-left" picking-mode="Ignore">
-                        <ui:Label class="eyebrow eyebrow--accent" text="VANGUARD  /  FRONTLINE RACER" picking-mode="Ignore" />
-                        <ui:Label class="car-title" text="KAI NOVA" name="driver-name" picking-mode="Ignore" />
-                        <ui:VisualElement class="mastery" picking-mode="Ignore">
-                            <ui:VisualElement class="mastery__head" picking-mode="Ignore">
-                                <ui:Label class="eyebrow" text="MASTERY 7" picking-mode="Ignore" />
-                                <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                                <ui:Label class="mastery__num" text="3,420 / 5,000" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="mastery__bar" picking-mode="Ignore">
-                                <ui:VisualElement class="mastery__fill" style="width: 68%;" picking-mode="Ignore" />
-                            </ui:VisualElement>
+                        <ui:Label class="eyebrow eyebrow--accent" text="INTERCEPTOR  /  MK IV" picking-mode="Ignore" />
+                        <ui:Label class="car-title" text="VANGUARD MK-IV" name="fighter-name" picking-mode="Ignore" />
+                        <ui:VisualElement class="car-meta" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="KAI NOVA SIGNATURE" picking-mode="Ignore" /><ui:Label class="car-meta__text" text="OWNED  /  EQUIPPED" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="pi" picking-mode="Ignore">
+                            <ui:VisualElement class="pi__badge" picking-mode="Ignore"><ui:Label class="pi__class" text="I" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="pi__text" picking-mode="Ignore"><ui:Label class="eyebrow" text="COMBAT POWER" picking-mode="Ignore" /><ui:VisualElement class="pi__row" picking-mode="Ignore"><ui:Label class="pi__value" text="1,260" name="fighter-pi-value" picking-mode="Ignore" /><ui:Label class="pi__delta" text="+84" name="fighter-pi-delta" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:VisualElement class="pi__ring" picking-mode="Ignore"><ui:VisualElement class="pi__ring-fill" picking-mode="Ignore" /></ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:Button class="btn sig" name="btn-signature">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:VisualElement class="edge" picking-mode="Ignore" />
-                            <ui:VisualElement class="sig__thumb" picking-mode="Ignore">
-                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="sig__text" picking-mode="Ignore">
-                                <ui:Label class="eyebrow eyebrow--accent" text="SIGNATURE VEHICLE" picking-mode="Ignore" />
-                                <ui:Label class="sig__name" text="ZEPHYR GT-X" picking-mode="Ignore" />
-                                <ui:Label class="sig__state" text="UNLOCKED" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:VisualElement class="abil" picking-mode="Ignore">
-                            <ui:Label class="eyebrow eyebrow--accent" text="PASSIVE  /  PHASE DRIFT" picking-mode="Ignore" />
-                            <ui:Label class="abil__text" text="DRIFTING CHARGES A PHASE SHIELD THAT ABSORBS THE NEXT COLLISION." picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:VisualElement class="stats" picking-mode="Ignore">
-                            <ui:VisualElement class="stat" picking-mode="Ignore">
-                                <ui:VisualElement class="stat__head" picking-mode="Ignore">
-                                    <ui:Label class="stat__label" text="DRIFT CONTROL" picking-mode="Ignore" />
-                                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                                    <ui:Label class="stat__delta" text="" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="82" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="stat__track" picking-mode="Ignore">
-                                    <ui:VisualElement class="stat__fill" style="width: 82%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:VisualElement class="stat" picking-mode="Ignore">
-                                <ui:VisualElement class="stat__head" picking-mode="Ignore">
-                                    <ui:Label class="stat__label" text="BOOST EFFICIENCY" picking-mode="Ignore" />
-                                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                                    <ui:Label class="stat__delta" text="" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="64" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="stat__track" picking-mode="Ignore">
-                                    <ui:VisualElement class="stat__fill" style="width: 64%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:VisualElement class="stat" picking-mode="Ignore">
-                                <ui:VisualElement class="stat__head" picking-mode="Ignore">
-                                    <ui:Label class="stat__label" text="SHIELD" picking-mode="Ignore" />
-                                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                                    <ui:Label class="stat__delta" text="" picking-mode="Ignore" />
-                                    <ui:Label class="stat__value" text="71" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="stat__track" picking-mode="Ignore">
-                                    <ui:VisualElement class="stat__fill" style="width: 71%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" />
-                                    <ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
+                        <ui:VisualElement class="stats stats--tight" picking-mode="Ignore">
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="HULL" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="+4" picking-mode="Ignore" /><ui:Label class="stat__value" text="66" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 62%;" picking-mode="Ignore" /><ui:VisualElement class="stat__delta-fill" style="left: 62%; width: 4%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="SHIELD" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="+10" picking-mode="Ignore" /><ui:Label class="stat__value" text="80" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__delta-fill" style="left: 70%; width: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="AGILITY" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="" picking-mode="Ignore" /><ui:Label class="stat__value" text="84" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 84%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="FIREPOWER" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="+12" picking-mode="Ignore" /><ui:Label class="stat__value" text="78" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 66%;" picking-mode="Ignore" /><ui:VisualElement class="stat__delta-fill" style="left: 66%; width: 12%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="ENERGY" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="+6" picking-mode="Ignore" /><ui:Label class="stat__value" text="64" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 58%;" picking-mode="Ignore" /><ui:VisualElement class="stat__delta-fill" style="left: 58%; width: 6%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
+
                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
+
                     <ui:VisualElement class="col-right" picking-mode="Ignore">
-                        <ui:VisualElement class="slots-head" picking-mode="Ignore">
-                            <ui:Label class="eyebrow" text="EQUIPPED GEAR" picking-mode="Ignore" />
-                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                            <ui:Label class="eyebrow eyebrow--accent" text="5 SLOTS" picking-mode="Ignore" />
+                        <ui:VisualElement class="gx-tabs" picking-mode="Position">
+                            <ui:Button name="tab-fighter-hard" class="btn gx-tab gx-tab--on"><ui:Label class="gx-tab__t" text="HARDPOINTS" picking-mode="Ignore" /></ui:Button>
+                            <ui:Button name="tab-fighter-skills" class="btn gx-tab"><ui:Label class="gx-tab__t" text="SKILLS" picking-mode="Ignore" /></ui:Button>
                         </ui:VisualElement>
-                        <ui:VisualElement class="slots" picking-mode="Ignore">
-                            <ui:Button class="btn slot" name="slot-outfit">
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                    <ui:VisualElement class="glyph glyph--outfit" picking-mode="Ignore">
-                                        <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                    <ui:Label class="slot__label" text="OUTFIT" picking-mode="Ignore" />
-                                    <ui:Label class="slot__value" text="STREET RACER" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" />
-                                <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                            </ui:Button>
-                            <ui:Button class="btn slot" name="slot-helmet">
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                    <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                        <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                    <ui:Label class="slot__label" text="HELMET" picking-mode="Ignore" />
-                                    <ui:Label class="slot__value" text="STANDARD" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__chip" style="background-color: rgb(120,134,156);" picking-mode="Ignore" />
-                                <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                            </ui:Button>
-                            <ui:Button class="btn slot" name="slot-visor">
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                    <ui:VisualElement class="glyph glyph--visor" picking-mode="Ignore">
-                                        <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                    <ui:Label class="slot__label" text="VISOR" picking-mode="Ignore" />
-                                    <ui:Label class="slot__value" text="CYAN HUD" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" />
-                                <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                            </ui:Button>
-                            <ui:Button class="btn slot" name="slot-emote">
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                    <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                        <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                    <ui:Label class="slot__label" text="VICTORY EMOTE" picking-mode="Ignore" />
-                                    <ui:Label class="slot__value" text="SALUTE" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__chip" style="background-color: rgb(255,190,0);" picking-mode="Ignore" />
-                                <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                            </ui:Button>
-                            <ui:Button class="btn slot" name="slot-badge">
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="edge" picking-mode="Ignore" />
-                                <ui:VisualElement class="slot__ico" picking-mode="Ignore">
-                                    <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                        <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__text" picking-mode="Ignore">
-                                    <ui:Label class="slot__label" text="NAMEPLATE" picking-mode="Ignore" />
-                                    <ui:Label class="slot__value" text="PLATINUM II" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="slot__chip" style="background-color: rgb(255,46,176);" picking-mode="Ignore" />
-                                <ui:VisualElement class="chevron" picking-mode="Ignore" />
-                            </ui:Button>
+                        <ui:VisualElement class="page gx-rp" name="rp-fighter-hard" picking-mode="Ignore">
+                            <ui:VisualElement class="budget" picking-mode="Ignore">
+                                <ui:VisualElement class="budget__top" picking-mode="Ignore"><ui:Label class="eyebrow" text="POWER BUDGET" picking-mode="Ignore" /><ui:Label class="budget__val" text="84 / 100" name="budget-val" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:VisualElement class="budget__bar" picking-mode="Ignore"><ui:VisualElement class="budget__fill" style="width: 84%;" picking-mode="Ignore" /></ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slots-head" picking-mode="Ignore">
+                                <ui:Label class="eyebrow" text="HARDPOINTS" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="eyebrow eyebrow--accent" text="5 SLOTS" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slots" picking-mode="Ignore">
+                                <ui:ScrollView name="fighter-slots" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                                    <ui:Button class="btn slot" name="slot-primary"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--cannon" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="PRIMARY" picking-mode="Ignore" /><ui:Label class="slot__value" text="TWIN PULSE CANNON" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-secondary"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--missile" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="SECONDARY" picking-mode="Ignore" /><ui:Label class="slot__value" text="HOMING MISSILE" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-ordnance"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--ord" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="ORDNANCE" picking-mode="Ignore" /><ui:Label class="slot__value" text="SWARM MICRO-MISSILES" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-utility"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--util" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="UTILITY" picking-mode="Ignore" /><ui:Label class="slot__value" text="BOOST DASH" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-shield"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--shield" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="SHIELD CORE" picking-mode="Ignore" /><ui:Label class="slot__value" text="PHASE BARRIER" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="cta-row" picking-mode="Position">
+                                <ui:Button class="btn btn-cta customize-cta" name="btn-edit-loadout"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="EDIT LOADOUT" picking-mode="Ignore" /></ui:Button>
+                                <ui:Button class="btn btn-ghost" name="btn-customize-fighter"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-ghost__label" text="LOOK" picking-mode="Ignore" /></ui:Button>
+                            </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:Button class="btn btn-cta customize-cta" name="btn-customize-driver">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="CUSTOMIZE DRIVER" picking-mode="Ignore" />
-                        </ui:Button>
+
+                        <ui:VisualElement class="page page--hidden gx-rp" name="rp-fighter-skills" picking-mode="Ignore">
+                            <ui:VisualElement class="slots-head" picking-mode="Ignore">
+                                <ui:Label class="eyebrow" text="SKILLS" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="eyebrow eyebrow--accent" text="3 SLOTS" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="slots" picking-mode="Ignore">
+                                <ui:ScrollView name="fighter-skills" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                                    <ui:Button class="btn slot" name="slot-skill-a1"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--skill" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="ACTIVE I" picking-mode="Ignore" /><ui:Label class="slot__value" text="EMP BURST" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-skill-a2"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--skill" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="ACTIVE II" picking-mode="Ignore" /><ui:Label class="slot__value" text="EVASIVE ROLL" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-skill-p"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="gxi gxi--skill" picking-mode="Ignore"><ui:VisualElement class="gxi__a" picking-mode="Ignore" /><ui:VisualElement class="gxi__b" picking-mode="Ignore" /><ui:VisualElement class="gxi__c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="PASSIVE" picking-mode="Ignore" /><ui:Label class="slot__value" text="OVERCHARGE" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="abx" picking-mode="Ignore">
+                                <ui:VisualElement class="abx__top" picking-mode="Ignore"><ui:Label class="abx__src" text="COMBAT TRAIT  /  KAI NOVA" picking-mode="Ignore" /><ui:Label class="abx__use" text="ALL CLASSES" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="abx__name" text="AFTERBURN" picking-mode="Ignore" /><ui:Label class="abx__desc" text="Boost lasts 15% longer and recharges while drifting." picking-mode="Ignore" />
+                                <ui:VisualElement class="abx__tags" picking-mode="Ignore"><ui:Label class="abx-tag abx-tag--hit" text="BOOST" picking-mode="Ignore" /><ui:Label class="abx-tag" text="ENERGY" picking-mode="Ignore" /></ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Button class="btn btn-cta customize-cta" name="btn-edit-skills"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="EDIT SKILLS" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
+
                 <ui:VisualElement class="bottom" picking-mode="Ignore">
                     <ui:VisualElement class="carousel-wrap" picking-mode="Ignore">
                         <ui:VisualElement class="carousel-head" picking-mode="Ignore">
-                            <ui:Label class="eyebrow" text="DRIVERS" picking-mode="Ignore" />
-                            <ui:Label class="carousel-count" text="3 OWNED   /   3 LOCKED" picking-mode="Ignore" />
-                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                            <ui:VisualElement class="chips" picking-mode="Ignore">
-                                <ui:Button class="btn chip chip--active">
-                                    <ui:Label class="chip__label" text="ALL" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn chip">
-                                    <ui:Label class="chip__label" text="OWNED" picking-mode="Ignore" />
-                                </ui:Button>
-                                <ui:Button class="btn chip">
-                                    <ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" />
-                                </ui:Button>
+                            <ui:Label class="eyebrow" text="STARFIGHTERS" picking-mode="Ignore" /><ui:Label class="carousel-count" text="4 OWNED  /  2 LOCKED" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:VisualElement class="chips" picking-mode="Ignore"><ui:Button class="btn chip chip--active"><ui:Label class="chip__label" text="ALL" picking-mode="Ignore" /></ui:Button><ui:Button class="btn chip"><ui:Label class="chip__label" text="OWNED" picking-mode="Ignore" /></ui:Button><ui:Button class="btn chip"><ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:ScrollView class="carousel" name="fighter-carousel" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                            <ui:Button class="btn car rarity-epic car--active" name="fighter-0"><ui:VisualElement class="car__preview" name="fighter-preview-0" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="KAI SIGNATURE" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="VANGUARD MK-IV" picking-mode="Ignore" /><ui:Label class="car__role" text="INTERCEPTOR" picking-mode="Ignore" /><ui:Label class="car__state car__state--on" text="EQUIPPED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn car rarity-rare" name="fighter-1"><ui:VisualElement class="car__preview" name="fighter-preview-1" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="WRAITH" picking-mode="Ignore" /><ui:Label class="car__role" text="STEALTH STRIKER" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn car rarity-rare" name="fighter-2"><ui:VisualElement class="car__preview" name="fighter-preview-2" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="DAX SIGNATURE" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="TEMPEST" picking-mode="Ignore" /><ui:Label class="car__role" text="HEAVY BOMBER" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn car rarity-common" name="fighter-3"><ui:VisualElement class="car__preview" name="fighter-preview-3" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="AEGIS" picking-mode="Ignore" /><ui:Label class="car__role" text="SUPPORT" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn car rarity-epic car--locked" name="fighter-4"><ui:VisualElement class="car__preview" name="fighter-preview-4" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="tag car__sig" text="MIRA SIGNATURE" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="BANSHEE" picking-mode="Ignore" /><ui:Label class="car__role" text="ASSAULT" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="UNLOCK MIRA OR 4,800" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn car rarity-legendary car--locked" name="fighter-5"><ui:VisualElement class="car__preview" name="fighter-preview-5" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="car__info" picking-mode="Ignore"><ui:Label class="car__name" text="LEVIATHAN" picking-mode="Ignore" /><ui:Label class="car__role" text="CAPITAL CLASS" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="SEASON 04 PASS" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement></ui:Button>
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="actions accent-red" picking-mode="Ignore">
+                        <ui:Button class="btn btn-cta actions__main" name="btn-equip-fighter"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="EQUIP STARFIGHTER" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button class="btn btn-cta actions__main accent-amber hidden" name="btn-unlock-fighter"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="UNLOCK STARFIGHTER" picking-mode="Ignore" /></ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- DRIVER PANE -->
+            <ui:VisualElement class="page page--hidden accent-magenta" name="pane-driver" picking-mode="Ignore">
+                <ui:VisualElement class="body" picking-mode="Ignore">
+                    <ui:VisualElement class="col-left" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="VANGUARD  /  DRIVES EVERY CLASS" picking-mode="Ignore" />
+                        <ui:Label class="car-title" text="KAI NOVA" name="driver-name" picking-mode="Ignore" />
+                        <ui:VisualElement class="mastery" picking-mode="Ignore">
+                            <ui:VisualElement class="mastery__head" picking-mode="Ignore"><ui:Label class="eyebrow" text="MASTERY 7" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="mastery__num" text="3,420 / 5,000" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="mastery__bar" picking-mode="Ignore"><ui:VisualElement class="mastery__fill" style="width: 68%;" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button class="btn sig sig--compact" name="btn-signature-racer">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="sig__thumb" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sig__text" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="SIGNATURE RACER" picking-mode="Ignore" /><ui:Label class="sig__name" text="ZEPHYR GT-X" picking-mode="Ignore" /><ui:Label class="sig__state" text="UNLOCKED" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn sig sig--compact" name="btn-signature-fighter">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="sig__thumb" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sig__text" picking-mode="Ignore"><ui:Label class="eyebrow eyebrow--accent" text="SIGNATURE STARFIGHTER" picking-mode="Ignore" /><ui:Label class="sig__name" text="VANGUARD MK-IV" picking-mode="Ignore" /><ui:Label class="sig__state" text="UNLOCKED" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement class="stats stats--tight" picking-mode="Ignore">
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="DRIFT" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="" picking-mode="Ignore" /><ui:Label class="stat__value" text="82" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 82%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="BOOST" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="" picking-mode="Ignore" /><ui:Label class="stat__value" text="64" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 64%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="SHIELD" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="" picking-mode="Ignore" /><ui:Label class="stat__value" text="58" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 58%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="stat" picking-mode="Ignore"><ui:VisualElement class="stat__head" picking-mode="Ignore"><ui:Label class="stat__label" text="FIREPOWER" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="stat__delta" text="" picking-mode="Ignore" /><ui:Label class="stat__value" text="71" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="stat__track" picking-mode="Ignore"><ui:VisualElement class="stat__fill" style="width: 71%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 10%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 20%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 30%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 40%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 50%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 60%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 70%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 80%;" picking-mode="Ignore" /><ui:VisualElement class="stat__tick" style="left: 90%;" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
+
+                    <ui:VisualElement class="col-right" picking-mode="Ignore">
+                        <ui:VisualElement class="gx-tabs" picking-mode="Position">
+                            <ui:Button name="tab-driver-gear" class="btn gx-tab gx-tab--on"><ui:Label class="gx-tab__t" text="GEAR" picking-mode="Ignore" /></ui:Button>
+                            <ui:Button name="tab-driver-traits" class="btn gx-tab"><ui:Label class="gx-tab__t" text="TRAITS" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="page gx-rp" name="rp-driver-gear" picking-mode="Ignore">
+                            <ui:VisualElement class="slots-head" picking-mode="Ignore">
+                                <ui:Label class="eyebrow" text="EQUIPPED GEAR" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" /><ui:Label class="eyebrow eyebrow--accent" text="5 SLOTS" picking-mode="Ignore" />
                             </ui:VisualElement>
+                            <ui:VisualElement class="slots" picking-mode="Ignore">
+                                <ui:ScrollView name="driver-slots" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                                    <ui:Button class="btn slot" name="slot-outfit"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--outfit" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="OUTFIT" picking-mode="Ignore" /><ui:Label class="slot__value" text="NEON VANGUARD" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="slot__chip" style="background-color: rgb(0,200,255);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-helmet"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="HELMET" picking-mode="Ignore" /><ui:Label class="slot__value" text="HALO MK2" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-visor"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--visor" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="VISOR" picking-mode="Ignore" /><ui:Label class="slot__value" text="CYAN MIRROR" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="slot__chip" style="background-color: rgb(0,229,255);" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-emote"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="EMOTE" picking-mode="Ignore" /><ui:Label class="slot__value" text="VICTORY SPIN" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                    <ui:Button class="btn slot" name="slot-badge"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:VisualElement class="slot__ico" picking-mode="Ignore"><ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore"><ui:VisualElement class="g g-a" picking-mode="Ignore" /><ui:VisualElement class="g g-b" picking-mode="Ignore" /><ui:VisualElement class="g g-c" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="slot__text" picking-mode="Ignore"><ui:Label class="slot__label" text="BADGE" picking-mode="Ignore" /><ui:Label class="slot__value" text="SEASON 03 CHAMPION" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:Button>
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+                            <ui:Button class="btn btn-cta customize-cta" name="btn-customize-driver"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="CUSTOMIZE DRIVER" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="page page--hidden gx-rp" name="rp-driver-traits" picking-mode="Ignore">
+                            <ui:ScrollView class="gx-abil-wrap" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" picking-mode="Position">
+                                <ui:VisualElement class="abx" picking-mode="Ignore">
+                                    <ui:VisualElement class="abx__top" picking-mode="Ignore"><ui:Label class="abx__src" text="RACING PASSIVE" picking-mode="Ignore" /><ui:Label class="abx__use" text="RACER / BALL" picking-mode="Ignore" /></ui:VisualElement>
+                                    <ui:Label class="abx__name" text="PHASE DRIFT" picking-mode="Ignore" /><ui:Label class="abx__desc" text="Drifting charges a phase shield that absorbs the next collision." picking-mode="Ignore" />
+                                    <ui:VisualElement class="abx__tags" picking-mode="Ignore"><ui:Label class="abx-tag" text="DRIFT" picking-mode="Ignore" /><ui:Label class="abx-tag" text="SHIELD" picking-mode="Ignore" /></ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="abx" picking-mode="Ignore">
+                                    <ui:VisualElement class="abx__top" picking-mode="Ignore"><ui:Label class="abx__src" text="COMBAT TRAIT" picking-mode="Ignore" /><ui:Label class="abx__use" text="STARFIGHTER" picking-mode="Ignore" /></ui:VisualElement>
+                                    <ui:Label class="abx__name" text="AFTERBURN" picking-mode="Ignore" /><ui:Label class="abx__desc" text="Boost lasts 15% longer and recharges while drifting." picking-mode="Ignore" />
+                                    <ui:VisualElement class="abx__tags" picking-mode="Ignore"><ui:Label class="abx-tag" text="BOOST" picking-mode="Ignore" /><ui:Label class="abx-tag" text="ENERGY" picking-mode="Ignore" /></ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="gx-note" picking-mode="Ignore">
+                                    <ui:Label class="gx-note__t" text="Matching tags with Vehicle Ability Cores and Starfighter Skills unlocks synergy bonuses." picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:ScrollView>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="bottom" picking-mode="Ignore">
+                    <ui:VisualElement class="carousel-wrap" picking-mode="Ignore">
+                        <ui:VisualElement class="carousel-head" picking-mode="Ignore">
+                            <ui:Label class="eyebrow" text="DRIVERS" picking-mode="Ignore" /><ui:Label class="carousel-count" text="3 OWNED  /  3 LOCKED" picking-mode="Ignore" /><ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:VisualElement class="chips" picking-mode="Ignore"><ui:Button class="btn chip chip--active"><ui:Label class="chip__label" text="ALL" picking-mode="Ignore" /></ui:Button><ui:Button class="btn chip"><ui:Label class="chip__label" text="OWNED" picking-mode="Ignore" /></ui:Button><ui:Button class="btn chip"><ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
                         </ui:VisualElement>
                         <ui:ScrollView class="carousel carousel--drivers" name="driver-carousel" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn drv rarity-epic drv--active" name="driver-0">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-0" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="VANGUARD" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="KAI NOVA" picking-mode="Ignore" />
-                                    <ui:Label class="car__state car__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn drv rarity-rare" name="driver-1">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-1" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="BRUISER" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="DAX OROZCO" picking-mode="Ignore" />
-                                    <ui:Label class="car__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn drv rarity-common" name="driver-2">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-2" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="SCOUT" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="JUNO PARK" picking-mode="Ignore" />
-                                    <ui:Label class="car__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn drv rarity-legendary drv--locked" name="driver-3">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-3" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="DRIFTER" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="MIRA VOSS" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="1,800 CORES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn drv rarity-legendary drv--locked" name="driver-4">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-4" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="SPECTER" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="ZERO-7" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="2,400 CORES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn drv rarity-epic drv--locked" name="driver-5">
-                                <ui:VisualElement class="drv__portrait" name="driver-portrait-5" picking-mode="Ignore">
-                                    <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__veil" picking-mode="Ignore" />
-                                <ui:VisualElement class="car__lock" picking-mode="Ignore">
-                                    <ui:VisualElement class="lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                        <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="car__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="drv__info" picking-mode="Ignore">
-                                    <ui:Label class="drv__role" text="ENGINEER" picking-mode="Ignore" />
-                                    <ui:Label class="car__name" text="LYRA QUILL" picking-mode="Ignore" />
-                                    <ui:VisualElement class="car__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="car__req" text="PILOT LEVEL 30" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
+                            <ui:Button class="btn drv rarity-epic drv--active" name="driver-0"><ui:VisualElement class="drv__portrait" name="driver-portrait-0" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="VANGUARD" picking-mode="Ignore" /><ui:Label class="car__name" text="KAI NOVA" picking-mode="Ignore" /><ui:Label class="car__state car__state--on" text="EQUIPPED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn drv rarity-rare" name="driver-1"><ui:VisualElement class="drv__portrait" name="driver-portrait-1" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="BRUISER" picking-mode="Ignore" /><ui:Label class="car__name" text="DAX OROZCO" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn drv rarity-common" name="driver-2"><ui:VisualElement class="drv__portrait" name="driver-portrait-2" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="SCOUT" picking-mode="Ignore" /><ui:Label class="car__name" text="JUNO PARK" picking-mode="Ignore" /><ui:Label class="car__state" text="OWNED" picking-mode="Ignore" /></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn drv rarity-epic car--locked" name="driver-3"><ui:VisualElement class="drv__portrait" name="driver-portrait-3" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="DRIFTER" picking-mode="Ignore" /><ui:Label class="car__name" text="MIRA VOSS" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="UNLOCK IN SHOP" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn drv rarity-rare car--locked" name="driver-4"><ui:VisualElement class="drv__portrait" name="driver-portrait-4" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="TECHNICIAN" picking-mode="Ignore" /><ui:Label class="car__name" text="LYRA QUINN" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="3,200" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement></ui:Button>
+                            <ui:Button class="btn drv rarity-legendary car--locked" name="driver-5"><ui:VisualElement class="drv__portrait" name="driver-portrait-5" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement><ui:VisualElement class="car__veil" picking-mode="Ignore" /><ui:VisualElement class="car__lock" picking-mode="Ignore"><ui:VisualElement class="lock" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement><ui:VisualElement class="car__bar" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="drv__info" picking-mode="Ignore"><ui:Label class="drv__role" text="WILDCARD" picking-mode="Ignore" /><ui:Label class="car__name" text="ZERO" picking-mode="Ignore" /><ui:VisualElement class="car__reqrow" picking-mode="Ignore"><ui:VisualElement class="lock lock--sm" picking-mode="Ignore"><ui:VisualElement class="lock__shackle" picking-mode="Ignore" /><ui:VisualElement class="lock__body" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="car__req" text="SEASON 04 PASS" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement></ui:Button>
                         </ui:ScrollView>
                     </ui:VisualElement>
                     <ui:VisualElement class="actions accent-magenta" picking-mode="Ignore">
-                        <ui:Button class="btn btn-cta actions__main" name="btn-equip-driver">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="EQUIP DRIVER" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn btn-cta actions__main accent-amber hidden" name="btn-unlock-driver">
-                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                            <ui:Label class="btn-cta__label" text="UNLOCK IN SHOP" picking-mode="Ignore" />
-                        </ui:Button>
+                        <ui:Button class="btn btn-cta actions__main" name="btn-equip-driver"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="EQUIP DRIVER" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button class="btn btn-cta actions__main accent-amber hidden" name="btn-unlock-driver"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-cta__label" text="UNLOCK IN SHOP" picking-mode="Ignore" /></ui:Button>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        
     </ui:VisualElement>
+    
 </ui:UXML>

@@ -1,0 +1,608 @@
+/* =====================================================================
+   GARAGE CLASSES  (requires Common.uss)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   0. CLASS HELPERS + PURE RULESET
+   --------------------------------------------------------------------- */
+.if-racer, .if-fighter { display: none; }
+.gcls--racer .if-racer { display: flex; }
+.gcls--fighter .if-fighter { display: flex; }
+
+/* Mobile-friendly Ruleset Switch inside the Abilities tab */
+.gx-mode-switch {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding: 4px;
+    background-color: var(--c-fill-soft);
+    border-width: 1px;
+    border-color: var(--c-hair-strong);
+}
+
+.gx-mode-pill {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 46px;
+    margin-right: 4px;
+    padding: 0 12px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gx-mode-pill:last-child { margin-right: 0; }
+.gx-mode-pill--on, .gx-mode-pill--on:hover, .gx-mode-pill--on:focus {
+    background-color: var(--accent-soft);
+    border-bottom-width: 2px;
+    border-color: var(--accent);
+}
+
+.gx-mode-pill--pure.gx-mode-pill--on,
+.gx-mode-pill--pure.gx-mode-pill--on:hover {
+    background-color: rgba(255, 190, 0, 0.16);
+    border-bottom-width: 2px;
+    border-color: rgb(255, 190, 0);
+}
+
+.gx-mode-pill__t {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--c-text-2);
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+}
+
+.gx-mode-pill--on .gx-mode-pill__t { color: var(--c-text); }
+.gx-mode-pill--pure.gx-mode-pill--on .gx-mode-pill__t { color: rgb(255, 190, 0); }
+
+.gx-pure-note {
+    display: none;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background-color: rgba(255, 190, 0, 0.12);
+    border-left-width: 4px;
+    border-color: rgb(255, 190, 0);
+}
+
+.gx-pure .gx-pure-note { display: flex; }
+
+.gx-pure-note__badge {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgb(255, 190, 0);
+    margin-bottom: 4px;
+    -unity-font-style: bold;
+}
+
+.gx-pure-note__t {
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--c-text);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.gx-pure .stat__delta, .gx-pure .stat__delta-fill, .gx-pure .pi__delta { display: none; }
+.gx-pure .gx-abil-wrap { opacity: 0.35; }
+
+/* ---------------------------------------------------------------------
+   1. SMALL ICONS (shapes, no art needed)
+   --------------------------------------------------------------------- */
+.gxi { width: 32px; height: 32px; flex-shrink: 0; }
+.gxi__a, .gxi__b, .gxi__c { position: absolute; background-color: var(--accent); }
+
+.gxi--driver .gxi__a { left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background-color: rgba(0, 0, 0, 0); border-width: 3px; border-color: var(--accent); }
+.gxi--driver .gxi__b { left: 8px; top: 13px; width: 16px; height: 6px; }
+
+.gxi--racer .gxi__a { left: 5px; top: 2px; width: 5px; height: 28px; rotate: 24deg; opacity: 0.45; }
+.gxi--racer .gxi__b { left: 13px; top: 2px; width: 5px; height: 28px; rotate: 24deg; opacity: 0.75; }
+.gxi--racer .gxi__c { left: 21px; top: 2px; width: 5px; height: 28px; rotate: 24deg; }
+
+.gxi--fighter .gxi__a { left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 12px; background-color: rgba(0, 0, 0, 0); border-width: 3px; border-color: var(--accent); }
+.gxi--fighter .gxi__b { left: 14px; top: 0; width: 4px; height: 32px; opacity: 0.8; }
+.gxi--fighter .gxi__c { left: 0; top: 14px; width: 32px; height: 4px; opacity: 0.8; }
+
+.gxi--plus .gxi__a { left: 4px; top: 14px; width: 24px; height: 4px; }
+.gxi--plus .gxi__b { left: 14px; top: 4px; width: 4px; height: 24px; }
+
+.gxi--cannon .gxi__a { left: 5px; top: 3px; width: 7px; height: 24px; }
+.gxi--cannon .gxi__b { left: 20px; top: 3px; width: 7px; height: 24px; }
+.gxi--cannon .gxi__c { left: 3px; top: 25px; width: 26px; height: 4px; opacity: 0.6; }
+
+.gxi--missile .gxi__a { left: 13px; top: 11px; width: 6px; height: 18px; }
+.gxi--missile .gxi__b { left: 7px; top: 0; width: 0; height: 0; background-color: rgba(0, 0, 0, 0); border-left-width: 9px; border-right-width: 9px; border-bottom-width: 12px; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-bottom-color: var(--accent); }
+.gxi--missile .gxi__c { left: 7px; top: 25px; width: 18px; height: 4px; opacity: 0.6; }
+
+.gxi--ord .gxi__a { left: 2px; top: 18px; width: 11px; height: 11px; border-radius: 6px; }
+.gxi--ord .gxi__b { left: 19px; top: 18px; width: 11px; height: 11px; border-radius: 6px; opacity: 0.7; }
+.gxi--ord .gxi__c { left: 11px; top: 3px; width: 11px; height: 11px; border-radius: 6px; opacity: 0.45; }
+
+.gxi--util .gxi__a { left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background-color: rgba(0, 0, 0, 0); border-width: 3px; border-color: var(--accent); }
+.gxi--util .gxi__b { left: 12px; top: 12px; width: 8px; height: 8px; border-radius: 4px; }
+
+.gxi--shield .gxi__a { left: 2px; top: 2px; width: 28px; height: 28px; border-radius: 14px; background-color: rgba(0, 0, 0, 0); border-width: 3px; border-color: var(--accent); }
+.gxi--shield .gxi__b { left: 9px; top: 9px; width: 14px; height: 14px; border-radius: 7px; background-color: rgba(0, 0, 0, 0); border-width: 2px; border-color: var(--accent); opacity: 0.7; }
+
+.gxi--skill .gxi__a { left: 7px; top: 7px; width: 18px; height: 18px; rotate: 45deg; }
+.gxi--skill .gxi__b { left: 12px; top: 12px; width: 8px; height: 8px; rotate: 45deg; background-color: var(--c-ink); }
+
+.gxi--core .gxi__a { left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background-color: rgba(0, 0, 0, 0); border-width: 3px; border-color: var(--accent); }
+.gxi--core .gxi__b { left: 11px; top: 11px; width: 10px; height: 10px; border-radius: 5px; }
+.gxi--core .gxi__c { left: 14px; top: 0; width: 4px; height: 7px; }
+/* ---------------------------------------------------------------------
+   2. GARAGE BAR: Mobile-First Colorful Top Tab Strip
+   --------------------------------------------------------------------- */
+.gx-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-shrink: 0;
+    height: 54px;
+    margin-top: 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Controller prompts hidden on touch; toggle `.has-gamepad` on #root when controller active */
+.gx-bumper {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    margin: 0 12px 13px 0;
+    padding: 0 8px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.88);
+}
+
+.gx-bumper--r {
+    margin: 0 0 13px 12px;
+}
+
+.has-gamepad .gx-bumper {
+    display: flex;
+}
+
+.gx-bumper__t {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgb(12, 17, 29);
+    -unity-font-style: bold;
+}
+
+.gx-tabbar {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    margin: 0 14px 0 0;
+    padding: 0 14px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-property: background-color, scale;
+    transition-duration: 0.16s;
+}
+
+.gx-tabbar:focus,
+.gx-tabbar:active {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* Soft accent wash behind the active tab */
+.gx-tabbar__wash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    bottom: 0;
+    background-color: var(--accent-soft);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.gx-tabbar:hover .gx-tabbar__wash {
+    opacity: 0.45;
+}
+
+.gx-tabbar--on .gx-tabbar__wash,
+.gx-tabbar--on:hover .gx-tabbar__wash {
+    opacity: 1;
+}
+
+.gx-tabbar__top {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Colored class indicator pip (gives color even when inactive) */
+.gx-tabbar__dot {
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    rotate: 45deg;
+    background-color: var(--accent);
+    opacity: 0.65;
+    transition-property: opacity, scale;
+    transition-duration: 0.18s;
+}
+
+.gx-tabbar--on .gx-tabbar__dot {
+    opacity: 1;
+    scale: 1.2 1.2;
+}
+
+.gx-tabbar__label {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--c-text-2);
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+    transition-property: color;
+    transition-duration: 0.16s;
+}
+
+.gx-tabbar__sub {
+    margin-left: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-text-3);
+    white-space: nowrap;
+    -unity-font-style: bold;
+    transition-property: color;
+    transition-duration: 0.16s;
+}
+
+.gx-tabbar:hover .gx-tabbar__label {
+    color: var(--c-text);
+}
+
+/* Active state: vibrant accent text + crisp bottom bar */
+.gx-tabbar--on .gx-tabbar__label,
+.gx-tabbar--on:hover .gx-tabbar__label {
+    color: var(--accent);
+}
+
+.gx-tabbar--on .gx-tabbar__sub,
+.gx-tabbar--on:hover .gx-tabbar__sub {
+    color: var(--c-text);
+}
+
+.gx-tabbar__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background-color: var(--accent);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.gx-tabbar--on .gx-tabbar__line {
+    opacity: 1;
+}
+/* ---------------------------------------------------------------------
+   3. RIGHT COLUMN TABS (touch-friendly height & typography)
+   --------------------------------------------------------------------- */
+.gx-tabs {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.gx-tab {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 46px;
+    margin: 0 6px 0 0;
+    padding: 0 8px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--c-fill-soft);
+    border-bottom-width: 2px;
+    border-color: var(--c-hair-strong);
+    transition-property: background-color, border-color;
+    transition-duration: 0.16s;
+}
+
+.gx-tab:last-child { margin-right: 0; }
+.gx-tab:focus { border-color: var(--c-hair-strong); }
+.gx-tab:hover { background-color: var(--c-fill-mid); }
+.gx-tab--on, .gx-tab--on:hover, .gx-tab--on:focus {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.gx-tab__t {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--c-text-2);
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+}
+
+.gx-tab--on .gx-tab__t { color: var(--c-text); }
+
+.gx-rp {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.gx-abil-wrap {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------------
+   4. ABILITY CARDS + SYNERGY (mobile-readable scale)
+   --------------------------------------------------------------------- */
+.abx {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    background-color: var(--c-fill-soft);
+    border-left-width: 4px;
+    border-color: var(--accent);
+}
+
+.abx__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.abx__src {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+    -unity-font-style: bold;
+}
+
+.abx__use {
+    margin-left: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--c-text-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+    -unity-font-style: bold;
+}
+
+.abx__name {
+    margin-top: 4px;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+}
+
+.abx__desc {
+    margin-top: 4px;
+    font-size: 14px;
+    letter-spacing: 0px;
+    color: var(--c-text-2);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.abx__tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.abx-tag {
+    margin: 0 8px 4px 0;
+    padding: 4px 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-text-2);
+    background-color: var(--c-fill-mid);
+    -unity-font-style: bold;
+}
+
+.abx-tag--hit {
+    color: var(--c-ink);
+    background-color: var(--accent);
+}
+
+.syn {
+    flex-shrink: 0;
+    padding: 14px 16px;
+    background-color: var(--accent-soft);
+    border-left-width: 4px;
+    border-color: var(--accent);
+}
+
+.syn__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.syn__val {
+    margin-left: 10px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+    -unity-font-style: bold-and-italic;
+}
+
+.syn__meter {
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.syn__seg {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 9px;
+    margin-right: 4px;
+    background-color: var(--c-fill-mid);
+}
+
+.syn__seg:last-child { margin-right: 0; }
+.syn__seg--on { background-color: var(--accent); }
+
+.syn__note {
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0px;
+    color: var(--c-text-2);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+/* ---------------------------------------------------------------------
+   5. HARDPOINT BUDGET + SHARED BITS
+   --------------------------------------------------------------------- */
+.budget {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.budget__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.budget__val {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--c-text);
+    -unity-font-style: bold;
+}
+
+.budget__bar {
+    height: 6px;
+    margin-top: 5px;
+    background-color: var(--c-fill-mid);
+    overflow: hidden;
+}
+
+.budget__fill {
+    height: 100%;
+    background-color: var(--accent);
+    transition-property: width;
+    transition-duration: 0.25s;
+}
+
+.budget--over .budget__fill { background-color: rgb(255, 82, 96); }
+
+.cta-row {
+    flex-direction: row;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.cta-row .btn-cta {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 8px;
+}
+
+.cta-row .btn-cta .btn-cta__label {
+    font-size: 20px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cta-row .btn-ghost {
+    flex-shrink: 0;
+    min-width: 130px;
+    height: 74px;
+}
+
+.cta-row .btn-cta:last-child { margin-right: 0; }
+
+.gx-note {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 4px 0 8px 0;
+}
+
+.gx-note__t {
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--c-text-2);
+    white-space: normal;
+}
+
+.gx-note .tag {
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+/* ability cores (vehicle customization page) */
+.corec {
+    flex-shrink: 0;
+    width: 300px;
+    margin-right: 12px;
+    padding: 14px 16px 12px 16px;
+    background-color: var(--c-fill-soft);
+    border-top-width: 3px;
+    border-color: var(--accent);
+}
+
+.corec--eq { background-color: var(--accent-soft); }
+.corec__top { flex-direction: row; align-items: center; justify-content: space-between; }
+.corec__name {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--c-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+}
+.corec__desc { font-size: 13px; letter-spacing: 0px; color: var(--c-text-2); white-space: normal; -unity-text-align: upper-left; }
+.corec__tags { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+.corec__use { margin-top: 4px; font-size: 10px; letter-spacing: 3px; color: var(--c-text-3); -unity-font-style: bold; -unity-text-align: middle-left; }
+.corec__btn { flex-shrink: 0; height: 44px; margin-top: 8px; align-items: center; justify-content: center; background-color: var(--c-fill-mid); }
+.corec__btn:hover { background-color: var(--accent); }
+.corec__btn:hover .corec__btn-t { color: var(--c-ink); }
+.corec__btn-t { font-size: 12px; letter-spacing: 4px; color: var(--c-text); -unity-font-style: bold-and-italic; }
+.corec--eq .corec__btn { background-color: rgba(0, 0, 0, 0); border-width: 1px; border-color: var(--c-good); }
+.corec--eq .corec__btn-t { color: var(--c-good); }
+
+/* driver customization: preview the gear inside a vehicle class */
+.gx-preview { flex-direction: row; align-items: center; margin-top: 8px; }
+.gx-preview__lbl { margin-right: 12px; font-size: 10px; letter-spacing: 4px; color: var(--c-text-3); -unity-font-style: bold; }
+.gx-preview .chip { margin: 0 6px 0 0; }
+
