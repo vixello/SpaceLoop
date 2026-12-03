@@ -1,0 +1,86 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss?fileID=7433441132597879392&amp;guid=f1e0c419fffe5c54ea31b5bd59f0c918&amp;type=3#Common"/>
+    <Style src="project://database/Assets/Ui%20Toolkit/News/NewsPopup.uss?fileID=7433441132597879392&amp;guid=82ce09d3b4805a648ba33f714e063d65&amp;type=3#NewsPopup"/>
+    <ui:VisualElement name="np-root" picking-mode="Position" class="np-layer np-layer--hidden" style="display: none;">
+        <ui:VisualElement name="np-dialog" picking-mode="Position" class="np-dialog accent-cyan">
+            <ui:VisualElement picking-mode="Ignore" class="np-banner">
+                <ui:VisualElement name="np-banner-art" picking-mode="Ignore" class="np-banner__art"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-banner__shade"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-banner__fade np-banner__fade--1"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-banner__fade np-banner__fade--2"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-banner__tags">
+                    <ui:Label text="UPDATE" name="np-cat" picking-mode="Ignore" class="tag tag--accent"/>
+                    <ui:Label text="NEW" picking-mode="Ignore" class="tag tag--sale"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="np-banner__text">
+                    <ui:Label text="SEASON 04 IS LIVE" name="np-title" picking-mode="Ignore" class="np-title"/>
+                </ui:VisualElement>
+                <ui:Button name="np-close" class="btn np-x">
+                    <ui:VisualElement picking-mode="Ignore" class="np-x__bar"/>
+                    <ui:VisualElement picking-mode="Ignore" class="np-x__bar np-x__bar--b"/>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="np-meta">
+                <ui:Label text="OCT 20, 2026" name="np-meta-date" picking-mode="Ignore" class="np-meta__text"/>
+                <ui:Label text="BY THE NEON DRIFT TEAM" name="np-meta-author" picking-mode="Ignore" class="np-meta__text"/>
+                <ui:Label text="4 MIN READ" picking-mode="Ignore" class="np-meta__text"/>
+            </ui:VisualElement>
+            <ui:ScrollView name="np-body" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="np-body">
+                <ui:Label text="WHAT IS NEW" picking-mode="Ignore" class="np-h2"/>
+                <ui:Label text="SEASON 04 BRINGS THREE NEW MAPS, A FRESH REWARD PASS AND A FULL RANKED RESET. LOG IN TO CLAIM YOUR SEASON STARTER PACK." picking-mode="Ignore" class="np-p"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-li">
+                    <ui:VisualElement picking-mode="Ignore" class="np-li__dot"/>
+                    <ui:Label text="NEW MAPS: SKYLINE RUSH, GLACIER PASS AND DARK MATTER" picking-mode="Ignore" class="np-li__text"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="np-li">
+                    <ui:VisualElement picking-mode="Ignore" class="np-li__dot"/>
+                    <ui:Label text="NEON DRIFT PASS: 40 TIERS WITH A LEGENDARY GRAND REWARD" picking-mode="Ignore" class="np-li__text"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="np-li">
+                    <ui:VisualElement picking-mode="Ignore" class="np-li__dot"/>
+                    <ui:Label text="RANKED RESET: EVERYONE DROPS ONE RANK, PLACEMENTS ARE BACK" picking-mode="Ignore" class="np-li__text"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="np-img" picking-mode="Ignore" class="np-img"/>
+                <ui:Label text="BALANCE CHANGES" picking-mode="Ignore" class="np-h2"/>
+                <ui:Label text="WE LOOKED AT THE DATA FROM THE LAST SEASON AND ADJUSTED A FEW VEHICLES AND DRIVER ABILITIES TO KEEP RACES CLOSE." picking-mode="Ignore" class="np-p"/>
+                <ui:VisualElement picking-mode="Ignore" class="np-li">
+                    <ui:VisualElement picking-mode="Ignore" class="np-li__dot"/>
+                    <ui:Label text="ZEPHYR GT-X: ACCELERATION +3%" picking-mode="Ignore" class="np-li__text"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="np-li">
+                    <ui:VisualElement picking-mode="Ignore" class="np-li__dot"/>
+                    <ui:Label text="KAI NOVA: AFTERBURN DURATION 15% LONGER" picking-mode="Ignore" class="np-li__text"/>
+                </ui:VisualElement>
+                <ui:Label text="FULL PATCH NOTES ARE IN THE PATCH NOTES TAB OF THE NEWS SCREEN." picking-mode="Ignore" class="np-note"/>
+            </ui:ScrollView>
+            <ui:VisualElement picking-mode="Position" class="np-foot">
+                <ui:VisualElement name="np-pager" picking-mode="Position" class="np-pager np-pager--hidden">
+                    <ui:Button name="np-prev" class="btn np-arrow">
+                        <ui:VisualElement picking-mode="Ignore" class="chevron chevron--left"/>
+                    </ui:Button>
+                    <ui:Label text="1 / 3" name="np-count" picking-mode="Ignore" class="np-count"/>
+                    <ui:Button name="np-next" class="btn np-arrow">
+                        <ui:VisualElement picking-mode="Ignore" class="chevron"/>
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Button name="np-dontshow" class="np-dontshow np-dontshow--hidden">
+                    <ui:VisualElement picking-mode="Ignore" class="np-dontshow__box">
+                        <ui:VisualElement picking-mode="Ignore" class="np-dontshow__tick"/>
+                    </ui:VisualElement>
+                    <ui:Label text="DON&apos;T SHOW AGAIN" picking-mode="Ignore" class="np-dontshow__label"/>
+                </ui:Button>
+                <ui:VisualElement picking-mode="Ignore" class="spacer"/>
+                <ui:VisualElement picking-mode="Position" class="np-actions">
+                    <ui:Button name="btn-np-close" class="btn btn-ghost accent-cyan">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen"/>
+                        <ui:Label text="CLOSE" picking-mode="Ignore" class="btn-ghost__label"/>
+                    </ui:Button>
+                    <ui:Button name="btn-np-cta" class="btn btn-cta accent-cyan">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen"/>
+                        <ui:Label text="VIEW PASS" name="np-cta-label" picking-mode="Ignore" class="btn-cta__label"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,115 @@
+/* =====================================================================
+   NEWS POPUP  (requires Common.uss)
+   Article reader. Used from the News screen and for the announcement shown
+   when the game starts (add the login modifier class on the dialog to show
+   the "don't show again" toggle and the pager).
+
+   Layout rule that keeps everything inside the borders:
+     dialog   fixed width, max-height 88%, overflow hidden
+     banner   fixed height
+     body     the ONLY flexible part (grows and shrinks, scrolls inside)
+     footer   fixed height
+   Open: remove .np-layer--hidden on the root.
+
+   C# hooks (names): np-close, np-prev, np-next, np-count, np-title,
+   np-meta-date, np-meta-author, np-banner-art, np-body (ScrollView),
+   np-dontshow, btn-np-close, btn-np-cta.
+   Image slots: .np-banner__art, .np-img.
+   ===================================================================== */
+
+.np-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(3, 6, 13, 0.84);
+}
+
+.np-layer--hidden { display: none; }
+
+.np-dialog {
+    width: 1000px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    background-color: var(--c-surface);
+    border-top-width: 3px;
+    border-color: var(--accent);
+}
+
+/* banner */
+.np-banner { height: 250px; flex-shrink: 0; overflow: hidden; justify-content: flex-end; background-color: var(--c-fill-soft); }
+.np-banner__art { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--accent-soft); -unity-background-scale-mode: scale-and-crop; }
+.np-banner__shade { position: absolute; left: -26%; top: -50%; width: 78%; height: 200%; rotate: 24deg; background-color: rgba(3, 6, 13, 0.66); }
+.np-banner__fade { position: absolute; left: 0; right: 0; bottom: 0; background-color: rgba(3, 6, 13, 0.16); }
+.np-banner__fade--1 { height: 70%; }
+.np-banner__fade--2 { height: 40%; }
+.np-banner__tags { position: absolute; left: 36px; top: 24px; flex-direction: row; align-items: center; }
+.np-banner__tags .tag { margin-right: 8px; }
+.np-banner__text { padding: 0 90px 24px 36px; }
+.np-title { font-size: 48px; letter-spacing: 6px; color: var(--c-text); white-space: normal; -unity-font-style: bold-and-italic; -unity-text-align: lower-left; }
+
+.np-x {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(6, 10, 20, 0.8);
+    border-width: 0;
+}
+
+.np-x:hover { background-color: var(--accent); }
+.np-x__bar { position: absolute; left: 14px; top: 24px; width: 24px; height: 3px; rotate: 45deg; background-color: var(--c-text); }
+.np-x__bar--b { rotate: -45deg; }
+.np-x:hover .np-x__bar { background-color: var(--c-ink); }
+
+/* meta row */
+.np-meta { flex-direction: row; align-items: center; flex-shrink: 0; height: 46px; padding: 0 36px 0 36px; border-bottom-width: 1px; border-color: var(--c-hair); }
+.np-meta__text { margin-right: 24px; font-size: 11px; letter-spacing: 4px; color: var(--c-text-2); -unity-font-style: bold; }
+
+/* body (flexible, scrolls) */
+.np-body { flex-grow: 1; flex-shrink: 1; min-height: 120px; }
+.np-body .unity-scroll-view__content-container { padding: 22px 36px 22px 36px; }
+
+.np-h2 { margin: 18px 0 8px 0; font-size: 26px; letter-spacing: 5px; color: var(--c-text); -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.np-h2:first-child { margin-top: 0; }
+.np-p { margin: 0 0 12px 0; font-size: 15px; letter-spacing: 2px; color: var(--c-text-2); white-space: normal; -unity-text-align: upper-left; }
+.np-img { height: 220px; margin: 6px 0 16px 0; background-color: var(--accent-soft); -unity-background-scale-mode: scale-and-crop; }
+
+.np-li { flex-direction: row; align-items: flex-start; margin-bottom: 8px; }
+.np-li__dot { width: 8px; height: 8px; flex-shrink: 0; margin: 7px 16px 0 4px; rotate: 45deg; background-color: var(--accent); }
+.np-li__text { flex-grow: 1; flex-shrink: 1; font-size: 15px; letter-spacing: 2px; color: var(--c-text); white-space: normal; -unity-font-style: bold; -unity-text-align: upper-left; }
+
+.np-note { margin: 12px 0 0 0; padding: 12px 16px 12px 16px; font-size: 13px; letter-spacing: 2px; color: var(--c-text-2); white-space: normal; background-color: var(--c-fill-soft); border-left-width: 3px; border-color: var(--accent); -unity-text-align: upper-left; }
+
+/* footer */
+.np-foot { flex-direction: row; align-items: center; flex-shrink: 0; height: 92px; padding: 0 36px 0 36px; border-top-width: 1px; border-color: var(--c-hair); }
+
+.np-pager { flex-direction: row; align-items: center; }
+.np-arrow { width: 48px; height: 48px; margin: 0; padding: 0; align-items: center; justify-content: center; background-color: var(--c-fill-soft); border-width: 0; }
+.np-arrow:hover { background-color: var(--accent); }
+.np-arrow:hover .chevron { border-color: var(--c-ink); }
+.np-count { min-width: 80px; font-size: 13px; letter-spacing: 4px; color: var(--c-text-2); -unity-font-style: bold; -unity-text-align: middle-center; }
+.np-pager--hidden { display: none; }
+
+.np-dontshow { flex-direction: row; align-items: center; margin: 0 0 0 20px; padding: 0; background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.np-dontshow--hidden { display: none; }
+.np-dontshow__box { width: 22px; height: 22px; margin-right: 12px; align-items: center; justify-content: center; border-width: 2px; border-color: var(--c-text-3); }
+.np-dontshow__tick { width: 7px; height: 12px; margin-bottom: 3px; rotate: 45deg; opacity: 0; border-right-width: 3px; border-bottom-width: 3px; border-color: var(--c-ink); }
+.np-dontshow__label { font-size: 11px; letter-spacing: 3px; color: var(--c-text-2); -unity-font-style: bold; }
+.np-dontshow:hover .np-dontshow__box { border-color: var(--accent); }
+.np-dontshow--on .np-dontshow__box { background-color: var(--accent); border-color: var(--accent); }
+.np-dontshow--on .np-dontshow__tick { opacity: 1; }
+
+.np-actions { flex-direction: row; align-items: center; }
+.np-actions .btn-ghost { min-width: 150px; height: 56px; margin-right: 10px; }
+.np-actions .btn-cta { min-width: 240px; height: 56px; }

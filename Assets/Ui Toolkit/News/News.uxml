@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/Ui Toolkit/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/Ui Toolkit/News/News.uss" />
+    <ui:Template name="Scrims" src="project://database/Assets/Ui Toolkit/Common/Components/Scrims.uxml" />
+    <ui:Template name="ScreenHeader" src="project://database/Assets/Ui Toolkit/Common/Components/ScreenHeader.uxml" />
+    <ui:Template name="NewsPopup" src="project://database/Assets/Ui Toolkit/News/NewsPopup.uxml" />
+
+    <!-- News screen: category tabs, featured hero, feed. Hero and feed items open the NewsPopup instance at the bottom. Backdrop picture follows the featured item (nw-bg-art). -->
+    <ui:VisualElement name="root" class="screen" picking-mode="Position">
+        <ui:VisualElement class="nw-bg accent-cyan" name="nw-bg" picking-mode="Ignore">
+            <ui:VisualElement class="nw-bg__art" name="nw-bg-art" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-bg__dim" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--b1" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--b2" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--b3" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--b4" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--t1" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--t2" picking-mode="Ignore" />
+            <ui:VisualElement class="nw-vig nw-vig--t3" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Instance class="layer" template="Scrims" picking-mode="Ignore" />
+        <ui:VisualElement name="hud" class="layer hud" picking-mode="Ignore">
+            <ui:Instance template="ScreenHeader" name="screen-header" picking-mode="Ignore">
+                <ui:AttributeOverrides element-name="screen-eyebrow" text="UPDATES  /  EVENTS  /  PATCH NOTES" />
+                <ui:AttributeOverrides element-name="screen-title" text="NEWS" />
+            </ui:Instance>
+
+            <ui:VisualElement class="tabs-row nw-tabs" picking-mode="Position">
+<ui:Button class="btn tab tab--active accent-cyan" name="tab-all"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:Label class="tab__label" text="ALL" picking-mode="Ignore" /></ui:Button>
+<ui:Button class="btn tab accent-cyan" name="tab-updates"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:Label class="tab__label" text="UPDATES" picking-mode="Ignore" /><ui:Label class="tab__badge" text="1" picking-mode="Ignore" /></ui:Button>
+<ui:Button class="btn tab accent-magenta" name="tab-events"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:Label class="tab__label" text="EVENTS" picking-mode="Ignore" /><ui:Label class="tab__badge" text="1" picking-mode="Ignore" /></ui:Button>
+<ui:Button class="btn tab accent-amber" name="tab-patch"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:Label class="tab__label" text="PATCH NOTES" picking-mode="Ignore" /></ui:Button>
+<ui:Button class="btn tab accent-green" name="tab-community"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:VisualElement class="edge" picking-mode="Ignore" /><ui:Label class="tab__label" text="COMMUNITY" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="nw-body" picking-mode="Ignore">
+                <!-- FEATURED -->
+                <ui:Button name="news-hero" class="btn nw-hero accent-cyan">
+                    <ui:VisualElement name="nw-hero-art" class="nw-hero__art" picking-mode="Ignore" />
+                    <ui:VisualElement class="nw-hero__shade" picking-mode="Ignore" />
+                    <ui:VisualElement class="nw-hero__edge" picking-mode="Ignore" />
+                    <ui:VisualElement class="nw-hero__fade nw-hero__fade--1" picking-mode="Ignore" />
+                    <ui:VisualElement class="nw-hero__fade nw-hero__fade--2" picking-mode="Ignore" />
+                    <ui:VisualElement class="nw-hero__body" picking-mode="Ignore">
+                        <ui:VisualElement class="nw-hero__tags" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="UPDATE" picking-mode="Ignore" /><ui:Label class="tag tag--sale" text="NEW" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label class="nw-hero__title" text="SEASON 04 IS LIVE" name="nw-hero-title" picking-mode="Ignore" />
+                        <ui:Label class="nw-hero__sum" text="NEW MAPS, A NEW PASS AND RANKED RESETS. HERE IS EVERYTHING THAT CHANGED." name="nw-hero-sum" picking-mode="Ignore" />
+                        <ui:VisualElement class="nw-hero__foot" picking-mode="Ignore">
+                            <ui:VisualElement class="nw-hero__cta" picking-mode="Ignore"><ui:Label class="nw-hero__cta-text" text="READ MORE" picking-mode="Ignore" /><ui:VisualElement class="chevron" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="nw-hero__date" text="OCT 20  /  4 MIN READ" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="nw-dots" class="nw-dots" picking-mode="Ignore"><ui:VisualElement class="nw-dot nw-dot--on" picking-mode="Ignore" /><ui:VisualElement class="nw-dot" picking-mode="Ignore" /><ui:VisualElement class="nw-dot" picking-mode="Ignore" /><ui:VisualElement class="nw-dot" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:Button>
+
+                <!-- FEED -->
+                <ui:VisualElement class="nw-feed" picking-mode="Ignore">
+                    <ui:VisualElement class="nw-feed__head" picking-mode="Position">
+                        <ui:Label class="eyebrow eyebrow--accent" text="LATEST" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:Button name="btn-mark-read" class="nw-link" text="MARK ALL AS READ" />
+                    </ui:VisualElement>
+                    <ui:ScrollView class="nw-list" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                        <ui:Button name="ni-0" class="btn ni accent-cyan ni--sel">
+                            <ui:VisualElement class="ni__art art-a1" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="UPDATE" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 20" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="SEASON 04 IS LIVE" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-1" class="btn ni accent-magenta">
+                            <ui:VisualElement class="ni__art art-a2" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="EVENT" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 19" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="NEON GRAND PRIX STARTS NOW" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-2" class="btn ni accent-amber">
+                            <ui:VisualElement class="ni__art art-a3" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="PATCH" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 17" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="PATCH NOTES 0.9.5" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-3" class="btn ni accent-green ni--read">
+                            <ui:VisualElement class="ni__art art-a5" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="COMMUNITY" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 15" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="COMMUNITY GOAL: ONE MILLION LAPS" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-4" class="btn ni accent-cyan ni--read">
+                            <ui:VisualElement class="ni__art art-a4" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="UPDATE" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 12" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="NEW MAP: SKYLINE RUSH" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-5" class="btn ni accent-magenta ni--read">
+                            <ui:VisualElement class="ni__art art-a2" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="EVENT" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 10" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="GHOST RUSH BOUNTIES RETURN" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="ni-6" class="btn ni accent-amber ni--read">
+                            <ui:VisualElement class="ni__art art-a3" picking-mode="Ignore"><ui:VisualElement class="car__slash" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="ni__text" picking-mode="Ignore">
+                                <ui:VisualElement class="ni__top" picking-mode="Ignore"><ui:Label class="tag tag--accent" text="PATCH" picking-mode="Ignore" /><ui:Label class="ni__date" text="OCT 08" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label class="ni__title" text="HOTFIX 0.9.4.2" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="ni__dot" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- NEWS POPUP (hidden until opened) -->
+        <ui:Instance template="NewsPopup" name="news-popup" class="layer" />
+    </ui:VisualElement>
+</ui:UXML>
