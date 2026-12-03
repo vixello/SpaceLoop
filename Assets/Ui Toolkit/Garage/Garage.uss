@@ -57,7 +57,7 @@
 }
 .col-right .slot {
     height: 72px;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
     overflow: hidden;
     background-color: rgba(0, 0, 0, 0);
     background-image: url("project:/Assets/UI Toolkit/SlotFadeHorizontal.svg");
@@ -398,6 +398,10 @@
     align-items: center;
     flex-shrink: 0;
     margin-bottom: 8px;
+}
+
+.slots-label{
+    color: var(--c-text-2);
 }
 
 .slots {

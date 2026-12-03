@@ -200,6 +200,7 @@
 
                         <ui:VisualElement class="page gx-rp" name="rp-racer-parts" picking-mode="Ignore">
                             <ui:VisualElement class="slots-head" picking-mode="Ignore">
+                                <!-- slots-label -->
                                 <ui:Label class="eyebrow" text="EQUIPPED PARTS" picking-mode="Ignore" />
                                 <ui:VisualElement class="spacer" picking-mode="Ignore" />
                                 <ui:Label class="eyebrow eyebrow--accent" text="6 SLOTS" picking-mode="Ignore" />
