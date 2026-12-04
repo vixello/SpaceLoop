@@ -1,14 +1,707 @@
 /* =====================================================================
-   DRIVER CUSTOMIZATION  (requires Common.uss + Customize.uss)
-   Pages: outfit, helmet, visor, emote, badge. Outfits use tall tiles so
-   the portrait or render capture is readable. Outfits can be bought in
-   the shop or unlocked through mastery, level and passes.
+   DRIVER CUSTOMIZATION  (requires Common.uss + Customize.uss + GarageClasses.uss)
    ===================================================================== */
 
-/* Accent is magenta for the driver side of the garage */
-.tile__glyph .g { background-color: var(--accent); }
+/* ---------------------------------------------------------------------
+   0. RARITY TOKENS (sharp modern frames, zero rounded corners)
+   --------------------------------------------------------------------- */
+.rarity-common    { --rarity: rgb(168, 182, 204); --rarity-bg: rgba(168, 182, 204, 0.16); }
+.rarity-rare      { --rarity: rgb(0, 194, 255);   --rarity-bg: rgba(0, 194, 255, 0.18); }
+.rarity-epic      { --rarity: rgb(186, 85, 255);  --rarity-bg: rgba(186, 85, 255, 0.20); }
+.rarity-legendary { --rarity: rgb(255, 190, 24);  --rarity-bg: rgba(255, 190, 24, 0.22); }
 
-/* Slightly warmer scrim feel for portraits */
-.tile--tall .tile__portrait { background-color: rgba(255, 46, 176, 0.12); }
+.tile__glyph .g { background-color: var(--rarity); }
 
-.cz-detail__optlabel { margin-top: 16px; }
+.tile,
+.tile__art,
+.tile--tall .tile__portrait {
+    border-radius: 0;
+}
+
+.tile--tall .tile__portrait {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--rarity-bg);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.tile.rarity-common .tile__portrait    { background-color: rgba(168, 182, 204, 0.16); }
+.tile.rarity-rare .tile__portrait      { background-color: rgba(0, 194, 255, 0.18); }
+.tile.rarity-epic .tile__portrait      { background-color: rgba(186, 85, 255, 0.20); }
+.tile.rarity-legendary .tile__portrait { background-color: rgba(255, 190, 24, 0.22); }
+
+.tile.rarity-common .tile__bar    { background-color: rgb(168, 182, 204); }
+.tile.rarity-rare .tile__bar      { background-color: rgb(0, 194, 255); }
+.tile.rarity-epic .tile__bar      { background-color: rgb(186, 85, 255); }
+.tile.rarity-legendary .tile__bar { background-color: rgb(255, 190, 24); }
+
+.dc-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.dc-screen .scrim-l { display: none; }
+
+/* ---------------------------------------------------------------------
+   1. STAGE FRAME: corner brackets + light streaks
+   --------------------------------------------------------------------- */
+.dc-stage {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 28px;
+    padding: 6px 0 4px 0;
+}
+
+.dc-brk { position: absolute; width: 46px; height: 46px; border-color: var(--accent); opacity: 0.6; }
+.dc-brk--tl { left: 0;  top: 0;    border-left-width: 2px;  border-top-width: 2px; }
+.dc-brk--tr { right: 0; top: 0;    border-right-width: 2px; border-top-width: 2px; }
+.dc-brk--bl { left: 0;  bottom: 0; border-left-width: 2px;  border-bottom-width: 2px; }
+.dc-brk--br { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+
+.dc-streak { position: absolute; top: -20%; height: 150%; rotate: 24deg; background-color: var(--accent-soft); }
+.dc-streak--a { left: 4%;  width: 70px; opacity: 0.55; }
+.dc-streak--b { left: 9%;  width: 16px; opacity: 0.9; }
+.dc-streak--c { left: 62%; width: 8px;  opacity: 0.5; }
+/* ---------------------------------------------------------------------
+   2. STAGE BOTTOM HUD + FULL-BOTTOM-WIDTH DRIVER NODES & ABILITIES
+   --------------------------------------------------------------------- */
+.dc-stage__bot {
+    flex-direction: row;
+    align-items: flex-end;
+    margin: 0 0 8px 34px;
+    transition-property: opacity, translate;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+}
+
+.dc-stage__bot--hidden,
+.dc-roster-active .dc-stage__bot {
+    display: none;
+}
+
+.dc-id {
+    flex-direction: column;
+}
+
+.dc-id__toprow {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.dc-picker-btn {
+    height: 32px;
+    margin-left: 12px;
+    padding: 0 12px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.dc-picker-btn:hover {
+    background-color: var(--accent);
+}
+
+.dc-picker-btn:hover .chip__label {
+    color: var(--c-ink);
+}
+
+.dc-id__row { flex-direction: row; align-items: flex-end; margin-top: 2px; }
+
+.dc-id__first, .dc-id__last {
+    font-size: 84px;
+    letter-spacing: 6px;
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: lower-left;
+}
+
+.dc-id__first { color: var(--c-text); }
+.dc-id__last { margin-left: 20px; color: var(--accent); }
+
+.dc-id__meta { flex-direction: row; align-items: center; margin-top: 2px; }
+.dc-id__meta .tag { align-self: center; }
+
+.dc-id__lvl {
+    margin-left: 18px;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--c-text-2);
+    -unity-font-style: bold;
+}
+
+.dc-id__mastery { flex-direction: row; align-items: center; margin-left: 26px; }
+
+.dc-id__mlbl {
+    margin-right: 12px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--c-text-3);
+    -unity-font-style: bold;
+}
+
+.dc-id__bar { width: 170px; }
+
+.dc-ctl { flex-direction: column; align-items: flex-end; margin: 0 20px 6px 0; }
+.dc-ctl .gx-preview { margin: 0 0 8px 0; }
+.dc-ctl .gx-preview__lbl { min-width: 128px; -unity-text-align: middle-right; }
+.dc-ctl .gx-preview .chip { margin-right: 0; margin-left: 6px; }
+.dc-ctl .drag-hint { margin: 2px 0 0 0; }
+
+/* --- ROSTER-ONLY MODE: hide everything else, keep abilities + bottom full-width nodes --- */
+.dc-roster-active #screen-header,
+.dc-roster-active .dc-panel,
+.dc-roster-active .dc-brk,
+.dc-roster-active .dc-streak {
+    display: none;
+}
+
+.dc-roster-active .cz-body {
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+.dc-roster-active .dc-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- ROSTER OVERLAY WRAPPER --- */
+.dc-roster {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.dc-roster--open,
+.dc-roster-active .dc-roster {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- FLOATING LEFT DRIVER ABILITY & BIO READOUT --- */
+.dc-roster__info {
+    position: absolute;
+    left: 48px;
+    top: 44px;
+    width: 520px;
+    flex-direction: column;
+}
+
+.dc-rinfo__top {
+    flex-direction: row;
+    align-items: center;
+}
+
+.dc-rinfo__top .eyebrow {
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.dc-rinfo__lvl {
+    margin-left: 16px;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--c-text-2);
+    -unity-font-style: bold;
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.dc-rinfo__name {
+    margin-top: 2px;
+    font-size: 76px;
+    letter-spacing: 8px;
+    color: var(--c-text);
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+    text-shadow: 0px 4px 16px rgba(0, 0, 0, 0.9);
+}
+
+.dc-rinfo__tag {
+    margin-top: 2px;
+    max-width: 480px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--c-text);
+    white-space: normal;
+    -unity-font-style: bold;
+    -unity-text-align: upper-left;
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.dc-rinfo__chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 12px 0 16px 0;
+}
+
+.dc-rinfo__chips .tag {
+    margin: 0 8px 6px 0;
+}
+
+.dc-rabil {
+    padding-left: 16px;
+    border-left-width: 3px;
+    border-color: var(--accent);
+}
+
+.dc-rabil__label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+.dc-rabil__name {
+    margin-top: 2px;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--c-text);
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-left;
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.dc-rabil__text {
+    margin-top: 2px;
+    max-width: 460px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--c-text);
+    white-space: normal;
+    -unity-font-style: bold;
+    -unity-text-align: upper-left;
+    text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+/* --- BOTTOM FULL-WIDTH DRIVER NODES DOCK --- */
+.dc-roster__dock {
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 100%;
+    height: 224px;
+    padding: 0 48px 24px 48px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-roster__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+}
+
+.dc-roster__lbl { margin: 0; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9); }
+
+.dc-roster__actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.dc-roster__ok {
+    height: 36px;
+    min-width: 112px;
+    margin-right: 10px;
+    padding: 0 24px;
+    border-radius: 0;
+}
+
+.dc-roster__ok .btn-cta__label {
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.dc-roster__close {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 0;
+}
+
+.dc-roster__stage {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    min-height: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* Fixed horizontal track line across the dock */
+.dc-roster__line {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 48px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.dc-rost__arrow {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 26px;
+    background-color: rgba(6, 10, 20, 0.65);
+}
+
+.dc-rost__arrow--l { margin-right: 12px; }
+.dc-rost__arrow--r { margin-left: 12px; }
+
+.dc-rost__arrow:hover {
+    background-color: var(--accent);
+    scale: 1.1 1.1;
+}
+
+.dc-rost__arrow:hover .chevron {
+    border-color: var(--c-ink);
+}
+
+.dc-accordion-scroll {
+    flex-grow: 1;
+    min-width: 0;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-accordion-scroll > .unity-scroll-view__content-and-vertical-scroll-container,
+.dc-accordion-scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport {
+    flex-grow: 1;
+    min-height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-roster__track {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    flex-grow: 1;
+    min-width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* --- DRIVER NODES (matches DriverSelect.uss node styling) --- */
+.dc-rost {
+    position: relative;
+    flex-grow: 1;
+    max-width: 240px;
+    min-width: 120px;
+    height: 142px;
+    margin: 0 12px 0 12px;
+    padding: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: visible;
+    border-radius: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    transition-property: scale, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.dc-rost:hover {
+    scale: 1.06 1.06;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-rost__ring {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 42px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(8, 13, 26, 0.75);
+    overflow: hidden;
+    transition-property: scale, border-color;
+    transition-duration: 0.2s;
+}
+
+.dc-rost:hover .dc-rost__ring {
+    border-color: var(--accent);
+}
+
+.dc-rost--on .dc-rost__ring,
+.dc-rost--on:hover .dc-rost__ring {
+    scale: 1.22 1.22;
+    border-width: 4px;
+    border-color: var(--accent);
+}
+
+.dc-rost__img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.dc-rost__check {
+    display: none;
+    position: absolute;
+    top: 2px;
+    right: 26%;
+    padding: 3px 5px;
+    background-color: var(--accent);
+}
+
+.dc-rost--on .dc-rost__check {
+    display: flex;
+}
+
+.dc-rost__name {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--c-text-2);
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+    text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.95);
+    transition-property: color;
+    transition-duration: 0.18s;
+}
+
+.dc-rost:hover .dc-rost__name,
+.dc-rost--on .dc-rost__name {
+    color: var(--accent);
+}
+
+/* Locked Overlay */
+.dc-rost__veil {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(4, 7, 14, 0.68);
+}
+
+.dc-rost__lock {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.dc-rost--locked .dc-rost__veil,
+.dc-rost--locked .dc-rost__lock {
+    display: flex;
+}
+
+.dc-rost--locked .dc-rost__img {
+    opacity: 0.35;
+}
+
+.dc-rost--locked .dc-rost__name {
+    color: var(--c-text-3);
+}
+/* ---------------------------------------------------------------------
+   3. PANEL
+   --------------------------------------------------------------------- */
+.dc-panel {
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    width: 36%;
+    min-width: 540px;
+    max-width: 680px;}
+
+.dc-panel__accent { position: absolute; left: -1px; top: 0; width: 4px; height: 190px; background-color: var(--accent); }
+
+.dc-cats { flex-direction: row; flex-shrink: 0; margin-bottom: 12px; border-bottom-width: 1px; border-color: var(--c-hair); }
+
+.dc-cats .cat {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 64px;
+    margin: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-cats .cat:hover { background-color: var(--c-fill-soft); translate: 0 0; }
+.dc-cats .cat--active, .dc-cats .cat--active:hover { background-color: var(--accent-soft); }
+.dc-cats .cat .edge { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 0; }
+.dc-cats .cat:hover .edge { width: auto; height: 3px; }
+.dc-cats .cat--active .edge, .dc-cats .cat--active:hover .edge { width: auto; height: 4px; }
+
+/* ---------------------------------------------------------------------
+   4. HERO READOUT (styled by item rarity, never overridden by driver accent)
+   --------------------------------------------------------------------- */
+.dc-hero {
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 12px 16px 12px 26px;
+    border-radius: 0;
+    background-color: var(--rarity-bg);
+}
+
+.dc-hero__bar {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 5px;
+    background-color: var(--rarity);
+}
+
+.dc-hero__cat {
+    color: var(--rarity);
+}
+
+.dc-hero__num {
+    position: absolute;
+    right: 6px;
+    top: -34px;
+    font-size: 140px;
+    letter-spacing: -6px;
+    color: var(--rarity);
+    opacity: 0.16;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: upper-right;
+}
+
+.dc-hero__name {
+    margin-top: 4px;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--c-text);
+    white-space: normal;
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: upper-left;
+}
+
+.dc-hero .cz-detail__tags { margin-top: 6px; }
+.dc-hero .cz-detail__tags .tag {
+    color: var(--rarity);
+    border-color: var(--rarity);
+}
+
+.dc-hero .cz-detail__desc { margin-top: 8px; max-width: 520px; }
+
+.dc-hero .unlock-box { margin-top: 10px; padding: 8px 12px; border-radius: 0; }
+.dc-hero .unlock-box .lock { margin-right: 14px; }
+.dc-hero .unlock-box__text { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.dc-hero .unlock-box__req { font-size: 15px; letter-spacing: 2px; }
+.dc-hero .unlock-box__prog { margin-top: 0; margin-left: 12px; }
+.dc-hero .unlock-box__bar { height: 5px; margin-top: 8px; border-radius: 0; }
+
+.dc-hero__opts { flex-direction: row; align-items: center; margin-top: 10px; }
+.dc-hero__opts .cz-detail__optlabel { margin: 0 18px 0 0; }
+.dc-hero .cz-swatches { flex-wrap: nowrap; }
+.dc-hero .swatch { width: 32px; height: 32px; margin: 0 10px 0 0; border-radius: 0; }
+.dc-hero .swatch--on, .dc-hero .swatch--on:focus { border-width: 3px; }
+
+/* ---------------------------------------------------------------------
+   5. VERTICAL OUTFIT GRID CAROUSEL (taller + wrapping vertical scroll)
+   --------------------------------------------------------------------- */
+.dc-car {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.dc-car .cz-strip__title { font-size: 18px; letter-spacing: 5px; color: var(--c-text-2); }
+.dc-car .chips { margin-top: 0; }
+
+.dc-pages {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    height: 100%;
+}
+
+.dc-pages .page,
+.dc-car .cz-list {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    height: 100%;
+}
+/* Force vertical ScrollView content container to wrap cards into a multi-column grid */
+.dc-car .cz-list .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 8px;
+    padding-right: 0;
+    padding-bottom: 16px;
+}
+
+.dc-car .tile,
+.dc-car .tile--tall {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 32%;
+    height: 268px;
+    margin-right: 0;
+    margin-bottom: 14px;
+}
+
+.dc-car .tile .tile__art { height: 184px; }
+.dc-car .tile__name { font-size: 15px; letter-spacing: 1px; }
+.dc-car .tile__req { letter-spacing: 2px; }
+.dc-car .tile:hover { scale: 1.03 1.03; translate: 0 -4px; }
+
+.dc-car .tile--selected,
+.dc-car .tile--selected:hover,
+.dc-car .tile--selected:focus {
+    scale: 1.04 1.04;
+    translate: 0 -4px;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+}
+
+.dc-car .tile--selected .tile__bar { height: 5px; }
+/* ---------------------------------------------------------------------
+   6. EQUIP
+   --------------------------------------------------------------------- */
+.dc-actions { flex-shrink: 0; margin-top: 10px; }
+.dc-actions .cz-detail__main, .dc-actions .cz-detail__shop { height: 64px; border-radius: 0; }
+

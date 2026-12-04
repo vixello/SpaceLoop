@@ -1,123 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Style src="project://database/Assets/Ui Toolkit/Common/Common.uss" />
     <ui:Style src="project://database/Assets/Ui Toolkit/Common/Customize.uss" />
+    <ui:Style src="project://database/Assets/Ui Toolkit/Garage/GarageClasses.uss" />
     <ui:Style src="project://database/Assets/Ui Toolkit/Garage/DriverCustomization.uss" />
     <ui:Template name="Scrims" src="project://database/Assets/Ui Toolkit/Common/Components/Scrims.uxml" />
     <ui:Template name="ScreenHeader" src="project://database/Assets/Ui Toolkit/Common/Components/ScreenHeader.uxml" />
 
-    <!-- Separate customization view. Category buttons toggle which page in the bottom strip is visible. -->
-    <ui:VisualElement class="screen" name="root" picking-mode="Position">
+    <!--
+      DRIVER CUSTOMIZATION - cinematic locker.
+      STAGE (left, transparent): 3D driver hero, full-width .dc-stage__bot that hides when
+        .dc-roster opens, showing a wide horizontal skewed-accordion pilot chooser.
+      PANEL (right): category tabs -> outfit/item hero readout (rarity-colored) -> carousel -> equip.
+    -->
+    <ui:VisualElement class="screen dc-screen" name="root" picking-mode="Position">
         <ui:VisualElement class="layer drag-zone" name="rotate-drag-zone" picking-mode="Position" />
         <ui:Instance class="layer" template="Scrims" picking-mode="Ignore" />
         <ui:VisualElement class="layer hud" name="hud" picking-mode="Ignore">
             <ui:Instance template="ScreenHeader" name="screen-header" picking-mode="Ignore">
-                <ui:AttributeOverrides element-name="screen-eyebrow" text="KAI NOVA  /  3 OF 7 OUTFITS UNLOCKED" />
-                <ui:AttributeOverrides element-name="screen-title" text="WARDROBE" />
+                <ui:AttributeOverrides element-name="screen-eyebrow" text="KAI NOVA  /  3 OF 7 OUTFITS UNLOCKED  /  GEAR WORKS IN EVERY VEHICLE" />
+                <ui:AttributeOverrides element-name="screen-title" text="PILOT" />
             </ui:Instance>
-            <ui:VisualElement class="cz-body" picking-mode="Ignore">
-                <ui:VisualElement class="cz-rail accent-magenta" picking-mode="Ignore">
-                    <ui:Button class="btn cat cat--active" name="cat-outfit">
-                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                        <ui:VisualElement class="edge" picking-mode="Ignore" />
-                        <ui:VisualElement class="glyph glyph--outfit" picking-mode="Ignore">
-                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label class="cat__label" text="OUTFIT" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button class="btn cat" name="cat-helmet">
-                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                        <ui:VisualElement class="edge" picking-mode="Ignore" />
-                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label class="cat__label" text="HELMET" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button class="btn cat" name="cat-visor">
-                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                        <ui:VisualElement class="edge" picking-mode="Ignore" />
-                        <ui:VisualElement class="glyph glyph--visor" picking-mode="Ignore">
-                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label class="cat__label" text="VISOR" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button class="btn cat" name="cat-emote">
-                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                        <ui:VisualElement class="edge" picking-mode="Ignore" />
-                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label class="cat__label" text="EMOTE" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button class="btn cat" name="cat-badge">
-                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                        <ui:VisualElement class="edge" picking-mode="Ignore" />
-                        <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label class="cat__label" text="NAMEPLATE" picking-mode="Ignore" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement class="cz-center" picking-mode="Ignore">
-                    <ui:VisualElement class="chips cz-cams" picking-mode="Ignore">
-                        <ui:Button class="btn chip chip--active">
-                            <ui:Label class="chip__label" text="FULL" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn chip">
-                            <ui:Label class="chip__label" text="PORTRAIT" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn chip">
-                            <ui:Label class="chip__label" text="HELMET" picking-mode="Ignore" />
-                        </ui:Button>
-                    </ui:VisualElement>
+            <ui:VisualElement class="cz-body accent-magenta" name="cz-body" picking-mode="Ignore">
+
+                <!-- ================= STAGE ================= -->
+                <ui:VisualElement class="dc-stage" picking-mode="Ignore">
+                    <ui:VisualElement class="dc-streak dc-streak--a" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-streak dc-streak--b" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-streak dc-streak--c" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-brk dc-brk--tl" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-brk dc-brk--tr" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-brk dc-brk--bl" picking-mode="Ignore" />
+                    <ui:VisualElement class="dc-brk dc-brk--br" picking-mode="Ignore" />
+
                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                    <ui:Label class="drag-hint" text="DRAG TO ORBIT" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement class="cz-detail rarity-epic accent-magenta" picking-mode="Ignore">
-                    <ui:VisualElement class="cz-detail__bar" picking-mode="Ignore" />
-                    <ui:Label class="eyebrow eyebrow--accent" text="OUTFIT" name="detail-category" picking-mode="Ignore" />
-                    <ui:Label class="cz-detail__name" text="CRIMSON PILOT" name="detail-name" picking-mode="Ignore" />
-                    <ui:VisualElement class="cz-detail__tags" picking-mode="Ignore">
-                        <ui:Label class="tag" text="EPIC" picking-mode="Ignore" />
-                        <ui:Label class="cz-detail__state" text="LOCKED" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <ui:Label class="cz-detail__desc" text="RED AND BLACK RACING SUIT WITH REACTIVE SHOULDER LIGHTS. PART OF THE CRIMSON SET." picking-mode="Ignore" />
-                    <ui:VisualElement class="unlock-box" picking-mode="Ignore">
-                        <ui:VisualElement class="unlock-box__row" picking-mode="Ignore">
-                            <ui:VisualElement class="lock" picking-mode="Ignore">
-                                <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+
+                    <!-- STAGE BOTTOM HUD: hidden when pilot roster opens -->
+                    <ui:VisualElement class="dc-stage__bot" name="stage-bot" picking-mode="Ignore">
+                        <ui:VisualElement class="dc-id" name="driver-id-plate" picking-mode="Position">
+                            <ui:VisualElement class="dc-id__toprow" picking-mode="Position">
+                                <ui:Label class="eyebrow eyebrow--accent" text="ACTIVE DRIVER" picking-mode="Ignore" />
+                                <ui:Button class="btn chip dc-picker-btn" name="btn-open-roster">
+                                    <ui:Label class="chip__label" text="CHANGE PILOT" picking-mode="Ignore" />
+                                </ui:Button>
                             </ui:VisualElement>
-                            <ui:VisualElement class="unlock-box__text" picking-mode="Ignore">
-                                <ui:Label class="unlock-box__title" text="HOW TO UNLOCK" picking-mode="Ignore" />
-                                <ui:Label class="unlock-box__req" text="REACH KAI NOVA MASTERY 8" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-id__row" picking-mode="Ignore">
+                                <ui:Label class="dc-id__first" text="KAI" name="driver-first" picking-mode="Ignore" />
+                                <ui:Label class="dc-id__last" text="NOVA" name="driver-last" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="dc-id__meta" picking-mode="Ignore">
+                                <ui:Label class="tag tag--accent" text="BALANCED" name="driver-role" picking-mode="Ignore" />
+                                <ui:Label class="dc-id__lvl" text="PILOT LVL 14" picking-mode="Ignore" />
+                                <ui:VisualElement class="dc-id__mastery" picking-mode="Ignore">
+                                    <ui:Label class="dc-id__mlbl" text="MASTERY 7" picking-mode="Ignore" />
+                                    <ui:VisualElement class="pbar dc-id__bar" picking-mode="Ignore">
+                                        <ui:VisualElement class="pbar__fill" style="width: 88%;" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:VisualElement class="unlock-box__bar" picking-mode="Ignore">
-                            <ui:VisualElement class="unlock-box__fill" style="width: 88%;" picking-mode="Ignore" />
+
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+
+                        <ui:VisualElement class="dc-ctl" picking-mode="Ignore">
+                            <ui:VisualElement class="gx-preview" name="gx-cams" picking-mode="Position">
+                                <ui:Label class="gx-preview__lbl" text="CAMERA" picking-mode="Ignore" />
+                                <ui:Button class="btn chip chip--active" name="cam-full">
+                                    <ui:Label class="chip__label" text="FULL" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip" name="cam-portrait">
+                                    <ui:Label class="chip__label" text="PORTRAIT" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip" name="cam-helmet">
+                                    <ui:Label class="chip__label" text="HELMET" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="gx-preview" name="gx-preview" picking-mode="Position">
+                                <ui:Label class="gx-preview__lbl" text="PREVIEW IN" picking-mode="Ignore" />
+                                <ui:Button class="btn chip chip--active" name="preview-racer">
+                                    <ui:Label class="chip__label" text="RACER" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip" name="preview-fighter">
+                                    <ui:Label class="chip__label" text="STARFIGHTER" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                            <ui:Label class="drag-hint" text="DRAG TO ORBIT" picking-mode="Ignore" />
                         </ui:VisualElement>
-                        <ui:Label class="unlock-box__prog" text="MASTERY 7 / 8" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:Label class="eyebrow cz-detail__optlabel" text="OUTFIT COLOR" picking-mode="Ignore" />
-                    <ui:VisualElement class="cz-swatches" picking-mode="Position">
-                        <ui:Button class="btn swatch swatch--on" style="background-color: rgb(0,229,255);" />
-                        <ui:Button class="btn swatch" style="background-color: rgb(255,46,176);" />
-                        <ui:Button class="btn swatch" style="background-color: rgb(255,190,0);" />
-                        <ui:Button class="btn swatch" style="background-color: rgb(70,255,160);" />
-                        <ui:Button class="btn swatch" style="background-color: rgb(236,244,255);" />
-                        <ui:Button class="btn swatch" style="background-color: rgb(30,38,56);" />
+!-- FULL-BOTTOM-WIDTH PILOT ROSTER USING DRIVER NODES + FLOATING ABILITY READOUT -->
+<ui:VisualElement class="dc-roster" name="driver-roster" picking-mode="Ignore">
+
+    <!-- Floating Left Driver Abilities & Bio Readout (no wtags) -->
+    <ui:VisualElement class="dc-roster__info" name="roster-driver-info" picking-mode="Ignore">
+        <ui:VisualElement class="dc-rinfo__top" picking-mode="Ignore">
+            <ui:Label class="eyebrow eyebrow--accent" text="BALANCED" name="roster-driver-role" picking-mode="Ignore" />
+            <ui:Label class="dc-rinfo__lvl" text="PILOT LVL 14" name="roster-driver-lvl" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label class="dc-rinfo__name" text="KAI NOVA" name="roster-driver-name" picking-mode="Ignore" />
+        <ui:Label class="dc-rinfo__tag" text="A BURNED-OUT PILOT RETURNS TO AURELIA TO FIND WHO SABOTAGED THE LAST GRAND PRIX." name="roster-driver-tagline" picking-mode="Ignore" />
+        <ui:VisualElement class="dc-rinfo__chips" name="roster-driver-chips" picking-mode="Ignore">
+            <ui:Label class="tag tag--accent" text="ALL-ROUNDER" picking-mode="Ignore" />
+            <ui:Label class="tag tag--accent" text="DRIFT" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="dc-rabil" picking-mode="Ignore">
+            <ui:Label class="dc-rabil__label" text="PASSIVE ABILITY" picking-mode="Ignore" />
+            <ui:Label class="dc-rabil__name" text="PHASE DRIFT" name="roster-driver-passive" picking-mode="Ignore" />
+            <ui:Label class="dc-rabil__text" text="DRIFTING CHARGES A PHASE SHIELD THAT ABSORBS THE NEXT COLLISION." name="roster-driver-passive-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement class="spacer" picking-mode="Ignore" />
+
+    <!-- Bottom Full-Width Driver Nodes Dock -->
+    <ui:VisualElement class="dc-roster__dock" picking-mode="Position">
+        <ui:VisualElement class="dc-roster__head" picking-mode="Ignore">
+            <ui:Label class="eyebrow eyebrow--accent dc-roster__lbl" text="CHOOSE PILOT" picking-mode="Ignore" />
+            <ui:VisualElement class="dc-roster__actions" picking-mode="Position">
+                <ui:Button class="btn btn-cta dc-roster__ok" name="btn-confirm-roster">
+                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                    <ui:Label class="btn-cta__label" text="OK" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button class="btn chip dc-roster__close" name="btn-close-roster">
+                    <ui:Label class="chip__label" text="CANCEL" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="dc-roster__stage" picking-mode="Position">
+            <!-- Stationary line outside the ScrollView so it never moves when scrolling -->
+            <ui:VisualElement class="dc-roster__line" picking-mode="Ignore" />
+
+            <ui:Button class="btn dc-rost__arrow dc-rost__arrow--l" name="btn-roster-prev">
+                <ui:VisualElement class="chevron chevron--left" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:ScrollView class="dc-accordion-scroll" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" picking-mode="Position">
+                <ui:VisualElement class="dc-roster__track" picking-mode="Position">
+
+                    <!-- PILOT 1: KAI NOVA -->
+                    <ui:Button class="btn dc-rost accent-magenta dc-rost--on" name="driver-kai">
+                        <ui:VisualElement class="dc-rost__ring" picking-mode="Ignore">
+                            <ui:VisualElement class="dc-rost__img dc-rost__img--kai" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__veil" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__lock" picking-mode="Ignore">
+                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-rost__check" picking-mode="Ignore">
+                            <ui:VisualElement class="check" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="dc-rost__name" text="KAI NOVA" picking-mode="Ignore" />
+                    </ui:Button>
+
+                    <!-- PILOT 2: MIRA VOSS -->
+                    <ui:Button class="btn dc-rost accent-cyan" name="driver-mira">
+                        <ui:VisualElement class="dc-rost__ring" picking-mode="Ignore">
+                            <ui:VisualElement class="dc-rost__img dc-rost__img--mira" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__veil" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__lock" picking-mode="Ignore">
+                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-rost__check" picking-mode="Ignore">
+                            <ui:VisualElement class="check" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="dc-rost__name" text="MIRA VOSS" picking-mode="Ignore" />
+                    </ui:Button>
+
+                    <!-- PILOT 3: ZED OKAFOR -->
+                    <ui:Button class="btn dc-rost accent-amber" name="driver-zed">
+                        <ui:VisualElement class="dc-rost__ring" picking-mode="Ignore">
+                            <ui:VisualElement class="dc-rost__img dc-rost__img--zed" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__veil" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__lock" picking-mode="Ignore">
+                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-rost__check" picking-mode="Ignore">
+                            <ui:VisualElement class="check" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="dc-rost__name" text="ZED OKAFOR" picking-mode="Ignore" />
+                    </ui:Button>
+
+                    <!-- PILOT 4: JUNO RYE (LOCKED) -->
+                    <ui:Button class="btn dc-rost accent-violet dc-rost--locked" name="driver-juno">
+                        <ui:VisualElement class="dc-rost__ring" picking-mode="Ignore">
+                            <ui:VisualElement class="dc-rost__img dc-rost__img--juno" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__veil" picking-mode="Ignore" />
+                            <ui:VisualElement class="dc-rost__lock" picking-mode="Ignore">
+                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-rost__check" picking-mode="Ignore">
+                            <ui:VisualElement class="check" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="dc-rost__name" text="JUNO RYE" picking-mode="Ignore" />
+                    </ui:Button>
+
+                </ui:VisualElement>
+            </ui:ScrollView>
+
+            <ui:Button class="btn dc-rost__arrow dc-rost__arrow--r" name="btn-roster-next">
+                <ui:VisualElement class="chevron" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- ================= PANEL ================= -->
+                <ui:VisualElement class="dc-panel" picking-mode="Position">
+                    <ui:VisualElement class="dc-panel__accent" picking-mode="Ignore" />
+
+                    <ui:VisualElement class="dc-cats" picking-mode="Position">
+                        <ui:Button class="btn cat cat--active" name="cat-outfit">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="glyph glyph--outfit" picking-mode="Ignore">
+                                <ui:VisualElement class="g g-a" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="cat__label" text="OUTFIT" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn cat" name="cat-helmet">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
+                                <ui:VisualElement class="g g-a" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="cat__label" text="HELMET" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn cat" name="cat-visor">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="glyph glyph--visor" picking-mode="Ignore">
+                                <ui:VisualElement class="g g-a" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="cat__label" text="VISOR" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn cat" name="cat-emote">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
+                                <ui:VisualElement class="g g-a" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="cat__label" text="EMOTE" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn cat" name="cat-badge">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="edge" picking-mode="Ignore" />
+                            <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
+                                <ui:VisualElement class="g g-a" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g-c" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="cat__label" text="NAMEPLATE" picking-mode="Ignore" />
+                        </ui:Button>
                     </ui:VisualElement>
+
+                    <!-- HERO READOUT: selected item (styled by rarity-*, never overridden by driver accent) -->
+                    <ui:VisualElement class="dc-hero rarity-epic" name="detail" picking-mode="Position">
+                        <ui:Label class="dc-hero__num" text="01" name="detail-index" picking-mode="Ignore" />
+                        <ui:VisualElement class="dc-hero__bar" picking-mode="Ignore" />
+                        <ui:Label class="eyebrow dc-hero__cat" text="OUTFIT  /  CRIMSON SET" name="detail-category" picking-mode="Ignore" />
+                        <ui:Label class="dc-hero__name" text="CRIMSON PILOT" name="detail-name" picking-mode="Ignore" />
+                        <ui:VisualElement class="cz-detail__tags" picking-mode="Ignore">
+                            <ui:Label class="tag" text="EPIC" picking-mode="Ignore" />
+                            <ui:Label class="cz-detail__state" text="LOCKED" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="cz-detail__desc" text="RED AND BLACK RACING SUIT WITH REACTIVE SHOULDER LIGHTS. PART OF THE CRIMSON SET." picking-mode="Ignore" />
+                        <ui:VisualElement class="unlock-box" name="unlock-box" picking-mode="Ignore">
+                            <ui:VisualElement class="unlock-box__row" picking-mode="Ignore">
+                                <ui:VisualElement class="lock" picking-mode="Ignore">
+                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="unlock-box__text" picking-mode="Ignore">
+                                    <ui:Label class="unlock-box__title" text="HOW TO UNLOCK" picking-mode="Ignore" />
+                                    <ui:Label class="unlock-box__req" text="REACH KAI NOVA MASTERY 8" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:Label class="unlock-box__prog" text="MASTERY 7 / 8" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="unlock-box__bar" picking-mode="Ignore">
+                                <ui:VisualElement class="unlock-box__fill" style="width: 88%;" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-hero__opts" name="color-row" picking-mode="Position">
+                            <ui:Label class="eyebrow cz-detail__optlabel" text="OUTFIT COLOR" picking-mode="Ignore" />
+                            <ui:VisualElement class="cz-swatches" picking-mode="Position">
+                                <ui:Button class="btn swatch swatch--on" style="background-color: rgb(0,229,255);" />
+                                <ui:Button class="btn swatch" style="background-color: rgb(255,46,176);" />
+                                <ui:Button class="btn swatch" style="background-color: rgb(255,190,0);" />
+                                <ui:Button class="btn swatch" style="background-color: rgb(70,255,160);" />
+                                <ui:Button class="btn swatch" style="background-color: rgb(236,244,255);" />
+                                <ui:Button class="btn swatch" style="background-color: rgb(30,38,56);" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
                     <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                    <ui:VisualElement class="cz-detail__actions" picking-mode="Ignore">
+
+                    <!-- CARD CAROUSEL (sharp corners + rarity backgrounds) -->
+                    <ui:VisualElement class="cz-strip dc-car" picking-mode="Ignore">
+                        <ui:VisualElement class="cz-strip__head" picking-mode="Ignore">
+                            <ui:Label class="cz-strip__title" text="OUTFIT" name="strip-title" picking-mode="Ignore" />
+                            <ui:Label class="carousel-count" text="3 / 7 UNLOCKED" name="strip-count" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:VisualElement class="chips" picking-mode="Position">
+                                <ui:Button class="btn chip chip--active">
+                                    <ui:Label class="chip__label" text="ALL" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="UNLOCKED" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="dc-pages" picking-mode="Ignore">
+                            <ui:VisualElement class="page" name="page-outfit" picking-mode="Ignore">
+                                <ui:ScrollView class="cz-list" mode="Vertical" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                                    <ui:Button class="btn tile rarity-common tile--tall tile--equipped">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--street" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="tile__badge" picking-mode="Ignore">
+                                                <ui:VisualElement class="check" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="STREET RACER" picking-mode="Ignore" />
+                                            <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-rare tile--tall">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--ronin" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="NEON RONIN" picking-mode="Ignore" />
+                                            <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-rare tile--tall">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--arctic" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="ARCTIC OPS" picking-mode="Ignore" />
+                                            <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-epic tile--tall tile--locked tile--selected">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--crimson" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__lock" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="CRIMSON PILOT" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                                <ui:Label class="tile__req" text="KAI MASTERY 8" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--void" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__lock" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="VOID WALKER" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                                <ui:Label class="tile__req" text="SEASON 4 PASS" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--gold" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__lock" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="GOLD ELITE" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                                <ui:Label class="tile__req" text="2,400 CORES" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                    <ui:Button class="btn tile rarity-rare tile--tall tile--locked">
+                                        <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__art" picking-mode="Ignore">
+                                            <ui:VisualElement class="tile__portrait tile__art-img--chrome" picking-mode="Ignore">
+                                                <ui:VisualElement class="car__slash" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__lock" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                        <ui:VisualElement class="tile__info" picking-mode="Ignore">
+                                            <ui:Label class="tile__name" text="CHROME CADET" picking-mode="Ignore" />
+                                            <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
+                                                <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
+                                                    <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
+                                                    <ui:VisualElement class="lock__body" picking-mode="Ignore" />
+                                                </ui:VisualElement>
+                                                <ui:Label class="tile__req" text="PILOT LVL 20" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                    </ui:Button>
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+
+                            <!-- Keep your existing page-helmet, page-visor, page-emote, page-badge elements here -->
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="cz-detail__actions dc-actions" picking-mode="Position">
                         <ui:Button class="btn btn-ghost cz-detail__shop hidden" name="btn-goto-shop">
                             <ui:VisualElement class="sheen" picking-mode="Ignore" />
                             <ui:Label class="btn-ghost__label" text="SHOP" picking-mode="Ignore" />
@@ -130,624 +506,7 @@
                             <ui:Label class="btn-cta__label" text="LOCKED" picking-mode="Ignore" />
                         </ui:Button>
                     </ui:VisualElement>
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement class="cz-strip" picking-mode="Ignore">
-                <ui:VisualElement class="cz-strip__head" picking-mode="Ignore">
-                    <ui:Label class="cz-strip__title" text="OUTFIT" name="strip-title" picking-mode="Ignore" />
-                    <ui:Label class="carousel-count" text="3 / 7 UNLOCKED" name="strip-count" picking-mode="Ignore" />
-                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
-                    <ui:VisualElement class="chips" picking-mode="Ignore">
-                        <ui:Button class="btn chip chip--active">
-                            <ui:Label class="chip__label" text="ALL" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn chip">
-                            <ui:Label class="chip__label" text="UNLOCKED" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button class="btn chip">
-                            <ui:Label class="chip__label" text="LOCKED" picking-mode="Ignore" />
-                        </ui:Button>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement class="cz-strip__pages" picking-mode="Ignore">
-                    <ui:VisualElement class="page" name="page-outfit" picking-mode="Ignore">
-                        <ui:ScrollView class="cz-list" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn tile rarity-common tile--tall tile--equipped">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(0,229,255,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="check" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="STREET RACER" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(255,46,176,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="NEON RONIN" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(64,150,255,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="ARCTIC OPS" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-epic tile--tall tile--locked tile--selected">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(255,60,80,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="CRIMSON PILOT" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="KAI MASTERY 8" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(176,96,255,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="VOID WALKER" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="SEASON 4 PASS" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(255,190,0,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="GOLD ELITE" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="2,400 CORES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__portrait" style="background-color: rgba(200,210,225,0.22);" picking-mode="Ignore">
-                                        <ui:VisualElement class="car__slash" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="CHROME CADET" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="PILOT LVL 20" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="page page--hidden" name="page-helmet" picking-mode="Ignore">
-                        <ui:ScrollView class="cz-list" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn tile rarity-common tile--tall tile--equipped">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="check" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="STANDARD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="VIPER" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="HALO" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-epic tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="SKULL" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="WIN 25 RACES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--helmet" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="OROCHI" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="1,500 CORES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="page page--hidden" name="page-visor" picking-mode="Ignore">
-                        <ui:ScrollView class="cz-list" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn tile rarity-rare tile--tall tile--equipped">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(0,229,255);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="check" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="CYAN HUD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-common tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(255,46,176);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="MAGENTA HUD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-common tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(255,190,0);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="AMBER HUD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-common tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(70,255,160);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="GREEN HUD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-epic tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(176,96,255);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="VIOLET HUD" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="PILOT LVL 15" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__swatch" style="background-color: rgb(220,230,245);" picking-mode="Ignore">
-                                        <ui:VisualElement class="tile__shine" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="MIRROR" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="400 CORES" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="page page--hidden" name="page-emote" picking-mode="Ignore">
-                        <ui:ScrollView class="cz-list" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn tile rarity-common tile--tall tile--equipped">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="check" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="SALUTE" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="VICTORY SPIN" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-epic tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="DRIFT DANCE" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="KAI MASTERY 6" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="ZERO-G" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="SEASON 4 PASS" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--emote" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="FLEX" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="PILOT LVL 22" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="page page--hidden" name="page-badge" picking-mode="Ignore">
-                        <ui:ScrollView class="cz-list" mode="Horizontal" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
-                            <ui:Button class="btn tile rarity-epic tile--tall tile--equipped">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__badge" picking-mode="Ignore">
-                                        <ui:VisualElement class="check" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="PLATINUM II" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state tile__state--on" text="EQUIPPED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-common tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="ROOKIE" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-rare tile--tall">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="VANGUARD" picking-mode="Ignore" />
-                                    <ui:Label class="tile__state" text="OWNED" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:Button>
-                            <ui:Button class="btn tile rarity-legendary tile--tall tile--locked">
-                                <ui:VisualElement class="tile__bar" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__art" picking-mode="Ignore">
-                                    <ui:VisualElement class="tile__glyph" picking-mode="Ignore">
-                                        <ui:VisualElement class="glyph glyph--badge" picking-mode="Ignore">
-                                            <ui:VisualElement class="g g-a" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-b" picking-mode="Ignore" />
-                                            <ui:VisualElement class="g g-c" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="tile__veil" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__lock" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
-                                <ui:VisualElement class="tile__info" picking-mode="Ignore">
-                                    <ui:Label class="tile__name" text="GOLDEN ERA" picking-mode="Ignore" />
-                                    <ui:VisualElement class="tile__reqrow" picking-mode="Ignore">
-                                        <ui:VisualElement class="lock lock--sm" picking-mode="Ignore">
-                                            <ui:VisualElement class="lock__shackle" picking-mode="Ignore" />
-                                            <ui:VisualElement class="lock__body" picking-mode="Ignore" />
-                                        </ui:VisualElement>
-                                        <ui:Label class="tile__req" text="RANKED GOLD" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-                            </ui:Button>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
+
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
