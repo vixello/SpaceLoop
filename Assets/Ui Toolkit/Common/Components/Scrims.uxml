@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <ui:Style src="project://database/Assets/UI/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/UI Toolkit/Common/Common.uss" />
     <ui:VisualElement name="scrims" class="layer" picking-mode="Ignore">
         <ui:VisualElement class="scrim scrim-l" picking-mode="Ignore">
             <ui:VisualElement class="s s1" picking-mode="Ignore" />

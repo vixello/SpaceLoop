@@ -1,0 +1,245 @@
+/* =====================================================================
+   ACTIVITIES  (shared, requires Common.uss)
+   Suggested location: Assets/Ui Toolkit/Common/Activities.uss
+   Loaded by Multiplayer, RankedMatch, UnrankedMatch (and later by lobby,
+   results and the in-match HUD).
+
+   THE MODEL
+     Activity  = what you play:  RACING / STARFIGHTER / SPACE BALL
+     Queue     = how you play:   RANKED / UNRANKED (quick match, rooms)
+   Every screen carries ONE activity class on its root element:
+       act--race     act--fighter     act--ball
+   Content that only exists in some activities uses the helpers below.
+   Change the root class from C# and the whole screen switches.
+
+     .only-race       visible in racing only
+     .only-fighter    visible in starfighter only
+     .only-ball       visible in space ball only
+     .only-team       visible in starfighter and space ball (team modes)
+
+   Activity colors reuse the existing accent classes:
+     racing = accent-cyan, starfighter = accent-red, space ball = accent-green
+   Put the matching accent class on activity cards and activity chips.
+
+   NEW COMPONENTS
+     act-switch / act-card   activity selector (hub)
+     act-chip                read-only activity badge (matchmaking screens)
+     grav                    gravity tag, act-grav-mini on arena cards
+     mode-row / mode-opt     mode selector with a one line description
+     rule-grid / rule        match rules as tiles (limits, respawn, gravity)
+     qa                      "queue as" row (solo / duo / squad)
+     act-strip               mode + team size strip (unranked quick match)
+     qteams / qteam / qslot  two team slot columns (queue + match found)
+     act-tag                 tiny activity label for room rows
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   0. ACTIVITY VISIBILITY HELPERS
+   --------------------------------------------------------------------- */
+.only-race, .only-fighter, .only-ball, .only-team { display: none; }
+.act--race .only-race { display: flex; }
+.act--fighter .only-fighter { display: flex; }
+.act--ball .only-ball { display: flex; }
+.act--fighter .only-team, .act--ball .only-team { display: flex; }
+
+/* ---------------------------------------------------------------------
+   1. ACTIVITY SELECTOR (hub)
+   --------------------------------------------------------------------- */
+.act-switch { flex-direction: row; flex-shrink: 0; height: 88px; margin-top: 14px; }
+
+.act-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    margin: 0 10px 0 0;
+    padding: 0 20px 0 0;
+    overflow: hidden;
+    background-color: var(--c-surface);
+    border-bottom-width: 3px;
+    border-color: var(--c-hair-strong);
+    transform-origin: 50% 100%;
+    transition-property: background-color, translate;
+    transition-duration: 0.2s;
+}
+
+.act-card:last-child { margin-right: 0; }
+.act-card:focus { border-color: var(--c-hair-strong); }
+.act-card:hover { background-color: var(--c-surface-hi); translate: 0 -3px; }
+
+/* IMAGE SLOT: activity key art (dimmed until selected) */
+.act-card__art { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.4; background-color: var(--accent-soft); -unity-background-scale-mode: scale-and-crop; }
+.act-card__slash { position: absolute; right: 16%; top: -60%; width: 44px; height: 240%; rotate: 24deg; background-color: var(--accent-soft); }
+
+.act-card__ico { width: 88px; height: 100%; flex-shrink: 0; margin-right: 18px; align-items: center; justify-content: center; background-color: var(--accent-soft); }
+.act-card__text { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.act-card__eyebrow { font-size: 10px; letter-spacing: 4px; color: var(--accent); white-space: nowrap; -unity-font-style: bold; -unity-text-align: middle-left; }
+.act-card__title { font-size: 28px; letter-spacing: 5px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.act-card__sub { font-size: 10px; letter-spacing: 3px; color: var(--c-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-font-style: bold; -unity-text-align: middle-left; }
+.act-card__tag { position: absolute; right: 12px; top: 10px; }
+
+.act-card--sel, .act-card--sel:hover, .act-card--sel:focus { background-color: var(--accent-soft); border-color: var(--accent); translate: 0 0; }
+.act-card--sel .act-card__art { opacity: 1; }
+
+/* Glyphs drawn with plain shapes (swap for icon images any time) */
+.act-ico { width: 44px; height: 44px; align-items: center; justify-content: center; }
+.act-ico__bar { position: absolute; top: 2px; width: 8px; height: 40px; rotate: 24deg; background-color: var(--accent); }
+.act-ico__bar--a { left: 11px; }
+.act-ico__bar--b { left: 26px; opacity: 0.55; }
+.act-ico__ring { width: 34px; height: 34px; border-radius: 17px; border-width: 3px; border-color: var(--accent); }
+.act-ico__tick { position: absolute; background-color: var(--accent); }
+.act-ico__tick--t { left: 20px; top: 0; width: 4px; height: 9px; }
+.act-ico__tick--b { left: 20px; top: 35px; width: 4px; height: 9px; }
+.act-ico__tick--l { left: 0; top: 20px; width: 9px; height: 4px; }
+.act-ico__tick--r { left: 35px; top: 20px; width: 9px; height: 4px; }
+.act-ico__core { position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; border-radius: 8px; background-color: var(--accent); }
+.act-ico__orbit { position: absolute; left: 33px; top: 3px; width: 8px; height: 8px; border-radius: 4px; background-color: var(--c-text); }
+
+/* ---------------------------------------------------------------------
+   2. ACTIVITY CHIP (read-only badge on matchmaking screens)
+   --------------------------------------------------------------------- */
+.act-chip {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 8px 16px 8px 14px;
+    background-color: rgba(3, 6, 13, 0.62);
+    border-left-width: 3px;
+    border-color: var(--accent);
+}
+
+.act-chip:focus { border-color: var(--accent); }
+.act-chip:hover { background-color: var(--accent-soft); }
+.act-chip__dot { width: 10px; height: 10px; margin-right: 12px; rotate: 45deg; background-color: var(--accent); }
+.act-chip__text { font-size: 12px; letter-spacing: 3px; color: var(--c-text); -unity-font-style: bold; }
+.act-chip__sub { margin-left: 10px; font-size: 11px; letter-spacing: 3px; color: var(--c-text-2); -unity-font-style: bold; }
+.act-chip__change { margin-left: 16px; font-size: 10px; letter-spacing: 3px; color: var(--c-text-3); -unity-font-style: bold; }
+.act-chip:hover .act-chip__change { color: var(--accent); }
+
+/* ---------------------------------------------------------------------
+   3. GRAVITY
+   --------------------------------------------------------------------- */
+.grav { flex-direction: row; align-items: center; padding: 4px 10px 4px 8px; background-color: var(--c-fill-mid); }
+.grav__ico { width: 10px; height: 10px; margin-right: 8px; border-radius: 5px; border-width: 2px; border-color: var(--c-text); }
+.grav__text { font-size: 11px; letter-spacing: 3px; color: var(--c-text); -unity-font-style: bold; }
+.grav--zero .grav__ico { border-color: rgb(176, 96, 255); }
+.grav--zero .grav__text { color: rgb(200, 150, 255); }
+
+/* tiny label on arena cards (bottom right of the art) */
+.act-grav-mini { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px 2px 8px; font-size: 10px; letter-spacing: 2px; color: var(--c-text); background-color: rgba(3, 6, 13, 0.75); -unity-font-style: bold; }
+
+/* ---------------------------------------------------------------------
+   4. MODE SELECTOR, RULES, QUEUE AS
+   --------------------------------------------------------------------- */
+.mode-row { flex-direction: row; max-width: 780px; }
+
+.mode-opt {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin: 0 8px 0 0;
+    padding: 10px 14px 10px 14px;
+    align-items: flex-start;
+    background-color: var(--c-fill-soft);
+    border-bottom-width: 2px;
+    border-color: var(--c-hair-strong);
+}
+
+.mode-opt:last-child { margin-right: 0; }
+.mode-opt:focus { border-color: var(--c-hair-strong); }
+.mode-opt:hover { background-color: var(--c-fill-mid); }
+.mode-opt--sel, .mode-opt--sel:hover, .mode-opt--sel:focus { background-color: var(--accent-soft); border-color: var(--accent); }
+.mode-opt__title { font-size: 15px; letter-spacing: 3px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+.mode-opt__desc { font-size: 10px; letter-spacing: 2px; color: var(--c-text-2); white-space: normal; -unity-font-style: bold; -unity-text-align: upper-left; }
+
+.rule-grid { flex-direction: row; max-width: 780px; margin-top: 8px; }
+.rule { flex-grow: 1; flex-basis: 0; min-width: 0; margin-right: 8px; padding: 8px 12px 8px 12px; background-color: var(--c-fill-soft); border-left-width: 3px; border-color: var(--accent); }
+.rule:last-child { margin-right: 0; }
+.rule__lbl { font-size: 9px; letter-spacing: 3px; color: var(--c-text-3); -unity-font-style: bold; -unity-text-align: middle-left; }
+.rule__val { font-size: 18px; letter-spacing: 2px; color: var(--c-text); white-space: nowrap; -unity-font-style: bold-and-italic; -unity-text-align: middle-left; }
+
+.qa { flex-direction: row; align-items: center; max-width: 780px; margin-top: 10px; }
+.qa__lbl { width: 110px; flex-shrink: 0; font-size: 10px; letter-spacing: 4px; color: var(--c-text-3); -unity-font-style: bold; }
+.qa .chip { height: 38px; margin: 0 8px 0 0; }
+.qa__note { flex-shrink: 1; margin-left: 8px; font-size: 10px; letter-spacing: 2px; color: var(--c-text-3); white-space: normal; -unity-font-style: bold; }
+
+/* unranked quick match: mode + team size strip above the arena filter */
+.act-strip { flex-direction: row; align-items: center; flex-shrink: 0; margin-bottom: 12px; }
+.act-strip__group { flex-direction: row; align-items: center; }
+.act-strip__lbl { margin-right: 12px; font-size: 10px; letter-spacing: 4px; color: var(--c-text-3); -unity-font-style: bold; }
+.act-strip .chip { margin-right: 6px; }
+.act-strip__sep { width: 1px; height: 28px; margin: 0 16px 0 10px; background-color: var(--c-hair-strong); }
+
+/* ---------------------------------------------------------------------
+   5. TEAM SLOTS (queue overlay, searching and match found states)
+   Hide unused slots with .qteams--n1 / --n2 / --n3 (team size 1, 2, 3).
+   Slot states: .qslot--in (joined), .qslot--ready.
+   --------------------------------------------------------------------- */
+.qteams { flex-direction: row; margin: 14px 0 12px 0; align-self: stretch; }
+.qteam { flex-grow: 1; flex-basis: 0; margin-right: 12px; }
+.qteam:last-child { margin-right: 0; }
+.qteam__head { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.qteam__name { font-size: 11px; letter-spacing: 4px; -unity-font-style: bold; }
+.qteam--a .qteam__name { color: rgb(0, 229, 255); }
+.qteam--b .qteam__name { color: rgb(255, 46, 176); }
+.qteam__slots { flex-direction: row; }
+
+.qslot { flex-grow: 1; flex-basis: 0; height: 44px; margin-right: 4px; align-items: center; justify-content: center; background-color: var(--c-fill-mid); border-bottom-width: 3px; border-color: var(--c-hair); }
+.qslot:last-child { margin-right: 0; }
+.qslot__lbl { font-size: 9px; letter-spacing: 2px; color: var(--c-text-3); -unity-font-style: bold; }
+.qteam--a .qslot--in { background-color: rgba(0, 229, 255, 0.16); border-color: rgb(0, 229, 255); }
+.qteam--b .qslot--in { background-color: rgba(255, 46, 176, 0.16); border-color: rgb(255, 46, 176); }
+.qslot--in .qslot__lbl { color: var(--c-text); }
+.qteam--a .qslot--ready { background-color: rgb(0, 229, 255); border-color: rgb(0, 229, 255); }
+.qteam--b .qslot--ready { background-color: rgb(255, 46, 176); border-color: rgb(255, 46, 176); }
+.qslot--ready .qslot__lbl { color: var(--c-ink); }
+
+.qteams--n1 .qslot--i1, .qteams--n1 .qslot--i2, .qteams--n1 .qslot--i3 { display: none; }
+.qteams--n2 .qslot--i2, .qteams--n2 .qslot--i3 { display: none; }
+.qteams--n3 .qslot--i3 { display: none; }
+
+/* ---------------------------------------------------------------------
+   6. ROOMS
+   --------------------------------------------------------------------- */
+.act-tag { margin-right: 6px; }
+.act-filter { flex-direction: row; align-items: center; flex-shrink: 0; margin-bottom: 10px; }
+.act-filter .chip { margin-right: 6px; }
+
+/* ---------------------------------------------------------------------
+   7. PARTY SIZE (hub party bar)
+   Slot index classes pslot--i1..i3, party size classes party--max-1..4.
+   --------------------------------------------------------------------- */
+.party--max-1 .pslot--i1, .party--max-1 .pslot--i2, .party--max-1 .pslot--i3 { display: none; }
+.party--max-2 .pslot--i2, .party--max-2 .pslot--i3 { display: none; }
+.party--max-3 .pslot--i3 { display: none; }
+
+/* ---------------------------------------------------------------------
+   8. LANE SWITCH (RANKED | UNRANKED), same on every activity screen
+   Sits above the right-hand panel, as wide as the panel (34%), so the
+   dial and the panel read as one object. Put .ln-seg--on on the active
+   segment, navigation is done from C# (mode-ranked / mode-unranked).
+   The activity accent class on the root colors it.
+   --------------------------------------------------------------------- */
+.ln-row { flex-direction: row; justify-content: flex-end; flex-shrink: 0; margin-top: 14px; }
+.ln-dial { flex-direction: row; width: 34%; min-width: 520px; max-width: 640px; height: 52px; overflow: hidden; background-color: rgba(6, 10, 20, 0.9); border-top-left-radius: 26px; border-top-width: 2px; border-left-width: 1px; border-right-width: 1px; border-color: var(--c-hair-strong); }
+.ln-seg { flex-grow: 1; flex-basis: 0; flex-direction: row; align-items: center; justify-content: center; margin: 0; padding: 0; background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; }
+.ln-seg:hover { background-color: var(--c-fill-soft); }
+.ln-seg--on, .ln-seg--on:hover { background-color: var(--accent-soft); border-bottom-width: 3px; border-color: var(--accent); }
+.ln-seg__text { font-size: 15px; letter-spacing: 6px; color: var(--c-text-2); -unity-font-style: bold-and-italic; }
+.ln-seg--on .ln-seg__text { color: var(--c-text); }
+.ln-seg__sub { margin-left: 12px; font-size: 10px; letter-spacing: 3px; color: var(--c-text-3); -unity-font-style: bold; }
+.ln-seg--on .ln-seg__sub { color: var(--accent); }
+.ln-attach { margin-top: 0; }
+
+/* ---------------------------------------------------------------------
+   9. SHARED SCREEN SHAPE (all four activity lane screens)
+   left card | center stage | right panel, panels share top and bottom.
+   --------------------------------------------------------------------- */
+.lane-body { flex-direction: row; flex-grow: 1; }
+.lane-left { width: 30%; min-width: 440px; max-width: 540px; flex-shrink: 0; }
+.lane-center { flex-grow: 1; flex-shrink: 1; margin: 0 24px 0 24px; }
+.lane-right { width: 34%; min-width: 520px; max-width: 640px; flex-shrink: 0; }
+.panel-glass { background-color: rgba(6, 10, 20, 0.86); border-top-width: 2px; border-color: var(--accent); overflow: hidden; }

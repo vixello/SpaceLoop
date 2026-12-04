@@ -230,7 +230,7 @@
 .cz-strip .chips { margin-top: 8px; }
 .cz-strip .chip { height: 36px; margin-bottom: 0; }
 
-.cz-strip__pages { height: 270px; }
+.cz-strip__pages { height: 200px; }
 
 .cz-list { flex-grow: 1; }
 
