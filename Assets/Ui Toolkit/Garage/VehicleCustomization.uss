@@ -190,7 +190,6 @@
     margin: 0 0 8px 0;
     padding: 0 12px 0 0;
     overflow: hidden;
-    background-color: rgba(6, 10, 20, 0.78);
     border-left-width: 4px;
     border-color: var(--c-hair-strong);
 }
@@ -684,14 +683,14 @@
     -unity-font-style: bold;
 }
 /* ---------------------------------------------------------------------
-4. LOW STRIP + SUB-TABS + CAMERA ICONS + TILES
+4. LOW STRIP + SUB-TABS + CAMERA ICONS + TILES 
+    background-color: rgba(6, 10, 20, 0.82);
    --------------------------------------------------------------------- */
 .vc-strip {
     flex-direction: column;
     flex-shrink: 0;
     margin-top: 6px;
     padding: 6px 0 0 0;
-    background-color: rgba(6, 10, 20, 0.82);
     border-top-width: 1px;
     border-color: var(--c-hair-strong);
 }
