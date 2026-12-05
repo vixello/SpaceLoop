@@ -105,51 +105,18 @@
 .page--hidden { display: none; }
 
 .spacer { flex-grow: 1; }
-
 /* ---------------------------------------------------------------------
-   3. SCRIMS (stacked translucent strips fake a gradient behind the HUD)
+   3. VIGNETTE (full-screen radial edge darkening behind the HUD)
    --------------------------------------------------------------------- */
-.scrim { position: absolute; }
-.scrim-l { left: 0;  top: 0;   bottom: 0; width: 48%; }
-.scrim-r { right: 0; top: 0;   bottom: 0; width: 44%; }
-.scrim-t { left: 0;  right: 0; top: 0;    height: 22%; }
-.scrim-b { left: 0;  right: 0; bottom: 0; height: 32%; }
-
-.s { position: absolute; background-color: rgba(2, 5, 12, 0.11); }
-
-.scrim-l .s { left: 0;  top: 0;   bottom: 0; }
-.scrim-r .s { right: 0; top: 0;   bottom: 0; }
-.scrim-t .s { left: 0;  right: 0; top: 0; }
-.scrim-b .s { left: 0;  right: 0; bottom: 0; }
-
-.scrim-l .s1, .scrim-r .s1 { width: 100%; }
-.scrim-l .s2, .scrim-r .s2 { width: 82%; }
-.scrim-l .s3, .scrim-r .s3 { width: 64%; }
-.scrim-l .s4, .scrim-r .s4 { width: 46%; }
-.scrim-l .s5, .scrim-r .s5 { width: 30%; }
-.scrim-l .s6, .scrim-r .s6 { width: 16%; }
-
-.scrim-t .s1, .scrim-b .s1 { height: 100%; }
-.scrim-t .s2, .scrim-b .s2 { height: 82%; }
-.scrim-t .s3, .scrim-b .s3 { height: 64%; }
-.scrim-t .s4, .scrim-b .s4 { height: 46%; }
-.scrim-t .s5, .scrim-b .s5 { height: 30%; }
-.scrim-t .s6, .scrim-b .s6 { height: 16%; }
-
-/* ---------------------------------------------------------------------
-   4. TYPOGRAPHY HELPERS
-   --------------------------------------------------------------------- */
-.eyebrow {
-    font-size: 13px;
-    letter-spacing: 5px;
-    color: var(--c-text-3);
-    white-space: nowrap;
-    -unity-font-style: bold;
-    -unity-text-align: middle-left;
+.vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project:/Assets/UI Toolkit/Common/Vignette.svg");
+    -unity-background-scale-mode: stretch-to-fill;
 }
-
-.eyebrow--accent { color: var(--accent); }
-
 /* ---------------------------------------------------------------------
    5. BUTTON BASE + INTERACTION PRIMITIVES
    Every interactive element uses class "btn" (resets Unity's default look).

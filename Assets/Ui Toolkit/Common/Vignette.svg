@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="hudVignette" cx="50%" cy="46%" r="70%" fx="50%" fy="46%">
+      <stop offset="0%" stop-color="#02050c" stop-opacity="0" />
+      <stop offset="45%" stop-color="#02050c" stop-opacity="0.04" />
+      <stop offset="65%" stop-color="#02050c" stop-opacity="0.16" />
+      <stop offset="84%" stop-color="#02050c" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#02050c" stop-opacity="0.58" />
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#hudVignette)" />
+</svg>
