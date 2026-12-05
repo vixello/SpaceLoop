@@ -1,728 +1,1009 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss?fileID=7433441132597879392&amp;guid=f1e0c419fffe5c54ea31b5bd59f0c918&amp;type=3#Common" />
-    <Style src="project://database/Assets/Ui%20Toolkit/Popups/Popups.uss?fileID=7433441132597879392&amp;guid=c8d094e6a013300408ede7b3c6a9197a&amp;type=3#Popups" />
-    <ui:VisualElement name="popups" picking-mode="Ignore" class="popups layer">
-        <ui:VisualElement name="popup-link" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--link">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
+    <ui:Style src="project://database/Assets/Ui Toolkit/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/Ui Toolkit/Popups/Popups.uss" />
+
+    <!-- Shared popups. Load this as its own UIDocument above every screen, or include it as a template. All dialogs are hidden; remove the hidden class on the modal layer you need. Every dialog has the same structure: header band, body and footer action bar. Also room and reporting dialogs (removed from room, room closed, report player, report sent). Groups: account linking and data transfer, errors (generic, offline, update required, maintenance, session expired) and legal and privacy (terms viewer, consent, privacy choices, delete account). -->
+    <ui:VisualElement class="popups layer" name="popups" picking-mode="Ignore">
+        <ui:VisualElement class="modal-layer hidden" name="popup-link" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--link" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="ACCOUNT" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="LINK ACCOUNT" picking-mode="Ignore" class="dlg__title" />
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ACCOUNT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="LINK ACCOUNT" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label text="LINK A LOGIN METHOD SO YOU CAN RECOVER YOUR PROGRESS AND PLAY ON ANOTHER DEVICE." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="provs">
-                    <ui:VisualElement class="prov prov--linked">
-                        <ui:VisualElement picking-mode="Ignore" class="prov__logo prov__logo--google">
-                            <ui:VisualElement picking-mode="Ignore" class="g g--b" />
-                            <ui:VisualElement picking-mode="Ignore" class="g g--r" />
-                            <ui:VisualElement picking-mode="Ignore" class="g g--y" />
-                            <ui:VisualElement picking-mode="Ignore" class="g g--g" />
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Link a login method so you can recover your progress and play on another device." picking-mode="Ignore" />
+                    <ui:VisualElement class="provs" picking-mode="Ignore">
+                        <ui:VisualElement class="prov prov--linked" picking-mode="Position">
+                            <ui:VisualElement class="prov__logo prov__logo--google" picking-mode="Ignore">
+                                <ui:VisualElement class="g g--b" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g--r" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g--y" picking-mode="Ignore" />
+                                <ui:VisualElement class="g g--g" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="prov__text" picking-mode="Ignore">
+                                <ui:Label class="prov__name" text="GOOGLE" picking-mode="Ignore" />
+                                <ui:Label class="prov__sub" text="NOVA.RUNNER@GMAIL.COM" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn prov__btn prov__btn--linked" name="btn-unlink-google">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="prov__btn-text" text="UNLINK" picking-mode="Ignore" />
+                            </ui:Button>
                         </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="prov__text">
-                            <ui:Label text="GOOGLE" picking-mode="Ignore" class="prov__name" />
-                            <ui:Label text="NOVA.RUNNER@GMAIL.COM" picking-mode="Ignore" class="prov__sub" />
+                        <ui:VisualElement class="prov prov--open" picking-mode="Position">
+                            <ui:VisualElement class="prov__logo prov__logo--apple" picking-mode="Ignore" />
+                            <ui:VisualElement class="prov__text" picking-mode="Ignore">
+                                <ui:Label class="prov__name" text="APPLE" picking-mode="Ignore" />
+                                <ui:Label class="prov__sub" text="NOT LINKED" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn prov__btn prov__btn--open" name="btn-link-apple">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="prov__btn-text" text="LINK" picking-mode="Ignore" />
+                            </ui:Button>
                         </ui:VisualElement>
-                        <ui:Button name="btn-unlink-google" class="btn prov__btn prov__btn--linked">
-                            <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                            <ui:Label text="UNLINK" picking-mode="Ignore" class="prov__btn-text" />
+                        <ui:VisualElement class="prov prov--open" picking-mode="Position">
+                            <ui:VisualElement class="prov__logo prov__logo--fb" picking-mode="Ignore" />
+                            <ui:VisualElement class="prov__text" picking-mode="Ignore">
+                                <ui:Label class="prov__name" text="FACEBOOK" picking-mode="Ignore" />
+                                <ui:Label class="prov__sub" text="NOT LINKED" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn prov__btn prov__btn--open" name="btn-link-facebook">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="prov__btn-text" text="LINK" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="prov prov--soon" picking-mode="Position">
+                            <ui:VisualElement class="prov__logo prov__logo--more" picking-mode="Ignore" />
+                            <ui:VisualElement class="prov__text" picking-mode="Ignore">
+                                <ui:Label class="prov__name" text="MORE OPTIONS" picking-mode="Ignore" />
+                                <ui:Label class="prov__sub" text="COMING SOON" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn prov__btn prov__btn--soon" name="btn-link-more">
+                                <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                <ui:Label class="prov__btn-text" text="SOON" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label class="dlg__note" text="You need at least one linked login method." picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-link-close">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CLOSE" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-conflict" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-amber dlg--wide" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--warn" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="LINK GOOGLE ACCOUNT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="DATA TRANSFER NEEDED" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="This Google account already has progress. Choose which progress to keep. The other one will be replaced." picking-mode="Ignore" />
+                    <ui:VisualElement class="saves" picking-mode="Ignore">
+                        <ui:Button class="btn save" name="save-device">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="save__top" picking-mode="Ignore">
+                                <ui:Label class="tag" text="THIS DEVICE" picking-mode="Ignore" />
+                                <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                                <ui:VisualElement class="save__radio" picking-mode="Ignore">
+                                    <ui:VisualElement class="save__radio-dot" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="save__who" picking-mode="Ignore">
+                                <ui:VisualElement class="save__av" picking-mode="Ignore" />
+                                <ui:VisualElement class="save__names" picking-mode="Ignore">
+                                    <ui:Label class="save__pilot" text="GUEST_4821" picking-mode="Ignore" />
+                                    <ui:Label class="save__via" text="GUEST PROGRESS" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="save__stats" picking-mode="Ignore">
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="LEVEL" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="3" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="RANK" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="BRONZE II" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="PLAYTIME" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="1H 12M" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="CREDITS" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="4,200" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="VEHICLES" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="1" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="LAST PLAYED" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="TODAY" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
                         </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="prov prov--open">
-                        <ui:VisualElement picking-mode="Ignore" class="prov__logo prov__logo--apple" />
-                        <ui:VisualElement picking-mode="Ignore" class="prov__text">
-                            <ui:Label text="APPLE" picking-mode="Ignore" class="prov__name" />
-                            <ui:Label text="NOT LINKED" picking-mode="Ignore" class="prov__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="btn-link-apple" class="btn prov__btn prov__btn--open">
-                            <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                            <ui:Label text="LINK" picking-mode="Ignore" class="prov__btn-text" />
-                        </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="prov prov--open">
-                        <ui:VisualElement picking-mode="Ignore" class="prov__logo prov__logo--fb" />
-                        <ui:VisualElement picking-mode="Ignore" class="prov__text">
-                            <ui:Label text="FACEBOOK" picking-mode="Ignore" class="prov__name" />
-                            <ui:Label text="NOT LINKED" picking-mode="Ignore" class="prov__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="btn-link-facebook" class="btn prov__btn prov__btn--open">
-                            <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                            <ui:Label text="LINK" picking-mode="Ignore" class="prov__btn-text" />
-                        </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="prov prov--soon">
-                        <ui:VisualElement picking-mode="Ignore" class="prov__logo prov__logo--more" />
-                        <ui:VisualElement picking-mode="Ignore" class="prov__text">
-                            <ui:Label text="MORE OPTIONS" picking-mode="Ignore" class="prov__name" />
-                            <ui:Label text="COMING SOON" picking-mode="Ignore" class="prov__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="btn-link-more" class="btn prov__btn prov__btn--soon">
-                            <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                            <ui:Label text="SOON" picking-mode="Ignore" class="prov__btn-text" />
-                        </ui:Button>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="YOU NEED AT LEAST ONE LINKED LOGIN METHOD." picking-mode="Ignore" class="dlg__note" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-link-close" class="btn btn-ghost dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CLOSE" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-conflict" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-amber dlg--wide">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--warn">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="LINK GOOGLE ACCOUNT" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="DATA TRANSFER NEEDED" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="THIS GOOGLE ACCOUNT ALREADY HAS PROGRESS. CHOOSE WHICH PROGRESS TO KEEP. THE OTHER ONE WILL BE REPLACED." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="saves">
-                    <ui:Button name="save-device" class="btn save">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:VisualElement picking-mode="Ignore" class="save__top">
-                            <ui:Label text="THIS DEVICE" picking-mode="Ignore" class="tag" />
-                            <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                            <ui:VisualElement picking-mode="Ignore" class="save__radio">
-                                <ui:VisualElement picking-mode="Ignore" class="save__radio-dot" />
+                        <ui:Button class="btn save save--sel" name="save-linked">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="save__top" picking-mode="Ignore">
+                                <ui:Label class="tag tag--accent" text="LINKED ACCOUNT" picking-mode="Ignore" />
+                                <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                                <ui:Label class="save__best" text="MORE PROGRESS" picking-mode="Ignore" />
+                                <ui:VisualElement class="save__radio" picking-mode="Ignore">
+                                    <ui:VisualElement class="save__radio-dot" picking-mode="Ignore" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="save__who">
-                            <ui:VisualElement picking-mode="Ignore" class="save__av" />
-                            <ui:VisualElement picking-mode="Ignore" class="save__names">
-                                <ui:Label text="GUEST_4821" picking-mode="Ignore" class="save__pilot" />
-                                <ui:Label text="GUEST PROGRESS" picking-mode="Ignore" class="save__via" />
+                            <ui:VisualElement class="save__who" picking-mode="Ignore">
+                                <ui:VisualElement class="save__av" picking-mode="Ignore" />
+                                <ui:VisualElement class="save__names" picking-mode="Ignore">
+                                    <ui:Label class="save__pilot" text="NOVA_RUNNER" picking-mode="Ignore" />
+                                    <ui:Label class="save__via" text="GOOGLE" picking-mode="Ignore" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="save__stats">
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="LEVEL" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="3" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="RANK" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="BRONZE II" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="PLAYTIME" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="1H 12M" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="CREDITS" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="4,200" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="VEHICLES" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="1" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="LAST PLAYED" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="TODAY" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                    </ui:Button>
-                    <ui:Button name="save-linked" class="btn save save--sel">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:VisualElement picking-mode="Ignore" class="save__top">
-                            <ui:Label text="LINKED ACCOUNT" picking-mode="Ignore" class="tag tag--accent" />
-                            <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                            <ui:Label text="MORE PROGRESS" picking-mode="Ignore" class="save__best" />
-                            <ui:VisualElement picking-mode="Ignore" class="save__radio">
-                                <ui:VisualElement picking-mode="Ignore" class="save__radio-dot" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="save__who">
-                            <ui:VisualElement picking-mode="Ignore" class="save__av" />
-                            <ui:VisualElement picking-mode="Ignore" class="save__names">
-                                <ui:Label text="NOVA_RUNNER" picking-mode="Ignore" class="save__pilot" />
-                                <ui:Label text="GOOGLE" picking-mode="Ignore" class="save__via" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="save__stats">
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="LEVEL" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="27" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="RANK" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="PLATINUM II" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="PLAYTIME" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="84H 40M" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="CREDITS" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="128,450" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="VEHICLES" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="4" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore" class="sstat">
-                                <ui:Label text="LAST PLAYED" picking-mode="Ignore" class="sstat__label" />
-                                <ui:Label text="2 DAYS AGO" picking-mode="Ignore" class="sstat__val" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="note-bad">
-                    <ui:Label text="THIS CANNOT BE UNDONE. THE PROGRESS YOU DO NOT KEEP IS DELETED." picking-mode="Ignore" class="note-bad__text" />
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-conflict-cancel" class="btn btn-ghost dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CANCEL" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-conflict-confirm" class="btn holdbtn accent-amber">
-                        <ui:VisualElement picking-mode="Ignore" class="holdbtn__fill" style="width: 0%;" />
-                        <ui:Label text="HOLD TO TRANSFER" picking-mode="Ignore" class="holdbtn__text" />
-                        <ui:Label text="KEEP LINKED" picking-mode="Ignore" class="holdbtn__sub" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-transfer" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="spin">
-                    <ui:VisualElement picking-mode="Ignore" class="spin__arc" />
-                </ui:VisualElement>
-                <ui:Label text="DATA TRANSFER" picking-mode="Ignore" class="eyebrow eyebrow--accent dlg__center" />
-                <ui:Label text="TRANSFERRING DATA" picking-mode="Ignore" class="dlg__title dlg__center" />
-                <ui:VisualElement picking-mode="Ignore" class="tsteps">
-                    <ui:VisualElement picking-mode="Ignore" class="tstep tstep--done">
-                        <ui:VisualElement picking-mode="Ignore" class="tstep__dot">
-                            <ui:VisualElement picking-mode="Ignore" class="check" />
-                        </ui:VisualElement>
-                        <ui:Label text="VERIFYING ACCOUNTS" picking-mode="Ignore" class="tstep__label" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="tstep tstep--active">
-                        <ui:VisualElement picking-mode="Ignore" class="tstep__dot" />
-                        <ui:Label text="UPLOADING PROGRESS" picking-mode="Ignore" class="tstep__label" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="tstep tstep--pending">
-                        <ui:VisualElement picking-mode="Ignore" class="tstep__dot" />
-                        <ui:Label text="MERGING PURCHASES" picking-mode="Ignore" class="tstep__label" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="tstep tstep--pending">
-                        <ui:VisualElement picking-mode="Ignore" class="tstep__dot" />
-                        <ui:Label text="FINISHING UP" picking-mode="Ignore" class="tstep__label" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="tbar">
-                    <ui:VisualElement name="transfer-fill" picking-mode="Ignore" class="tbar__fill" style="width: 46%;" />
-                </ui:VisualElement>
-                <ui:Label text="DO NOT CLOSE THE GAME. THIS TAKES A FEW SECONDS." picking-mode="Ignore" class="dlg__note dlg__center" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-transfer-done" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-green">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--ok">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="DATA TRANSFER" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="TRANSFER COMPLETE" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="YOUR PROGRESS IS NOW SAVED TO YOUR LINKED GOOGLE ACCOUNT." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="breakdown">
-                    <ui:VisualElement picking-mode="Ignore" class="brow">
-                        <ui:Label text="ACCOUNT" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="NOVA_RUNNER" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="brow">
-                        <ui:Label text="LEVEL" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="27" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="brow">
-                        <ui:Label text="LINKED WITH" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="GOOGLE" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-transfer-done" class="btn btn-cta dlg__btn accent-green">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CONTINUE" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-error" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-red">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--warn">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="ERROR" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="SOMETHING WENT WRONG" name="error-title" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="AN UNEXPECTED ERROR OCCURRED. PLEASE TRY AGAIN. IF IT KEEPS HAPPENING, CONTACT SUPPORT AND SHARE THE CODE BELOW." name="error-text" picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="errcode">
-                    <ui:VisualElement picking-mode="Ignore" class="errcode__main">
-                        <ui:Label text="ERROR CODE" picking-mode="Ignore" class="eyebrow" />
-                        <ui:Label text="ERR-4012" name="error-code" picking-mode="Ignore" class="errcode__val" />
-                    </ui:VisualElement>
-                    <ui:Button name="btn-copy-error" class="btn errcode__copy">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="COPY DETAILS" picking-mode="Ignore" class="errcode__copy-text" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement name="error-details-box" picking-mode="Ignore" class="errdetails hidden">
-                    <ui:Label text="Request: POST /v1/session  /  Status: 500  /  Trace: 7f3a-91c2-bb04  /  Build 1287" name="error-details" picking-mode="Ignore" class="errdetails__text" />
-                </ui:VisualElement>
-                <ui:Button name="btn-toggle-details" class="btn link">
-                    <ui:Label text="SHOW DETAILS" picking-mode="Ignore" class="link__text" />
-                </ui:Button>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-error-support" class="btn btn-ghost dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="SUPPORT" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-error-close" class="btn btn-ghost dlg__btn accent-red">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CLOSE" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-error-retry" class="btn btn-cta dlg__btn accent-red">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="RETRY" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-offline" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-amber">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--off">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="NETWORK" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="CONNECTION LOST" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="WE CANNOT REACH THE SERVER. CHECK YOUR INTERNET CONNECTION. WE WILL KEEP TRYING." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="retry">
-                    <ui:VisualElement picking-mode="Ignore" class="spin spin--sm">
-                        <ui:VisualElement picking-mode="Ignore" class="spin__arc" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="retry__text">
-                        <ui:Label text="RECONNECTING IN" picking-mode="Ignore" class="eyebrow" />
-                        <ui:Label text="5" name="retry-count" picking-mode="Ignore" class="retry__num" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-offline-quit" class="btn btn-ghost dlg__btn accent-amber">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="QUIT TO MENU" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-offline-retry" class="btn btn-cta dlg__btn accent-amber">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="RETRY NOW" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-update" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--up">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="UPDATE REQUIRED" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="NEW VERSION AVAILABLE" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="YOU NEED TO UPDATE THE GAME TO KEEP PLAYING ONLINE." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="ver">
-                    <ui:Label text="0.9.4" picking-mode="Ignore" class="ver__old" />
-                    <ui:VisualElement picking-mode="Ignore" class="ver__arrow">
-                        <ui:VisualElement picking-mode="Ignore" class="chevron" />
-                    </ui:VisualElement>
-                    <ui:Label text="0.9.5" picking-mode="Ignore" class="ver__new" />
-                    <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                    <ui:VisualElement picking-mode="Ignore" class="ver__size">
-                        <ui:Label text="DOWNLOAD" picking-mode="Ignore" class="eyebrow" />
-                        <ui:Label text="184 MB" picking-mode="Ignore" class="ver__size-val" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="notes">
-                    <ui:Label text="WHAT&apos;S NEW" picking-mode="Ignore" class="eyebrow notes__label" />
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="NEW PLANET: KRYOS" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="RANKED FIXES AND NEW REWARDS" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="PERFORMANCE IMPROVEMENTS" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-update-quit" class="btn btn-ghost dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="QUIT GAME" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-update-now" class="btn btn-cta dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="UPDATE NOW" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-maint" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-violet">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--tool">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="SERVERS" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="MAINTENANCE" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="WE ARE UPDATING THE SERVERS TO MAKE THE GAME BETTER. ONLINE MODES ARE UNAVAILABLE UNTIL IT ENDS." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="eta">
-                    <ui:Label text="BACK ONLINE IN" picking-mode="Ignore" class="eyebrow" />
-                    <ui:VisualElement picking-mode="Ignore" class="timer eta__timer">
-                        <ui:VisualElement picking-mode="Ignore" class="timer__cell">
-                            <ui:Label text="01" picking-mode="Ignore" class="timer__num" />
-                            <ui:Label text="H" picking-mode="Ignore" class="timer__unit" />
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="timer__cell">
-                            <ui:Label text="24" picking-mode="Ignore" class="timer__num" />
-                            <ui:Label text="M" picking-mode="Ignore" class="timer__unit" />
-                        </ui:VisualElement>
-                        <ui:VisualElement picking-mode="Ignore" class="timer__cell">
-                            <ui:Label text="10" picking-mode="Ignore" class="timer__num" />
-                            <ui:Label text="S" picking-mode="Ignore" class="timer__unit" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="SOLO MODES THAT DO NOT NEED A CONNECTION STAY AVAILABLE." picking-mode="Ignore" class="dlg__note" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-maint-quit" class="btn btn-ghost dlg__btn accent-violet">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="QUIT GAME" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-maint-retry" class="btn btn-cta dlg__btn accent-violet">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CHECK AGAIN" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-session" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-amber">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--lock">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="ACCOUNT" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="SESSION EXPIRED" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="YOU HAVE BEEN SIGNED OUT, OR YOU LOGGED IN ON ANOTHER DEVICE. SIGN IN AGAIN TO CONTINUE." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-session-quit" class="btn btn-ghost dlg__btn accent-amber">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CLOSE GAME" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-session-signin" class="btn btn-cta dlg__btn accent-amber">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="SIGN IN AGAIN" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-legal" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan dlg--wide dlg--tall">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--doc">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="LEGAL" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="TERMS OF SERVICE" name="legal-title" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="legal-tabs">
-                    <ui:Button class="btn chip chip--active">
-                        <ui:Label text="TERMS OF SERVICE" picking-mode="Ignore" class="chip__label" />
-                    </ui:Button>
-                    <ui:Button class="btn chip">
-                        <ui:Label text="PRIVACY POLICY" picking-mode="Ignore" class="chip__label" />
-                    </ui:Button>
-                    <ui:Button class="btn chip">
-                        <ui:Label text="COMMUNITY RULES" picking-mode="Ignore" class="chip__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="legal-meta">
-                    <ui:Label text="VERSION 3.1  /  UPDATED 1 SEP 2026" picking-mode="Ignore" class="legal-meta__text" />
-                    <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                    <ui:Button name="btn-legal-browser" class="btn link">
-                        <ui:Label text="OPEN IN BROWSER" picking-mode="Ignore" class="link__text" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:ScrollView name="legal-doc" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="doc">
-                    <ui:Label text="1. Using the game" picking-mode="Ignore" class="doc__h" />
-                    <ui:Label text="Apex Velocity is a free to play racing game. By creating an account or playing, you agree to these terms. If you do not agree, please do not use the game." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="You must be at least 13 years old, or the minimum age in your country, to create an account. If you are under 18, a parent or guardian should review these terms with you." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="2. Your account" picking-mode="Ignore" class="doc__h" />
-                    <ui:Label text="Keep your login details secure. You are responsible for activity on your account. Accounts cannot be sold or transferred to other people." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="We may suspend or close accounts that cheat, harass other players, abuse bugs, or break these terms." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="3. Virtual items and purchases" picking-mode="Ignore" class="doc__h" />
-                    <ui:Label text="Credits, Quantum Cores and other virtual items have no real world value and cannot be exchanged for money. Purchases are processed by your app store and follow its refund policy." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="4. Online play and conduct" picking-mode="Ignore" class="doc__h" />
-                    <ui:Label text="Be respectful in rooms and chat. Do not share offensive content, personal information or links to other services. Use the report option if someone breaks the rules." picking-mode="Ignore" class="doc__p" />
-                    <ui:Label text="5. Changes" picking-mode="Ignore" class="doc__h" />
-                    <ui:Label text="We may update these terms from time to time. We will tell you in the game when something important changes." picking-mode="Ignore" class="doc__p" />
-                </ui:ScrollView>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-legal-close" class="btn btn-cta dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CLOSE" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-consent" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--doc">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="ACTION NEEDED" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="WE UPDATED OUR TERMS" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="PLEASE REVIEW AND ACCEPT THE UPDATED TERMS AND PRIVACY POLICY TO KEEP PLAYING." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="notes">
-                    <ui:Label text="WHAT CHANGED" picking-mode="Ignore" class="eyebrow notes__label" />
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="CLEARER RULES FOR ROOMS AND CHAT" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="NEW OPTIONS TO MANAGE YOUR PRIVACY CHOICES" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="note">
-                        <ui:VisualElement picking-mode="Ignore" class="note__dot" />
-                        <ui:Label text="UPDATED RANKED LEAVER PENALTIES" picking-mode="Ignore" class="note__text" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="consent-links">
-                    <ui:Button name="btn-read-terms" class="btn link">
-                        <ui:Label text="READ TERMS" picking-mode="Ignore" class="link__text" />
-                    </ui:Button>
-                    <ui:Button name="btn-read-privacy" class="btn link">
-                        <ui:Label text="READ PRIVACY POLICY" picking-mode="Ignore" class="link__text" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:Button name="cb-consent" class="btn cb">
-                    <ui:VisualElement picking-mode="Ignore" class="cb__box" />
-                    <ui:Label text="I HAVE READ AND AGREE TO THE TERMS OF SERVICE AND PRIVACY POLICY" picking-mode="Ignore" class="cb__text" />
-                </ui:Button>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-consent-decline" class="btn btn-ghost dlg__btn accent-red">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="DECLINE" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-consent-accept" class="btn btn-cta dlg__btn accent-cyan btn-cta--disabled">
-                        <ui:Label text="ACCEPT" picking-mode="Ignore" class="btn-cta__label" />
-                    </ui:Button>
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="popup-privacy" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-cyan">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--lock">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="PRIVACY" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="YOUR PRIVACY CHOICES" picking-mode="Ignore" class="dlg__title" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label text="CHOOSE HOW WE USE YOUR DATA. REQUIRED DATA IS NEEDED FOR THE GAME TO WORK." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="prv">
-                    <ui:VisualElement picking-mode="Ignore" class="srow srow--fixed">
-                        <ui:VisualElement picking-mode="Ignore" class="srow__text">
-                            <ui:Label text="REQUIRED DATA" picking-mode="Ignore" class="srow__label" />
-                            <ui:Label text="ACCOUNT, PROGRESS AND SECURITY. ALWAYS ON." picking-mode="Ignore" class="srow__sub" />
-                        </ui:VisualElement>
-                        <ui:Label text="ALWAYS ON" picking-mode="Ignore" class="srow__req" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="srow">
-                        <ui:VisualElement picking-mode="Ignore" class="srow__text">
-                            <ui:Label text="ANALYTICS" picking-mode="Ignore" class="srow__label" />
-                            <ui:Label text="HELPS US IMPROVE THE GAME" picking-mode="Ignore" class="srow__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="sw-analytics" class="btn swbtn swbtn--on">
-                            <ui:VisualElement picking-mode="Ignore" class="switch">
-                                <ui:VisualElement picking-mode="Ignore" class="switch__knob" />
+                            <ui:VisualElement class="save__stats" picking-mode="Ignore">
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="LEVEL" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="27" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="RANK" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="PLATINUM II" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="PLAYTIME" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="84H 40M" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="CREDITS" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="128,450" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="VEHICLES" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="4" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="sstat" picking-mode="Ignore">
+                                    <ui:Label class="sstat__label" text="LAST PLAYED" picking-mode="Ignore" />
+                                    <ui:Label class="sstat__val" text="2 DAYS AGO" picking-mode="Ignore" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
                         </ui:Button>
                     </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="srow">
-                        <ui:VisualElement picking-mode="Ignore" class="srow__text">
-                            <ui:Label text="PERSONALIZED OFFERS" picking-mode="Ignore" class="srow__label" />
-                            <ui:Label text="SHOP OFFERS BASED ON HOW YOU PLAY" picking-mode="Ignore" class="srow__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="sw-offers" class="btn swbtn">
-                            <ui:VisualElement picking-mode="Ignore" class="switch">
-                                <ui:VisualElement picking-mode="Ignore" class="switch__knob" />
-                            </ui:VisualElement>
-                        </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="srow">
-                        <ui:VisualElement picking-mode="Ignore" class="srow__text">
-                            <ui:Label text="CRASH REPORTS" picking-mode="Ignore" class="srow__label" />
-                            <ui:Label text="SENDS ERROR INFORMATION WHEN THE GAME CRASHES" picking-mode="Ignore" class="srow__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="sw-crash" class="btn swbtn swbtn--on">
-                            <ui:VisualElement picking-mode="Ignore" class="switch">
-                                <ui:VisualElement picking-mode="Ignore" class="switch__knob" />
-                            </ui:VisualElement>
-                        </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="srow">
-                        <ui:VisualElement picking-mode="Ignore" class="srow__text">
-                            <ui:Label text="MARKETING EMAILS" picking-mode="Ignore" class="srow__label" />
-                            <ui:Label text="NEWS AND EVENTS BY EMAIL" picking-mode="Ignore" class="srow__sub" />
-                        </ui:VisualElement>
-                        <ui:Button name="sw-mail" class="btn swbtn">
-                            <ui:VisualElement picking-mode="Ignore" class="switch">
-                                <ui:VisualElement picking-mode="Ignore" class="switch__knob" />
-                            </ui:VisualElement>
-                        </ui:Button>
+                    <ui:VisualElement class="note-bad" picking-mode="Ignore">
+                        <ui:Label class="note-bad__text" text="This cannot be undone. The progress you do not keep is deleted." picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="prv-links">
-                    <ui:Button name="btn-export-data" class="btn link">
-                        <ui:Label text="EXPORT MY DATA" picking-mode="Ignore" class="link__text" />
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-conflict-cancel">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CANCEL" picking-mode="Ignore" />
                     </ui:Button>
-                    <ui:Button name="btn-delete-account" class="btn link link--red">
-                        <ui:Label text="DELETE MY ACCOUNT" picking-mode="Ignore" class="link__text" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-privacy-cancel" class="btn btn-ghost dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="CANCEL" picking-mode="Ignore" class="btn-ghost__label" />
-                    </ui:Button>
-                    <ui:Button name="btn-privacy-save" class="btn btn-cta dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="SAVE CHOICES" picking-mode="Ignore" class="btn-cta__label" />
+                    <ui:Button class="btn holdbtn fbtn accent-amber" name="btn-conflict-confirm">
+                        <ui:VisualElement class="holdbtn__fill" style="width: 0%;" picking-mode="Ignore" />
+                        <ui:Label class="holdbtn__text" text="HOLD TO TRANSFER" picking-mode="Ignore" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="popup-delete" class="modal-layer hidden" style="display: none;">
-            <ui:VisualElement picking-mode="Ignore" class="dlg accent-red">
-                <ui:VisualElement picking-mode="Ignore" class="dlg__bar" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__head">
-                    <ui:VisualElement picking-mode="Ignore" class="ico ico--warn">
-                        <ui:VisualElement picking-mode="Ignore" class="ico__a" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__b" />
-                        <ui:VisualElement picking-mode="Ignore" class="ico__c" />
+        <ui:VisualElement class="modal-layer hidden" name="popup-transfer" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan dlg--center" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:VisualElement class="spin" picking-mode="Ignore">
+                        <ui:VisualElement class="spin__arc" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="dlg__headtext">
-                        <ui:Label text="ACCOUNT" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
-                        <ui:Label text="DELETE ACCOUNT?" picking-mode="Ignore" class="dlg__title" />
+                    <ui:Label class="eyebrow eyebrow--accent dlg__center-text" text="DATA TRANSFER" picking-mode="Ignore" />
+                    <ui:Label class="dlg__title dlg__center-text" text="TRANSFERRING DATA" picking-mode="Ignore" />
+                    <ui:VisualElement class="tsteps" picking-mode="Ignore">
+                        <ui:VisualElement class="tstep tstep--done" picking-mode="Ignore">
+                            <ui:VisualElement class="tstep__dot" picking-mode="Ignore">
+                                <ui:VisualElement class="check" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="tstep__label" text="VERIFYING ACCOUNTS" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tstep tstep--active" picking-mode="Ignore">
+                            <ui:VisualElement class="tstep__dot" picking-mode="Ignore" />
+                            <ui:Label class="tstep__label" text="UPLOADING PROGRESS" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tstep tstep--pending" picking-mode="Ignore">
+                            <ui:VisualElement class="tstep__dot" picking-mode="Ignore" />
+                            <ui:Label class="tstep__label" text="MERGING PURCHASES" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="tstep tstep--pending" picking-mode="Ignore">
+                            <ui:VisualElement class="tstep__dot" picking-mode="Ignore" />
+                            <ui:Label class="tstep__label" text="FINISHING UP" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="tbar" picking-mode="Ignore">
+                        <ui:VisualElement class="tbar__fill" style="width: 46%;" name="transfer-fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label class="dlg__note dlg__center-text" text="Do not close the game. This takes a few seconds." picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-transfer-done" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-green" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--ok" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="DATA TRANSFER" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="TRANSFER COMPLETE" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label text="YOUR ACCOUNT AND ALL ITS DATA WILL BE DELETED AFTER A 30 DAY WAITING PERIOD. YOU CAN CANCEL BY LOGGING IN BEFORE THEN." picking-mode="Ignore" class="dlg__text" />
-                <ui:VisualElement picking-mode="Ignore" class="breakdown">
-                    <ui:VisualElement picking-mode="Ignore" class="brow brow--bad">
-                        <ui:Label text="PROGRESS AND RANK" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="DELETED" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="brow brow--bad">
-                        <ui:Label text="VEHICLES AND COSMETICS" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="DELETED" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="brow brow--bad">
-                        <ui:Label text="PURCHASES" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="NOT REFUNDED" picking-mode="Ignore" class="brow__val" />
-                    </ui:VisualElement>
-                    <ui:VisualElement picking-mode="Ignore" class="brow">
-                        <ui:Label text="WAITING PERIOD" picking-mode="Ignore" class="brow__label" />
-                        <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                        <ui:Label text="30 DAYS" picking-mode="Ignore" class="brow__val" />
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Your progress is now saved to your linked Google account." picking-mode="Ignore" />
+                    <ui:VisualElement class="breakdown" picking-mode="Ignore">
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="ACCOUNT" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="NOVA_RUNNER" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="LEVEL" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="27" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="LINKED WITH" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="GOOGLE" picking-mode="Ignore" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label text="TYPE DELETE TO CONFIRM" picking-mode="Ignore" class="eyebrow del__label" />
-                <ui:TextField name="delete-confirm" max-length="6" class="del-field" />
-                <ui:VisualElement picking-mode="Ignore" class="dlg__row">
-                    <ui:Button name="btn-delete-keep" class="btn btn-cta dlg__btn accent-cyan">
-                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                        <ui:Label text="KEEP MY ACCOUNT" picking-mode="Ignore" class="btn-cta__label" />
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-cta fbtn accent-green" name="btn-transfer-done">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="CONTINUE" picking-mode="Ignore" />
                     </ui:Button>
-                    <ui:Button name="btn-delete-hold" class="btn holdbtn accent-red">
-                        <ui:VisualElement picking-mode="Ignore" class="holdbtn__fill" style="width: 0%;" />
-                        <ui:Label text="HOLD TO DELETE" picking-mode="Ignore" class="holdbtn__text" />
-                        <ui:Label picking-mode="Ignore" class="holdbtn__sub" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-error" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-red" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--warn" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ERROR" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="SOMETHING WENT WRONG" name="error-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="An unexpected error occurred. Please try again. If it keeps happening, contact support and share the code below." name="error-text" picking-mode="Ignore" />
+                    <ui:VisualElement class="errcode" picking-mode="Ignore">
+                        <ui:VisualElement class="errcode__main" picking-mode="Ignore">
+                            <ui:Label class="eyebrow" text="ERROR CODE" picking-mode="Ignore" />
+                            <ui:Label class="errcode__val" text="ERR-4012" name="error-code" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Button class="btn errcode__copy" name="btn-copy-error">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:Label class="errcode__copy-text" text="COPY" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="errdetails hidden" name="error-details-box" picking-mode="Ignore">
+                        <ui:Label class="errdetails__text" text="Request: POST /v1/session   Status: 500   Trace: 7f3a-91c2-bb04   Build 1287" name="error-details" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button class="btn link link--top" name="btn-toggle-details">
+                        <ui:Label class="link__text" text="SHOW DETAILS" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-error-support">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="SUPPORT" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                    <ui:Button class="btn btn-ghost fbtn accent-red" name="btn-error-close">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CLOSE" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-red" name="btn-error-retry">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="RETRY" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-offline" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-amber" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--off" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="NETWORK" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="CONNECTION LOST" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="We cannot reach the server. Check your internet connection. We will keep trying." picking-mode="Ignore" />
+                    <ui:VisualElement class="retry" picking-mode="Ignore">
+                        <ui:VisualElement class="spin spin--sm" picking-mode="Ignore">
+                            <ui:VisualElement class="spin__arc" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="retry__text" picking-mode="Ignore">
+                            <ui:Label class="eyebrow" text="RECONNECTING IN" picking-mode="Ignore" />
+                            <ui:Label class="retry__num" text="5" name="retry-count" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-amber" name="btn-offline-quit">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="QUIT TO MENU" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-amber" name="btn-offline-retry">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="RETRY NOW" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-update" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--up" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="UPDATE REQUIRED" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="NEW VERSION AVAILABLE" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="You need to update the game to keep playing online." picking-mode="Ignore" />
+                    <ui:VisualElement class="ver" picking-mode="Ignore">
+                        <ui:Label class="ver__old" text="0.9.4" picking-mode="Ignore" />
+                        <ui:VisualElement class="ver__arrow" picking-mode="Ignore">
+                            <ui:VisualElement class="chevron" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label class="ver__new" text="0.9.5" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:VisualElement class="ver__size" picking-mode="Ignore">
+                            <ui:Label class="eyebrow" text="DOWNLOAD" picking-mode="Ignore" />
+                            <ui:Label class="ver__size-val" text="184 MB" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="notes" picking-mode="Ignore">
+                        <ui:Label class="eyebrow notes__label" text="WHAT'S NEW" picking-mode="Ignore" />
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="New planet: Kryos" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="Ranked fixes and new rewards" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="Performance improvements" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-update-quit">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="QUIT GAME" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-cyan" name="btn-update-now">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="UPDATE NOW" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-maint" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-violet" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--tool" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="SERVERS" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="MAINTENANCE" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="We are updating the servers to make the game better. Online modes are unavailable until it ends." picking-mode="Ignore" />
+                    <ui:VisualElement class="eta" picking-mode="Ignore">
+                        <ui:Label class="eyebrow" text="BACK ONLINE IN" picking-mode="Ignore" />
+                        <ui:VisualElement class="timer eta__timer" picking-mode="Ignore">
+                            <ui:VisualElement class="timer__cell" picking-mode="Ignore">
+                                <ui:Label class="timer__num" text="01" picking-mode="Ignore" />
+                                <ui:Label class="timer__unit" text="H" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="timer__cell" picking-mode="Ignore">
+                                <ui:Label class="timer__num" text="24" picking-mode="Ignore" />
+                                <ui:Label class="timer__unit" text="M" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="timer__cell" picking-mode="Ignore">
+                                <ui:Label class="timer__num" text="10" picking-mode="Ignore" />
+                                <ui:Label class="timer__unit" text="S" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label class="dlg__note" text="Solo modes that do not need a connection stay available." picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-violet" name="btn-maint-quit">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="QUIT GAME" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-violet" name="btn-maint-retry">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="CHECK AGAIN" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-session" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-amber" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--lock" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ACCOUNT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="SESSION EXPIRED" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="You have been signed out, or you logged in on another device. Sign in again to continue." picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-amber" name="btn-session-quit">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CLOSE GAME" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-amber" name="btn-session-signin">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="SIGN IN AGAIN" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-legal" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan dlg--wide dlg--tall" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--doc" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="LEGAL" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="TERMS OF SERVICE" name="legal-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:VisualElement class="legal-tabs" picking-mode="Ignore">
+                        <ui:Button class="btn chip chip--active">
+                            <ui:Label class="chip__label" text="TERMS OF SERVICE" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn chip">
+                            <ui:Label class="chip__label" text="PRIVACY POLICY" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn chip">
+                            <ui:Label class="chip__label" text="COMMUNITY RULES" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="legal-meta" picking-mode="Ignore">
+                        <ui:Label class="legal-meta__text" text="VERSION 3.1  /  UPDATED 1 SEP 2026" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:Button class="btn link" name="btn-legal-browser">
+                            <ui:Label class="link__text" text="OPEN IN BROWSER" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:ScrollView class="doc" name="legal-doc" touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                        <ui:Label class="doc__h" text="1. Using the game" picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="Apex Velocity is a free to play racing game. By creating an account or playing, you agree to these terms. If you do not agree, please do not use the game." picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="You must be at least 13 years old, or the minimum age in your country, to create an account. If you are under 18, a parent or guardian should review these terms with you." picking-mode="Ignore" />
+                        <ui:Label class="doc__h" text="2. Your account" picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="Keep your login details secure. You are responsible for activity on your account. Accounts cannot be sold or transferred to other people." picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="We may suspend or close accounts that cheat, harass other players, abuse bugs, or break these terms." picking-mode="Ignore" />
+                        <ui:Label class="doc__h" text="3. Virtual items and purchases" picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="Credits, Quantum Cores and other virtual items have no real world value and cannot be exchanged for money. Purchases are processed by your app store and follow its refund policy." picking-mode="Ignore" />
+                        <ui:Label class="doc__h" text="4. Online play and conduct" picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="Be respectful in rooms and chat. Do not share offensive content, personal information or links to other services. Use the report option if someone breaks the rules." picking-mode="Ignore" />
+                        <ui:Label class="doc__h" text="5. Changes" picking-mode="Ignore" />
+                        <ui:Label class="doc__p" text="We may update these terms from time to time. We will tell you in the game when something important changes." picking-mode="Ignore" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-cta fbtn accent-cyan" name="btn-legal-close">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="CLOSE" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-consent" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--doc" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ACTION NEEDED" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="WE UPDATED OUR TERMS" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Please review and accept the updated terms and privacy policy to keep playing." picking-mode="Ignore" />
+                    <ui:VisualElement class="notes" picking-mode="Ignore">
+                        <ui:Label class="eyebrow notes__label" text="WHAT CHANGED" picking-mode="Ignore" />
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="Clearer rules for rooms and chat" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="New options to manage your privacy choices" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="note" picking-mode="Ignore">
+                            <ui:VisualElement class="note__dot" picking-mode="Ignore" />
+                            <ui:Label class="note__text" text="Updated ranked leaver penalties" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="consent-links" picking-mode="Ignore">
+                        <ui:Button class="btn link" name="btn-read-terms">
+                            <ui:Label class="link__text" text="READ TERMS" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button class="btn link" name="btn-read-privacy">
+                            <ui:Label class="link__text" text="READ PRIVACY POLICY" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:Button class="btn cb" name="cb-consent">
+                        <ui:VisualElement class="cb__box" picking-mode="Ignore" />
+                        <ui:Label class="cb__text" text="I have read and agree to the Terms of Service and Privacy Policy." picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-red" name="btn-consent-decline">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="DECLINE" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-cyan btn-cta--disabled" name="btn-consent-accept">
+                        <ui:Label class="btn-cta__label" text="ACCEPT" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-privacy" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-cyan" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--lock" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="PRIVACY" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="YOUR PRIVACY CHOICES" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Choose how we use your data. Required data is needed for the game to work." picking-mode="Ignore" />
+                    <ui:VisualElement class="prv" picking-mode="Ignore">
+                        <ui:VisualElement class="srow srow--fixed" picking-mode="Ignore">
+                            <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                <ui:Label class="srow__label" text="REQUIRED DATA" picking-mode="Ignore" />
+                                <ui:Label class="srow__sub" text="Account, progress and security." picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label class="srow__req" text="ALWAYS ON" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="srow" picking-mode="Ignore">
+                            <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                <ui:Label class="srow__label" text="ANALYTICS" picking-mode="Ignore" />
+                                <ui:Label class="srow__sub" text="Helps us improve the game." picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn swbtn swbtn--on" name="sw-analytics">
+                                <ui:VisualElement class="switch" picking-mode="Ignore">
+                                    <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="srow" picking-mode="Ignore">
+                            <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                <ui:Label class="srow__label" text="PERSONALIZED OFFERS" picking-mode="Ignore" />
+                                <ui:Label class="srow__sub" text="Shop offers based on how you play." picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn swbtn" name="sw-offers">
+                                <ui:VisualElement class="switch" picking-mode="Ignore">
+                                    <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="srow" picking-mode="Ignore">
+                            <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                <ui:Label class="srow__label" text="CRASH REPORTS" picking-mode="Ignore" />
+                                <ui:Label class="srow__sub" text="Sends error information when the game crashes." picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn swbtn swbtn--on" name="sw-crash">
+                                <ui:VisualElement class="switch" picking-mode="Ignore">
+                                    <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="srow" picking-mode="Ignore">
+                            <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                <ui:Label class="srow__label" text="MARKETING EMAILS" picking-mode="Ignore" />
+                                <ui:Label class="srow__sub" text="News and events by email." picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button class="btn swbtn" name="sw-mail">
+                                <ui:VisualElement class="switch" picking-mode="Ignore">
+                                    <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="prv-links" picking-mode="Ignore">
+                        <ui:Button class="btn link" name="btn-export-data">
+                            <ui:Label class="link__text" text="EXPORT MY DATA" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:Button class="btn link link--red" name="btn-delete-account">
+                            <ui:Label class="link__text" text="DELETE MY ACCOUNT" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-privacy-cancel">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CANCEL" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-cyan" name="btn-privacy-save">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="SAVE CHOICES" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-delete" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-red" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--warn" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ACCOUNT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="DELETE ACCOUNT?" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Your account and all its data will be deleted after a 30 day waiting period. You can cancel by logging in before then." picking-mode="Ignore" />
+                    <ui:VisualElement class="breakdown" picking-mode="Ignore">
+                        <ui:VisualElement class="brow brow--bad" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="PROGRESS AND RANK" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="DELETED" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow brow--bad" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="VEHICLES AND COSMETICS" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="DELETED" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow brow--bad" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="PURCHASES" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="NOT REFUNDED" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="WAITING PERIOD" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="30 DAYS" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label class="eyebrow del__label" text="TYPE DELETE TO CONFIRM" picking-mode="Ignore" />
+                    <ui:TextField class="del-field" name="delete-confirm" max-length="6" value="" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-delete-keep">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="KEEP MY ACCOUNT" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn holdbtn fbtn accent-red" name="btn-delete-hold">
+                        <ui:VisualElement class="holdbtn__fill" style="width: 0%;" picking-mode="Ignore" />
+                        <ui:Label class="holdbtn__text" text="HOLD TO DELETE" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-kicked" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-red" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--exit" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ROOM" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="REMOVED FROM ROOM" name="kicked-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="The host removed you from the room. You can join another room or go back to the multiplayer menu." name="kicked-text" picking-mode="Ignore" />
+                    <ui:VisualElement class="breakdown" picking-mode="Ignore">
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="ROOM" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="FRIDAY NIGHT DRIFT" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="HOST" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="NOVA_RUNNER" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="REASON" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="NO REASON GIVEN" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow brow--bad" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="REJOIN THIS ROOM" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="BLOCKED FOR 10 MIN" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="RANK POINTS" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="NO CHANGE" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-kicked-rooms">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="FIND ANOTHER ROOM" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-red" name="btn-kicked-menu">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="BACK TO MULTIPLAYER" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-room-closed" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-amber" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--exit" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="ROOM" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="ROOM CLOSED" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="The host closed the room, so the lobby ended. Nothing was lost." picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-cta fbtn accent-amber" name="btn-closed-menu">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="BACK TO MULTIPLAYER" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-report" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-amber dlg--wide" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--flag" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="REPORT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="REPORT A PLAYER" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:VisualElement class="rep" picking-mode="Ignore">
+                        <ui:VisualElement class="rep__left" picking-mode="Ignore">
+                            <ui:Label class="eyebrow rep__label" text="WHO ARE YOU REPORTING?" picking-mode="Ignore" />
+                            <ui:VisualElement class="rplist" picking-mode="Ignore">
+                                <ui:Button class="btn rpl" name="rep-1">
+                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__av" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__text" picking-mode="Ignore">
+                                        <ui:Label class="rpl__name" text="DRIFT_GHOST" picking-mode="Ignore" />
+                                        <ui:Label class="rpl__sub" text="DAX OROZCO  /  HELIX 88" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="rpl__rank" text="PLAT II" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__radio" picking-mode="Ignore">
+                                        <ui:VisualElement class="rpl__radio-dot" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                                <ui:Button class="btn rpl rpl--sel" name="rep-2">
+                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__av" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__text" picking-mode="Ignore">
+                                        <ui:Label class="rpl__name" text="VANTA_Q" picking-mode="Ignore" />
+                                        <ui:Label class="rpl__sub" text="MIRA VOSS  /  OBSIDIAN KING" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="rpl__rank" text="PLAT I" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__radio" picking-mode="Ignore">
+                                        <ui:VisualElement class="rpl__radio-dot" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                                <ui:Button class="btn rpl" name="rep-3">
+                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__av" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__text" picking-mode="Ignore">
+                                        <ui:Label class="rpl__name" text="IRON_SAINT" picking-mode="Ignore" />
+                                        <ui:Label class="rpl__sub" text="JUNO PARK  /  NOMAD LX" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="rpl__rank" text="GOLD I" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__radio" picking-mode="Ignore">
+                                        <ui:VisualElement class="rpl__radio-dot" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                                <ui:Button class="btn rpl" name="rep-4">
+                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__av" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__text" picking-mode="Ignore">
+                                        <ui:Label class="rpl__name" text="NULL" picking-mode="Ignore" />
+                                        <ui:Label class="rpl__sub" text="ZERO-7  /  SPECTRE ONE" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="rpl__rank" text="GOLD III" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__radio" picking-mode="Ignore">
+                                        <ui:VisualElement class="rpl__radio-dot" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                                <ui:Button class="btn rpl" name="rep-5">
+                                    <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__av" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__text" picking-mode="Ignore">
+                                        <ui:Label class="rpl__name" text="AURORA_9" picking-mode="Ignore" />
+                                        <ui:Label class="rpl__sub" text="LYRA QUILL  /  KRAKEN V12" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Label class="rpl__rank" text="GOLD II" picking-mode="Ignore" />
+                                    <ui:VisualElement class="rpl__radio" picking-mode="Ignore">
+                                        <ui:VisualElement class="rpl__radio-dot" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="rep__right" picking-mode="Ignore">
+                            <ui:Label class="eyebrow rep__label" text="WHAT HAPPENED?" picking-mode="Ignore" />
+                            <ui:VisualElement class="reasons" picking-mode="Ignore">
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="CHEATING" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip chip--active">
+                                    <ui:Label class="chip__label" text="ABUSIVE CHAT" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="WRECKING ON PURPOSE" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="AFK OR LEAVING" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="INAPPROPRIATE NAME" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button class="btn chip">
+                                    <ui:Label class="chip__label" text="OTHER" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                            <ui:Label class="eyebrow rep__label rep__label--gap" text="DETAILS (OPTIONAL)" picking-mode="Ignore" />
+                            <ui:TextField class="rep-field" name="report-details" multiline="true" max-length="300" value="" />
+                            <ui:Label class="rep__count" text="0 / 300" picking-mode="Ignore" />
+                            <ui:VisualElement class="srow" picking-mode="Ignore">
+                                <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                    <ui:Label class="srow__label" text="ATTACH RACE REPLAY" picking-mode="Ignore" />
+                                    <ui:Label class="srow__sub" text="Helps our team review what happened." picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:Button class="btn swbtn swbtn--on" name="sw-replay">
+                                    <ui:VisualElement class="switch" picking-mode="Ignore">
+                                        <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="srow" picking-mode="Ignore">
+                                <ui:VisualElement class="srow__text" picking-mode="Ignore">
+                                    <ui:Label class="srow__label" text="BLOCK THIS PLAYER" picking-mode="Ignore" />
+                                    <ui:Label class="srow__sub" text="You will not be matched with them." picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:Button class="btn swbtn" name="sw-block">
+                                    <ui:VisualElement class="switch" picking-mode="Ignore">
+                                        <ui:VisualElement class="switch__knob" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-cyan" name="btn-report-cancel">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="CANCEL" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-amber" name="btn-report-submit">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="SUBMIT REPORT" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="modal-layer hidden" name="popup-report-sent" picking-mode="Position">
+            <ui:VisualElement class="dlg accent-green" picking-mode="Ignore">
+                <ui:VisualElement class="dlg__top" picking-mode="Ignore">
+                    <ui:VisualElement class="ico ico--ok" picking-mode="Ignore">
+                        <ui:VisualElement class="ico__a" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__b" picking-mode="Ignore" />
+                        <ui:VisualElement class="ico__c" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="dlg__headtext" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="REPORT" picking-mode="Ignore" />
+                        <ui:Label class="dlg__title" text="REPORT SENT" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__body" picking-mode="Ignore">
+                    <ui:Label class="dlg__text" text="Thanks for helping keep races fair. Our team will review the replay. You may not get a reply, but every report is checked." picking-mode="Ignore" />
+                    <ui:VisualElement class="breakdown" picking-mode="Ignore">
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="PLAYER" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="VANTA_Q" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="REASON" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="ABUSIVE CHAT" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="brow" picking-mode="Ignore">
+                            <ui:Label class="brow__label" text="REPLAY" picking-mode="Ignore" />
+                            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                            <ui:Label class="brow__val" text="ATTACHED" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="dlg__foot" picking-mode="Ignore">
+                    <ui:Button class="btn btn-ghost fbtn accent-red" name="btn-report-block">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-ghost__label" text="BLOCK PLAYER" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button class="btn btn-cta fbtn accent-green" name="btn-report-done">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:Label class="btn-cta__label" text="DONE" picking-mode="Ignore" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>

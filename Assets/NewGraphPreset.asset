@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2854534444361874b9930ec937382007, type: 3}
+  m_Name: NewGraphPreset
+  m_EditorClassIdentifier: ALTUSHKA.TheAtlas.Editor::ALTUSHKA.TheAtlas.GraphLayoutPreset
+  _positions:
+  - Id: PlayEveryWare.EpicOnlineServices.Samples.UIAchievementsMenu+AchievementData
+    Pos: {x: -563.2, y: 96.799995}
+  - Id: Assets.Scripts.Services.Achievements.AchievementData
+    Pos: {x: -400.8, y: 453.6}
+  - Id: Assets.Scripts.Services.Achievements.AchievementsManager
+    Pos: {x: -170.4, y: 0}
+  - Id: Services.Google.AdManager
+    Pos: {x: -472, y: 1034.4}
+  - Id: Assets.Scripts.Services.Auth.AuthAwaiter
+    Pos: {x: 84.8, y: 600}
+  - Id: Assets.Scripts.Services.Auth.AuthService
+    Pos: {x: 261.6, y: 291.2}
+  - Id: Assets.Scripts.Services.Cloud.CloudSyncProviderFactory
+    Pos: {x: -503.2, y: 1304}
+  - Id: Assets.Scripts.Services.Cloud.CloudSyncService
+    Pos: {x: -695.2, y: 1168.7999}
+  - Id: Assets.Scripts.Services.EOS.Auth.DeviceAuthProvider
+    Pos: {x: 1828.8, y: 171.20001}
+  - Id: Assets.Scripts.Services.Auth.EosAccountLoginStrategy
+    Pos: {x: -136.8, y: 496.00003}
+  - Id: Assets.Scripts.Services.EOS.Auth.EosAuthProviderFactory
+    Pos: {x: 1218.4, y: -41.6}
+  - Id: Assets.Scripts.Services.EOS.EosCloudSyncProvider
+    Pos: {x: -695.2, y: 1034.4}
+  - Id: Assets.Scripts.Services.EOS.Auth.GoogleAuthProvider
+    Pos: {x: 1677.6, y: 976}
+  - Id: Assets.Scripts.Services.Google.GPGSManager
+    Pos: {x: -489.6, y: 900}
+  - Id: Assets.Scripts.Services.Auth.IAuthProviderFactory
+    Pos: {x: 914.4, y: 48}
+  - Id: Assets.Scripts.Services.Auth.IdentityManager
+    Pos: {x: -489.6, y: 1168.7999}
+  - Id: Assets.Scripts.Services.Auth.LoginManager
+    Pos: {x: -695.2, y: 1304}
+  - Id: Assets.Scripts.Services.Achievements.PinnedAchievementManager
+    Pos: {x: -569.6, y: 212}
+  - Id: PlayEveryWare.EpicOnlineServices.Samples.PlayerDataInventory
+    Pos: {x: -695.2, y: 1438.4}
+  - Id: Assets.Scripts.Services.Eos.PlayerDataInventory
+    Pos: {x: -695.2, y: 900}
+  - Id: Assets.Scripts.Services.Eos.PlayerDataStorageEos
+    Pos: {x: -489.6, y: 1449.6}
+  - Id: Assets.Scripts.Services.Achievements.RewardService
+    Pos: {x: -312, y: 512.8}
+  - Id: Assets.Scripts.Services.EOS.Cloud.StatServiceMiddleman
+    Pos: {x: -693.6, y: 1575.2}
+  - Id: Assets.Scripts.Services.Auth.LogoutResult
+    Pos: {x: 1218.4, y: 171.20001}
+  - Id: Assets.Scripts.Services.Auth.AuthResult
+    Pos: {x: 1553.6, y: 698.39996}
+  - Id: Assets.Scripts.Services.Auth.LoginResult
+    Pos: {x: 1185.6, y: 465.6}
+  - Id: Assets.Scripts.Services.Auth.IAuthProvider
+    Pos: {x: 1419.2, y: 976}
+  - Id: Assets.Scripts.Services.EOS.Auth.GuestAuthProvider
+    Pos: {x: 1275.2, y: 1041.6}
+  - Id: Assets.Scripts.Services.EOS.Auth.DeviceIdentityService
+    Pos: {x: 1961.6, y: 740.8}
+  - Id: Assets.Scripts.Services.EOS.Auth.IDeviceIdentityService
+    Pos: {x: 2118.4, y: 927.19995}
+  - Id: Assets.Scripts.Services.Eos.UILoginMenuEOS
+    Pos: {x: 2527.2, y: 1185.6}
+  - Id: Assets.Scripts.Services.EOS.Auth.ILoginBackendProvider
+    Pos: {x: 2328, y: 1088.7999}
+  - Id: Assets.Scripts.Services.EOS.Auth.LoginBackendProvider
+    Pos: {x: 2645.6, y: 1320}
+  - Id: Assets.Scripts.Services.Achievements.PinnedAchievCache
+    Pos: {x: -790.4, y: 262.4}
+  _boxes: []
+  _groups: []
+  LinkedFolder: {fileID: 102900000, guid: 7a0f26ef28acc1747bfe06426464f57d, type: 3}

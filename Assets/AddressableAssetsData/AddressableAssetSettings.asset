@@ -15,7 +15,9 @@ MonoBehaviour:
   m_DefaultGroup: c668be4928ee8644f830543903bf654c
   m_currentHash:
     serializedVersion: 2
-    Hash: df1b57f23ddd5827cc1a77c098b91082
+    Hash: 959999169ce3fad295e7caaee97cacbd
+  m_ExtractTypeTreeData: 0
+  m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -42,21 +44,22 @@ MonoBehaviour:
   m_BundleRedirectLimit: -1
   m_SharedBundleSettings: 0
   m_SharedBundleSettingsCustomGroupIndex: 0
+  m_simulatedLoadDelay: 0.1
   m_ContiguousBundles: 1
   m_StripUnityVersionFromBundleBuild: 0
   m_DisableVisibleSubAssetRepresentations: 0
   m_BuiltInBundleNaming: 0
-  mBuiltInBundleCustomNaming: 
+  mBuiltInBundleCustomNaming:
   m_MonoScriptBundleNaming: 0
   m_CheckForContentUpdateRestrictionsOption: 0
-  m_MonoScriptBundleCustomNaming: 
+  m_MonoScriptBundleCustomNaming:
   m_RemoteCatalogBuildPath:
-    m_Id: 
+    m_Id:
   m_RemoteCatalogLoadPath:
-    m_Id: 
+    m_Id:
   m_ContentStateBuildPathProfileVariableName: <default settings path>
-  m_CustomContentStateBuildPath: 
-  m_ContentStateBuildPath: 
+  m_CustomContentStateBuildPath:
+  m_ContentStateBuildPath:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
@@ -71,7 +74,7 @@ MonoBehaviour:
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
   m_ProfileSettings:
     m_Profiles:
-    - m_InheritedParent: 
+    - m_InheritedParent:
       m_Id: f78f1ca86c45de146bb2fb7422cece2d
       m_ProfileName: Default
       m_Values:
@@ -110,8 +113,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 78d4e37caf3ad1045a8452357ce07482, type: 2}
   m_InitializationObjects: []
   m_CertificateHandlerType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName:
+    m_ClassName:
   m_ActivePlayerDataBuilderIndex: 2
   m_DataBuilders:
   - {fileID: 11400000, guid: f0a4423b90dfcd44ba99f489cea64a94, type: 2}

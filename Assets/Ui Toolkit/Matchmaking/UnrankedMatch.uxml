@@ -1,10 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Template name="Scrims" src="project://database/Assets/Ui%20Toolkit/Common/Components/Scrims.uxml?fileID=9197481963319205126&amp;guid=b8d0443616d7dbb44b0593bbb8f9b959&amp;type=3#Scrims" />
     <ui:Template name="ScreenHeader" src="project://database/Assets/Ui%20Toolkit/Common/Components/ScreenHeader.uxml?fileID=9197481963319205126&amp;guid=1894d762554522c48b2121541c7adca5&amp;type=3#ScreenHeader" />
     <Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss?fileID=7433441132597879392&amp;guid=f1e0c419fffe5c54ea31b5bd59f0c918&amp;type=3#Common" />
     <Style src="project://database/Assets/Ui%20Toolkit/Matchmaking/MatchmakingUnranked.uss?fileID=7433441132597879392&amp;guid=48eea208afcbc19478eec87015fd08ed&amp;type=3#MatchmakingUnranked" />
-    
     <ui:VisualElement name="root" class="screen">
         <ui:VisualElement name="rotate-drag-zone" class="layer drag-zone" />
         <ui:Instance template="Scrims" picking-mode="Ignore" class="layer" />
@@ -13,10 +11,8 @@
                 <AttributeOverrides element-name="screen-eyebrow" text="MULTIPLAYER  /  CASUAL  /  NO RP AT STAKE" />
                 <AttributeOverrides element-name="screen-title" text="UNRANKED" />
             </ui:Instance>
-
-            <!-- DIAL SWITCH (MATCHES RANKED TAB) -->
             <ui:VisualElement class="mm-dial-row">
-                <ui:VisualElement class="mm-dial">
+                <ui:VisualElement class="mm-dial" style="width: 38%;">
                     <ui:Button name="mode-ranked" class="btn mm-dial__segment mm-dial__segment--left accent-amber">
                         <ui:VisualElement picking-mode="Ignore" class="sheen" />
                         <ui:Label text="RANKED" picking-mode="Ignore" class="tab__label" />
@@ -29,11 +25,10 @@
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
-
             <ui:VisualElement picking-mode="Ignore" class="mm-body mm-body--attached">
                 <ui:VisualElement picking-mode="Ignore" class="mm-stage">
                     <ui:VisualElement picking-mode="Ignore" class="spacer" />
-                    <ui:VisualElement picking-mode="Ignore" class="mm-plate accent-cyan">
+                    <ui:VisualElement picking-mode="Ignore" class="mm-plate accent-cyan" style="width: 100%; max-width: 620px; height: 124px;">
                         <ui:VisualElement picking-mode="Ignore" class="mm-plate__bar" />
                         <ui:VisualElement picking-mode="Ignore" class="mm-plate__text">
                             <ui:Label text="YOUR RIDE" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
@@ -46,8 +41,7 @@
                         </ui:Button>
                     </ui:VisualElement>
                 </ui:VisualElement>
-
-                <ui:VisualElement name="queue-panel" picking-mode="Ignore" class="mm-panel accent-cyan">
+                <ui:VisualElement name="queue-panel" picking-mode="Ignore" class="mm-panel accent-cyan" style="width: 38%;">
                     <ui:VisualElement class="tabs-row mm-subtabs">
                         <ui:Button name="subtab-quick" class="btn tab tab--active accent-cyan">
                             <ui:VisualElement picking-mode="Ignore" class="sheen" />
@@ -61,12 +55,7 @@
                             <ui:Label text="42" picking-mode="Ignore" class="tab__badge" />
                         </ui:Button>
                     </ui:VisualElement>
-
                     <ui:VisualElement name="page-quick" picking-mode="Ignore" class="page">
-                        <ui:VisualElement class="mm-filterbar">
-                            <ui:VisualElement class="mm-chip-row">
-                                <ui:Button class="btn chip chip--active">
-                                    <ui:Label text="ALL PLANETS" picking-mode="Ignore" class="chip__label" />
                                 </ui:Button>
                                 <ui:Button class="btn chip">
                                     <ui:Label text="NEON" picking-mode="Ignore" class="chip__label" />
@@ -90,16 +79,11 @@
                                 <ui:Label text="NONE" picking-mode="Ignore" class="chip__label" />
                             </ui:Button>
                         </ui:VisualElement>
-
                         <ui:ScrollView touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="mm-grid">
                             <ui:VisualElement class="mm-maps">
                                 <ui:Button name="map-0" class="btn mm-map mm-map--selected">
                                     <ui:VisualElement picking-mode="Ignore" class="mm-map__art art-a1">
                                         <ui:VisualElement picking-mode="Ignore" class="mm-map__slash" />
-                                        <ui:Label text="NEON" picking-mode="Ignore" class="tag mm-map__planet" />
-                                        <ui:VisualElement picking-mode="Ignore" class="mm-map__check">
-                                            <ui:VisualElement picking-mode="Ignore" class="mm-map__tick" />
-                                        </ui:VisualElement>
                                     </ui:VisualElement>
                                     <ui:VisualElement picking-mode="Ignore" class="mm-map__info">
                                         <ui:Label text="CIRCUIT 03" picking-mode="Ignore" class="mm-map__name" />
@@ -251,7 +235,6 @@
                                 </ui:Button>
                             </ui:VisualElement>
                         </ui:ScrollView>
-
                         <ui:VisualElement name="quick-idle" class="mm-matchbar">
                             <ui:VisualElement picking-mode="Ignore" class="mm-matchbar__text">
                                 <ui:Label name="match-title" text="MATCHING ON 5 MAPS" picking-mode="Ignore" class="mm-matchbar__title" />
@@ -261,14 +244,9 @@
                                 <ui:VisualElement picking-mode="Ignore" class="mm-cta__slash mm-cta__slash--a" />
                                 <ui:VisualElement picking-mode="Ignore" class="mm-cta__slash mm-cta__slash--b" />
                                 <ui:VisualElement picking-mode="Ignore" class="sheen" />
-                                <ui:VisualElement picking-mode="Ignore" class="mm-cta__text">
-                                    <ui:Label text="UNRANKED" picking-mode="Ignore" class="mm-cta__eyebrow" />
-                                    <ui:Label text="MATCH" picking-mode="Ignore" class="mm-cta__title" />
-                                </ui:VisualElement>
                                 <ui:VisualElement picking-mode="Ignore" class="mm-cta__arrow" />
                             </ui:Button>
                         </ui:VisualElement>
-
                         <ui:VisualElement name="quick-search" class="mm-matchbar page--hidden">
                             <ui:VisualElement name="queue-spinner" picking-mode="Ignore" class="mm-spinner" />
                             <ui:VisualElement picking-mode="Ignore" class="mm-matchbar__text">
@@ -282,7 +260,6 @@
                             </ui:Button>
                         </ui:VisualElement>
                     </ui:VisualElement>
-
                     <ui:VisualElement name="page-rooms" picking-mode="Ignore" class="page page--hidden">
                         <ui:VisualElement class="mm-roomtools">
                             <ui:TextField name="room-search" class="mm-field" />
@@ -303,7 +280,6 @@
                                 <ui:Label text="REFRESH" picking-mode="Ignore" class="btn-ghost__label" />
                             </ui:Button>
                         </ui:VisualElement>
-
                         <ui:VisualElement picking-mode="Ignore" class="mm-rooms__head">
                             <ui:Label text="ROOM" picking-mode="Ignore" class="mm-rooms__hlbl mm-col--name" />
                             <ui:Label text="HOST" picking-mode="Ignore" class="mm-rooms__hlbl mm-col--host" />
@@ -312,7 +288,6 @@
                             <ui:Label text="PING" picking-mode="Ignore" class="mm-rooms__hlbl mm-col--ping" />
                             <ui:VisualElement picking-mode="Ignore" class="mm-col--act" />
                         </ui:VisualElement>
-
                         <ui:ScrollView touch-scroll-type="Elastic" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="mm-grid">
                             <ui:Button name="room-0" class="btn mm-room">
                                 <ui:VisualElement picking-mode="Ignore" class="mm-room__bar" />
@@ -513,7 +488,6 @@
                                 </ui:VisualElement>
                             </ui:Button>
                         </ui:ScrollView>
-
                         <ui:VisualElement class="mm-roombar">
                             <ui:Label text="HAVE A CODE?" picking-mode="Ignore" class="mm-roombar__lbl" />
                             <ui:TextField name="room-code" max-length="6" class="mm-field mm-field--code" />
@@ -530,7 +504,6 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-
             <ui:VisualElement name="pw-modal" class="mm-modal mm-modal--hidden">
                 <ui:VisualElement class="mm-dialog accent-amber">
                     <ui:Label text="PRIVATE ROOM" picking-mode="Ignore" class="eyebrow eyebrow--accent" />

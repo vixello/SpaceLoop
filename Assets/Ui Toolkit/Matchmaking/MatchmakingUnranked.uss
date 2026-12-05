@@ -193,7 +193,7 @@
 .mm-maps { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
 
 .mm-map {
-    width: 23%;
+    width: 32%;
     margin: 0 2% 12px 0;
     padding: 0;
     background-color: var(--c-fill-soft);
