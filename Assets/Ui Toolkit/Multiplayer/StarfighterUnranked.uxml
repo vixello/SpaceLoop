@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss" />
+    <ui:Style src="project://database/Assets/Ui%20Toolkit/Common/Activities.uss" />
+    <ui:Style src="project://database/Assets/Ui%20Toolkit/Multiplayer/Starfighter.uss" />
+    <ui:Template name="Scrims" src="project://database/Assets/Ui%20Toolkit/Common/Components/Scrims.uxml" />
+    <ui:Template name="ScreenHeader" src="project://database/Assets/Ui%20Toolkit/Common/Components/ScreenHeader.uxml" />
+
+    <!-- Starfighter UNRANKED = SKIRMISH. Playlists on the left, DROP IN battles that are already running, daily orders and pilot level on the right. No rating at stake. -->
+    <ui:VisualElement name="root" class="screen accent-red act--fighter" picking-mode="Position">
+        <ui:VisualElement class="layer drag-zone" name="rotate-drag-zone" picking-mode="Position" />
+        <ui:Instance template="Scrims" class="layer" picking-mode="Ignore" />
+        <ui:VisualElement class="sf-bg" picking-mode="Ignore">
+            <ui:VisualElement class="sf-shaft" picking-mode="Ignore" /><ui:VisualElement class="sf-shaft-core" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-line-h" picking-mode="Ignore" /><ui:VisualElement class="sf-line-v" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-ring sf-ring--3" picking-mode="Ignore" /><ui:VisualElement class="sf-ring sf-ring--2" picking-mode="Ignore" /><ui:VisualElement class="sf-ring sf-ring--1" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-sweep" name="sf-sweep" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-pad sf-pad--c" picking-mode="Ignore" /><ui:VisualElement class="sf-pad sf-pad--b" picking-mode="Ignore" /><ui:VisualElement class="sf-pad sf-pad--a" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-reticle" picking-mode="Ignore"><ui:VisualElement class="sf-br sf-br--tl" picking-mode="Ignore" /><ui:VisualElement class="sf-br sf-br--tr" picking-mode="Ignore" /><ui:VisualElement class="sf-br sf-br--bl" picking-mode="Ignore" /><ui:VisualElement class="sf-br sf-br--br" picking-mode="Ignore" /></ui:VisualElement>
+            <ui:VisualElement class="sf-vig sf-vig--b1" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--b2" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--b3" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--t1" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--t2" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--l1" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--l2" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--l3" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--r1" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--r2" picking-mode="Ignore" /><ui:VisualElement class="sf-vig sf-vig--r3" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-hair sf-hair--t" picking-mode="Ignore" /><ui:VisualElement class="sf-hair sf-hair--b" picking-mode="Ignore" />
+            <ui:VisualElement class="sf-corner sf-corner--tl" picking-mode="Ignore" /><ui:VisualElement class="sf-corner sf-corner--tr" picking-mode="Ignore" /><ui:VisualElement class="sf-corner sf-corner--bl" picking-mode="Ignore" /><ui:VisualElement class="sf-corner sf-corner--br" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="hud" class="layer hud" picking-mode="Ignore">
+            <ui:Instance template="ScreenHeader" name="screen-header" picking-mode="Ignore">
+                <ui:AttributeOverrides element-name="screen-eyebrow" text="MULTIPLAYER  /  STARFIGHTER" />
+                <ui:AttributeOverrides element-name="screen-title" text="SKIRMISH" />
+            </ui:Instance>
+            <!-- MODE PILL: top center, same place on every Starfighter screen -->
+            <ui:VisualElement class="sf-modebar" picking-mode="Position">
+                <ui:VisualElement class="sf-modebar__pill" picking-mode="Position"><ui:Button name="mode-ranked" class="btn sf-modebtn"><ui:Label class="sf-modebtn__title" text="RANKED" picking-mode="Ignore" /><ui:Label class="sf-modebtn__sub" text="FLEET RANKED" picking-mode="Ignore" /></ui:Button><ui:Button name="mode-unranked" class="btn sf-modebtn sf-modebtn--on"><ui:Label class="sf-modebtn__title" text="UNRANKED" picking-mode="Ignore" /><ui:Label class="sf-modebtn__sub" text="SKIRMISH" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="lane-body" picking-mode="Ignore">
+                <ui:VisualElement class="sf-rail sf-rail--l" picking-mode="Position">
+                    <ui:VisualElement class="sf-rail__tab" picking-mode="Ignore" />
+                    <ui:Label class="eyebrow eyebrow--accent sf-sub" text="PLAYLISTS" picking-mode="Ignore" />
+                    <ui:Button name="sfp-0" class="btn sfp sfp--sel">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:VisualElement class="sfp__code" picking-mode="Ignore"><ui:Label class="sfp__code-t" text="SKM" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__text" picking-mode="Ignore"><ui:Label class="sfp__name" text="OPEN SKIRMISH" picking-mode="Ignore" /><ui:Label class="sfp__desc" text="FREE FOR ALL. EIGHT PILOTS, MOST KILLS WINS." picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__side" picking-mode="Ignore"><ui:Label class="sfp__playing" text="1,840 PLAYING" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="sfp-1" class="btn sfp">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:VisualElement class="sfp__code" picking-mode="Ignore"><ui:Label class="sfp__code-t" text="TM" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__text" picking-mode="Ignore"><ui:Label class="sfp__name" text="TEAM SKIRMISH" picking-mode="Ignore" /><ui:Label class="sfp__desc" text="SQUAD VS SQUAD. NO RATING, FULL REWARDS." picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__side" picking-mode="Ignore"><ui:Label class="tag tag--sale" text="+50% MERITS" picking-mode="Ignore" /><ui:Label class="sfp__playing" text="2,115 PLAYING" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="sfp-2" class="btn sfp">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:VisualElement class="sfp__code" picking-mode="Ignore"><ui:Label class="sfp__code-t" text="DOM" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__text" picking-mode="Ignore"><ui:Label class="sfp__name" text="DOMINATION" picking-mode="Ignore" /><ui:Label class="sfp__desc" text="HOLD THREE POINTS TO BUILD YOUR SCORE." picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__side" picking-mode="Ignore"><ui:Label class="sfp__playing" text="960 PLAYING" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="sfp-3" class="btn sfp">
+                        <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                        <ui:VisualElement class="sfp__code" picking-mode="Ignore"><ui:Label class="sfp__code-t" text="BOT" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__text" picking-mode="Ignore"><ui:Label class="sfp__name" text="BOT TRAINING" picking-mode="Ignore" /><ui:Label class="sfp__desc" text="PRACTICE AGAINST AI SQUADRONS. NO QUEUE." picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement class="sfp__side" picking-mode="Ignore"><ui:Label class="sfp__playing" text="410 PLAYING" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:Button>
+                    <ui:VisualElement class="sf-spacer" picking-mode="Ignore" />
+                    <ui:VisualElement class="sf-load" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="LOADOUT" picking-mode="Ignore" />
+                        <ui:VisualElement class="sf-lock__slots" style="margin-left: 10px;" picking-mode="Ignore">
+                            <ui:VisualElement class="sf-lslot" picking-mode="Ignore"><ui:Label class="sf-lslot__t" text="1" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sf-lslot" picking-mode="Ignore"><ui:Label class="sf-lslot__t" text="2" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sf-lslot" picking-mode="Ignore"><ui:Label class="sf-lslot__t" text="3" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sf-lslot" picking-mode="Ignore"><ui:Label class="sf-lslot__t" text="4" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button name="btn-loadout" class="btn btn-ghost accent-red">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:Label class="btn-ghost__label" text="EDIT" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lane-center sf-center" picking-mode="Ignore">
+                    <ui:VisualElement class="sf-plate" picking-mode="Ignore"><ui:Label class="sf-plate__name" text="VANGUARD MK-IV" name="plate-name" picking-mode="Ignore" /><ui:Label class="sf-plate__sub" text="INTERCEPTOR  /  0.05G TUNED" name="plate-sub" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:VisualElement>
+
+<ui:VisualElement class="sf-rail sf-rail--r" picking-mode="Position">
+                    <ui:VisualElement class="sf-rail__tab" picking-mode="Ignore" />
+                    <ui:VisualElement class="sf-head" picking-mode="Ignore">
+                        <ui:Label class="tag" text="UNRANKED" picking-mode="Ignore" />
+                        <ui:Label class="tag tag--accent" text="NO RATING" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:VisualElement class="grav" picking-mode="Ignore"><ui:VisualElement class="grav__ico" picking-mode="Ignore" /><ui:Label class="grav__text" text="0.05G" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="sf-top-actions" picking-mode="Position">
+                        <ui:Button name="btn-custom-room" class="btn btn-ghost accent-red sf-custom-btn">
+                            <ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:Label class="btn-ghost__label" text="CUSTOM ROOM" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="sf-lvl" picking-mode="Ignore">
+                        <ui:Label class="sf-lvl__num" text="27" name="pilot-level" picking-mode="Ignore" />
+                        <ui:VisualElement class="sf-lvl__bar" picking-mode="Ignore">
+                            <ui:Label class="sf-bar__txt" text="PILOT LEVEL  /  +340 MERITS TODAY" picking-mode="Ignore" />
+                            <ui:VisualElement class="sf-bar"><ui:VisualElement class="sf-bar__fill" style="width: 64%;" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="sf-head sf-sec-head" picking-mode="Ignore">
+                        <ui:Label class="eyebrow eyebrow--accent" text="LIVE BATTLES  /  DROP IN" picking-mode="Ignore" />
+                        <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                        <ui:Label class="sf-bar__txt" text="3 RUNNING" picking-mode="Ignore" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="sf-live" picking-mode="Ignore">
+                        <ui:VisualElement class="sf-lrow" picking-mode="Ignore"><ui:Label class="sf-lrow__mode" text="TM" picking-mode="Ignore" /><ui:Label class="sf-lrow__arena" text="DEBRIS FIELD" picking-mode="Ignore" /><ui:Label class="sf-lrow__score" text="14 : 11" picking-mode="Ignore" /><ui:Label class="sf-lrow__time" text="03:12" picking-mode="Ignore" /><ui:Label class="sf-lrow__pl" text="7/8" picking-mode="Ignore" /><ui:Button class="btn sf-join"><ui:Label class="sf-join__t" text="DROP IN" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
+                        <ui:VisualElement class="sf-lrow sf-lrow--full" picking-mode="Ignore"><ui:Label class="sf-lrow__mode" text="DOM" picking-mode="Ignore" /><ui:Label class="sf-lrow__arena" text="RING STATION" picking-mode="Ignore" /><ui:Label class="sf-lrow__score" text="210 : 180" picking-mode="Ignore" /><ui:Label class="sf-lrow__time" text="06:40" picking-mode="Ignore" /><ui:Label class="sf-lrow__pl" text="8/8" picking-mode="Ignore" /><ui:Button class="btn sf-join"><ui:Label class="sf-join__t" text="FULL" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
+                        <ui:VisualElement class="sf-lrow" picking-mode="Ignore"><ui:Label class="sf-lrow__mode" text="DM" picking-mode="Ignore" /><ui:Label class="sf-lrow__arena" text="ICE CANYON" picking-mode="Ignore" /><ui:Label class="sf-lrow__score" text="18 - 17" picking-mode="Ignore" /><ui:Label class="sf-lrow__time" text="01:58" picking-mode="Ignore" /><ui:Label class="sf-lrow__pl" text="5/8" picking-mode="Ignore" /><ui:Button class="btn sf-join"><ui:Label class="sf-join__t" text="DROP IN" picking-mode="Ignore" /></ui:Button></ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:Label class="eyebrow sf-sub" text="DAILY ORDERS" picking-mode="Ignore" />
+                    <ui:VisualElement class="sf-ord" picking-mode="Ignore"><ui:Label class="sf-ord__txt" text="DESTROY 20 SHIPS" picking-mode="Ignore" /><ui:VisualElement class="sf-ord__bar"><ui:VisualElement class="sf-ord__fill" style="width: 60%;" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="sf-ord__rw" text="+300" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="sf-ord" picking-mode="Ignore"><ui:Label class="sf-ord__txt" text="CAPTURE 3 POINTS" picking-mode="Ignore" /><ui:VisualElement class="sf-ord__bar"><ui:VisualElement class="sf-ord__fill" style="width: 33%;" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="sf-ord__rw" text="+200" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="sf-ord sf-ord--done" picking-mode="Ignore"><ui:Label class="sf-ord__txt" text="WIN A SKIRMISH" picking-mode="Ignore" /><ui:VisualElement class="sf-ord__bar"><ui:VisualElement class="sf-ord__fill" style="width: 100%;" picking-mode="Ignore" /></ui:VisualElement><ui:Label class="sf-ord__rw" text="+150" picking-mode="Ignore" /></ui:VisualElement>
+
+                    <ui:VisualElement class="sf-spacer" picking-mode="Ignore" />
+
+                    <ui:VisualElement name="u-idle" picking-mode="Position">
+                        <ui:Button name="btn-find" class="btn sf-go">
+                            <ui:VisualElement class="sf-go__slash sf-go__slash--a" picking-mode="Ignore" /><ui:VisualElement class="sf-go__slash sf-go__slash--b" picking-mode="Ignore" /><ui:VisualElement class="sheen" picking-mode="Ignore" />
+                            <ui:VisualElement class="sf-go__text" picking-mode="Ignore"><ui:Label class="sf-go__eyebrow" text="UNRANKED  /  OPEN SKIRMISH" name="go-eyebrow" picking-mode="Ignore" /><ui:Label class="sf-go__title" text="QUICK DEPLOY" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement class="sf-go__arrow" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="u-search" class="page--hidden" picking-mode="Position">
+                        <ui:VisualElement class="sf-dep-search" picking-mode="Ignore">
+                            <ui:VisualElement class="sf-dep-search__text" picking-mode="Ignore"><ui:Label class="sf-dep-search__t" text="DEPLOYING" picking-mode="Ignore" /><ui:Label class="sf-dep-search__s" text="ONLY OPEN SKIRMISH BATTLES" name="queue-sub" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="sf-dep-search__clock" text="00:07" name="queue-clock" picking-mode="Ignore" />
+                            <ui:Button name="btn-cancel" class="btn btn-ghost accent-red"><ui:VisualElement class="sheen" picking-mode="Ignore" /><ui:Label class="btn-ghost__label" text="CANCEL" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,486 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Scrims" src="project://database/Assets/Ui%20Toolkit/Common/Components/Scrims.uxml?fileID=9197481963319205126&amp;guid=b8d0443616d7dbb44b0593bbb8f9b959&amp;type=3#Scrims" />
+    <ui:Template name="ScreenHeader" src="project://database/Assets/Ui%20Toolkit/Common/Components/ScreenHeader.uxml?fileID=9197481963319205126&amp;guid=1894d762554522c48b2121541c7adca5&amp;type=3#ScreenHeader" />
+    <Style src="project://database/Assets/Ui%20Toolkit/Common/Common.uss?fileID=7433441132597879392&amp;guid=f1e0c419fffe5c54ea31b5bd59f0c918&amp;type=3#Common" />
+    <Style src="project://database/Assets/Ui%20Toolkit/Common/Activities.uss?fileID=7433441132597879392&amp;guid=c0b7680e8203e3d4cac60e4473d08548&amp;type=3#Activities" />
+    <Style src="project://database/Assets/Ui%20Toolkit/Multiplayer/Starfighter.uss?fileID=7433441132597879392&amp;guid=63ed153b71d16614db47c10ec6a75ff1&amp;type=3#Starfighter" />
+    <ui:VisualElement name="root" class="screen accent-red act--fighter">
+        <ui:VisualElement name="rotate-drag-zone" class="layer drag-zone" />
+        <ui:Instance template="Scrims" picking-mode="Ignore" class="layer" />
+        <ui:VisualElement picking-mode="Ignore" class="sf-bg">
+            <ui:VisualElement picking-mode="Ignore" class="sf-shaft" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-shaft-core" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-line-h" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-line-v" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-ring sf-ring--3" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-ring sf-ring--2" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-ring sf-ring--1" />
+            <ui:VisualElement name="sf-sweep" picking-mode="Ignore" class="sf-sweep" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-pad sf-pad--c" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-pad sf-pad--b" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-pad sf-pad--a" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-reticle">
+                <ui:VisualElement picking-mode="Ignore" class="sf-br sf-br--tl" />
+                <ui:VisualElement picking-mode="Ignore" class="sf-br sf-br--tr" />
+                <ui:VisualElement picking-mode="Ignore" class="sf-br sf-br--bl" />
+                <ui:VisualElement picking-mode="Ignore" class="sf-br sf-br--br" />
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--b1" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--b2" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--b3" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--t1" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--t2" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--l1" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--l2" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--l3" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--r1" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--r2" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-vig sf-vig--r3" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-hair sf-hair--t" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-hair sf-hair--b" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-corner sf-corner--tl" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-corner sf-corner--tr" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-corner sf-corner--bl" />
+            <ui:VisualElement picking-mode="Ignore" class="sf-corner sf-corner--br" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud" picking-mode="Ignore" class="layer hud">
+            <ui:Instance template="ScreenHeader" name="screen-header" picking-mode="Ignore">
+                <AttributeOverrides element-name="screen-eyebrow" text="MULTIPLAYER  /  STARFIGHTER  /  OPERATION BLACK TIDE" />
+                <AttributeOverrides element-name="screen-title" text="FLEET RANKED" />
+            </ui:Instance>
+            <ui:VisualElement class="sf-rk-dial-row">
+                <ui:VisualElement class="sf-rk-dial">
+                    <ui:Button name="mode-ranked" class="btn sf-rk-dial__seg sf-rk-dial__seg--left sf-rk-dial__seg--on">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                        <ui:Label text="RANKED" picking-mode="Ignore" class="tab__label" />
+                    </ui:Button>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-rk-dial__div" />
+                    <ui:Button name="mode-unranked" class="btn sf-rk-dial__seg sf-rk-dial__seg--right">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                        <ui:Label text="UNRANKED" picking-mode="Ignore" class="tab__label" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="sf-rk-body">
+                <ui:VisualElement picking-mode="Ignore" class="sf-rk-stage">
+                    <ui:VisualElement picking-mode="Ignore" class="sf-rk-topstrip">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-conn">
+                            <ui:VisualElement name="conn-dot" picking-mode="Ignore" class="sf-rk-conn__dot" />
+                            <ui:Label name="conn-region" text="EU-WEST" picking-mode="Ignore" class="sf-rk-conn__text" />
+                            <ui:Label name="queue-ping" text="34 MS" picking-mode="Ignore" class="sf-rk-conn__text sf-rk-conn__ping" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="grav">
+                            <ui:VisualElement picking-mode="Ignore" class="grav__ico" />
+                            <ui:Label text="LOW GRAVITY  0.05G" picking-mode="Ignore" class="grav__text" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-spacer" />
+                    <ui:VisualElement class="sf-rk-plate">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-plate__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-plate__text">
+                            <ui:Label text="ACTIVE STARFIGHTER" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                            <ui:Label name="plate-name" text="VANGUARD MK-IV" picking-mode="Ignore" class="sf-rk-plate__name" />
+                            <ui:Label name="plate-sub" text="INTERCEPTOR  /  0.05G TUNED" picking-mode="Ignore" class="sf-rk-plate__sub" />
+                        </ui:VisualElement>
+                        <ui:Button name="btn-loadout" class="btn btn-ghost accent-red">
+                            <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                            <ui:Label text="LOADOUT" picking-mode="Ignore" class="btn-ghost__label" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="queue-panel" class="sf-rk-panel">
+                    <ui:VisualElement picking-mode="Ignore" class="sf-rk-card sf-rk-tier--ace">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-top">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-emblem">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-emblem__outer" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-emblem__inner" />
+                                <ui:Label name="rank-roman" text="II" picking-mode="Ignore" class="sf-rk-emblem__roman" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-info">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-info__head">
+                                    <ui:Label text="PILOT RECORD" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                                    <ui:Label text="4V4  /  8:00" picking-mode="Ignore" class="tag" />
+                                </ui:VisualElement>
+                                <ui:Label name="rank-name" text="ACE II" picking-mode="Ignore" class="sf-rk-name" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-bar">
+                                    <ui:VisualElement name="rank-fill" picking-mode="Ignore" class="sf-rk-bar__fill" style="width: 72%;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-cr-row">
+                                    <ui:Label name="rank-cr" text="CR 1,842" picking-mode="Ignore" class="sf-rk-cr__txt" />
+                                    <ui:Label text="158 TO ACE I" picking-mode="Ignore" class="sf-rk-cr__txt sf-rk-cr__txt--accent" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="promo-box" picking-mode="Ignore" class="sf-promo sf-promo--hidden">
+                            <ui:Label text="PROMOTION SORTIE  /  BEST OF 3" picking-mode="Ignore" class="eyebrow" />
+                            <ui:VisualElement picking-mode="Ignore" class="sf-promo__row">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-promo__pips">
+                                    <ui:VisualElement picking-mode="Ignore" class="sf-ppip sf-ppip--win">
+                                        <ui:Label text="W" picking-mode="Ignore" class="sf-ppip__t" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="sf-ppip sf-ppip--loss">
+                                        <ui:Label text="L" picking-mode="Ignore" class="sf-ppip__t" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="sf-ppip" />
+                                </ui:VisualElement>
+                                <ui:Label text="WIN 1 MORE SORTIE TO REACH ACE I" picking-mode="Ignore" class="sf-promo__text" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-formwrap">
+                            <ui:Label text="LAST 10 SORTIES" picking-mode="Ignore" class="eyebrow" />
+                            <ui:VisualElement picking-mode="Ignore" class="sf-form">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--l" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--l" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-fdot sf-fdot--w" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-stats">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-stat">
+                                <ui:Label text="1.84" picking-mode="Ignore" class="sf-rk-stat__num" />
+                                <ui:Label text="K / D" picking-mode="Ignore" class="sf-rk-stat__lbl" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-stat">
+                                <ui:Label text="62" picking-mode="Ignore" class="sf-rk-stat__num" />
+                                <ui:Label text="OBJ / MIN" picking-mode="Ignore" class="sf-rk-stat__lbl" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-stat">
+                                <ui:Label text="38%" picking-mode="Ignore" class="sf-rk-stat__num" />
+                                <ui:Label text="ACCURACY" picking-mode="Ignore" class="sf-rk-stat__lbl" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-stat">
+                                <ui:Label text="W4" picking-mode="Ignore" class="sf-rk-stat__num sf-rk-stat__num--good" />
+                                <ui:Label text="STREAK" picking-mode="Ignore" class="sf-rk-stat__lbl" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="btn-open-campaign" class="btn sf-rk-strip sf-rk-strip--campaign">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-strip__head">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-strip__text">
+                                <ui:Label text="OPERATION BLACK TIDE  /  SECTOR 5 OF 8" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                                <ui:Label text="NEXT REWARD: PHASE TRAIL" picking-mode="Ignore" class="sf-rk-strip__title" />
+                            </ui:VisualElement>
+                            <ui:Label text="SECTORS" picking-mode="Ignore" class="tag tag--accent sf-rk-strip__tag" />
+                            <ui:VisualElement picking-mode="Ignore" class="chevron" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:VisualElement name="sf-st-idle" class="page sf-rk-stpage">
+                        <ui:VisualElement class="sf-rk-stpage__top">
+                            <ui:Button name="btn-open-modes" class="btn sf-rk-strip sf-rk-strip--mode">
+                                <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-strip__head">
+                                    <ui:VisualElement picking-mode="Ignore" class="sf-rk-strip__text">
+                                        <ui:Label text="MATCH CONFIGURATION" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                                        <ui:Label text="GAME MODES" picking-mode="Ignore" class="sf-rk-strip__title" />
+                                    </ui:VisualElement>
+                                    <ui:Label name="checked-modes-count" text="3 / 3" picking-mode="Ignore" class="tag tag--accent sf-rk-strip__tag" />
+                                    <ui:VisualElement picking-mode="Ignore" class="chevron" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="checked-modes-row" picking-mode="Ignore" class="sf-rk-chips">
+                                    <ui:Label name="chip-rmode-0" text="FREE-FOR-ALL" picking-mode="Ignore" class="sf-rk-mchip sf-rk-mchip--on" />
+                                    <ui:Label name="chip-rmode-1" text="TEAM DEATHMATCH" picking-mode="Ignore" class="sf-rk-mchip sf-rk-mchip--on" />
+                                    <ui:Label name="chip-rmode-2" text="DOMINATION" picking-mode="Ignore" class="sf-rk-mchip sf-rk-mchip--on" />
+                                </ui:VisualElement>
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="sf-rk-stpage__bottom">
+                            <ui:VisualElement name="queue-as" class="qa">
+                                <ui:Label text="QUEUE AS" picking-mode="Ignore" class="qa__lbl" />
+                                <ui:Button name="qa-solo" class="btn chip chip--active">
+                                    <ui:Label text="SOLO" picking-mode="Ignore" class="chip__label" />
+                                </ui:Button>
+                                <ui:Button name="qa-duo" class="btn chip">
+                                    <ui:Label text="DUO" picking-mode="Ignore" class="chip__label" />
+                                </ui:Button>
+                                <ui:Button name="qa-squad" class="btn chip">
+                                    <ui:Label text="SQUAD" picking-mode="Ignore" class="chip__label" />
+                                </ui:Button>
+                                <ui:Label text="GAP MAX 400" picking-mode="Ignore" class="qa__note" />
+                            </ui:VisualElement>
+                            <ui:Button name="btn-find" class="btn sf-rk-cta">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-cta__slash sf-rk-cta__slash--a" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-cta__slash sf-rk-cta__slash--b" />
+                                <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-cta__text">
+                                    <ui:Label name="go-eyebrow" text="RANKED  /  3 MODES  /  EST 00:42" picking-mode="Ignore" class="sf-rk-cta__eyebrow" />
+                                    <ui:Label text="SCRAMBLE" picking-mode="Ignore" class="sf-rk-cta__title" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-cta__arrow" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="sf-st-search" class="page page--hidden sf-rk-stpage">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-searchbox">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-searchbox__top">
+                                <ui:VisualElement name="scan-sweep" picking-mode="Ignore" class="sf-rk-spinner" />
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-searchbox__text">
+                                    <ui:Label text="SCANNING FOR PILOTS" picking-mode="Ignore" class="sf-rk-searchbox__title" />
+                                    <ui:Label name="queue-sub" text="EST 00:42  /  1,203 IN QUEUE  /  0.05G" picking-mode="Ignore" class="sf-rk-searchbox__sub" />
+                                </ui:VisualElement>
+                                <ui:Label name="queue-clock" text="00:23" picking-mode="Ignore" class="sf-rk-searchbox__clock" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-slots">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="A1" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="A2" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="A3" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--gap">
+                                    <ui:Label text="---" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="B1" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot">
+                                    <ui:Label text="---" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot">
+                                    <ui:Label text="---" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot">
+                                    <ui:Label text="---" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Button name="btn-cancel" class="btn btn-ghost accent-red">
+                                <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                                <ui:Label text="CANCEL SCRAMBLE" picking-mode="Ignore" class="btn-ghost__label" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="sf-st-found" class="page page--hidden sf-rk-stpage">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-foundbox">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-foundbox__row">
+                                <ui:VisualElement picking-mode="Ignore">
+                                    <ui:Label name="found-arena" text="DEBRIS FIELD  /  0.05G" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                                    <ui:Label text="SQUADRONS READY" picking-mode="Ignore" class="sf-rk-foundbox__title" />
+                                </ui:VisualElement>
+                                <ui:Label name="accept-count" text="08" picking-mode="Ignore" class="sf-rk-foundbox__count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-slots">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--ready">
+                                    <ui:Label text="A1" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--ready">
+                                    <ui:Label text="A2" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--ready">
+                                    <ui:Label text="A3" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--ready sf-rk-slot--gap">
+                                    <ui:Label text="A4" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--ready">
+                                    <ui:Label text="B1" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="B2" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="B3" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                                <ui:VisualElement picking-mode="Ignore" class="sf-rk-slot sf-rk-slot--in">
+                                    <ui:Label text="B4" picking-mode="Ignore" class="sf-rk-slot__lbl" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="sf-rk-foundbox__btns">
+                                <ui:Button name="btn-decline" class="btn btn-ghost accent-red">
+                                    <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                                    <ui:Label text="DECLINE" picking-mode="Ignore" class="btn-ghost__label" />
+                                </ui:Button>
+                                <ui:Button name="btn-accept" class="btn btn-cta accent-red">
+                                    <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                                    <ui:Label text="LAUNCH" picking-mode="Ignore" class="btn-cta__label" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="modes-overlay" class="sf-rk-overlay sf-rk-overlay--hidden">
+            <ui:VisualElement class="sf-rk-sheet sf-rk-sheet--modes">
+                <ui:VisualElement picking-mode="Ignore" class="sf-rk-sheet__head">
+                    <ui:VisualElement picking-mode="Ignore">
+                        <ui:Label text="FLEET RANKED  /  0.05G LOW GRAVITY  /  MULTI-QUEUE FILTER" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                        <ui:Label text="SELECT QUEUE MODES" picking-mode="Ignore" class="sf-rk-sheet__title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="spacer" />
+                    <ui:Button name="btn-select-all-modes" class="btn btn-ghost accent-red sf-rk-allbtn">
+                        <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                        <ui:Label text="ALL MODES" picking-mode="Ignore" class="btn-ghost__label" />
+                    </ui:Button>
+                    <ui:Label name="popup-modes-count" text="3 / 3 SELECTED" picking-mode="Ignore" class="tag tag--accent" />
+                    <ui:Button name="btn-close-modes" class="btn sf-rk-close">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-close__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-close__bar sf-rk-close__bar--b" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="sf-rk-modelist">
+                    <ui:Button name="rmode-0" class="btn sf-rk-modecard sf-rk-modecard--checked">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__box">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__tick" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__main">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__top">
+                                <ui:Label text="FREE-FOR-ALL" picking-mode="Ignore" class="sf-rk-modecard__title" />
+                                <ui:Label text="NO TEAMS" picking-mode="Ignore" class="tag tag--accent" />
+                            </ui:VisualElement>
+                            <ui:Label text="Every pilot for themselves in zero-atmosphere combat. Pure kill score—first pilot to 25 kills or highest score at time limit wins." picking-mode="Ignore" class="sf-rk-modecard__desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__specs">
+                            <ui:Label text="8 PILOTS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="25 KILLS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="8:00 LIMIT" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="rmode-1" class="btn sf-rk-modecard sf-rk-modecard--checked">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__box">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__tick" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__main">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__top">
+                                <ui:Label text="TEAM DEATHMATCH" picking-mode="Ignore" class="sf-rk-modecard__title" />
+                                <ui:Label text="4V4 SQUADS" picking-mode="Ignore" class="tag" />
+                            </ui:VisualElement>
+                            <ui:Label text="Coordinated 4v4 dogfights focused on eliminations. First squadron to 35 kills or highest team kill count when the clock runs out wins." picking-mode="Ignore" class="sf-rk-modecard__desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__specs">
+                            <ui:Label text="4V4 TEAMS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="35 KILLS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="8:00 LIMIT" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="rmode-2" class="btn sf-rk-modecard sf-rk-modecard--checked">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__box">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__tick" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__main">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__top">
+                                <ui:Label text="DOMINATION" picking-mode="Ignore" class="sf-rk-modecard__title" />
+                                <ui:Label text="4V4 OBJECTIVE" picking-mode="Ignore" class="tag" />
+                            </ui:VisualElement>
+                            <ui:Label text="Capture and hold orbital relay beacons across the sector. Holding more relays ticks up objective score faster toward victory." picking-mode="Ignore" class="sf-rk-modecard__desc" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-modecard__specs">
+                            <ui:Label text="4V4 TEAMS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="3 RELAYS" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                            <ui:Label text="10:00 LIMIT" picking-mode="Ignore" class="sf-rk-modecard__spec" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="campaign-overlay" class="sf-rk-overlay sf-rk-overlay--hidden">
+            <ui:VisualElement class="sf-rk-sheet">
+                <ui:VisualElement picking-mode="Ignore" class="sf-rk-sheet__head">
+                    <ui:VisualElement picking-mode="Ignore">
+                        <ui:Label text="SEASON CAMPAIGN  /  ENDS IN 12D" picking-mode="Ignore" class="eyebrow eyebrow--accent" />
+                        <ui:Label text="OPERATION BLACK TIDE" picking-mode="Ignore" class="sf-rk-sheet__title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="spacer" />
+                    <ui:Label text="SECTOR 5 / 8" picking-mode="Ignore" class="tag tag--accent" />
+                    <ui:Button name="btn-close-campaign" class="btn sf-rk-close">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-close__bar" />
+                        <ui:VisualElement picking-mode="Ignore" class="sf-rk-close__bar sf-rk-close__bar--b" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="sf-camp__row">
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec sf-sec--done">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 100%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S1" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec sf-sec--done">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 100%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S2" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec sf-sec--done">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 100%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S3" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label text="CRATE" picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec sf-sec--done">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 100%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S4" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec sf-sec--now">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 50%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S5" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label text="TRAIL" picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 0%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S6" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 0%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S7" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="sf-sec">
+                        <ui:VisualElement picking-mode="Ignore" class="sf-sec__track">
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__line">
+                                <ui:VisualElement picking-mode="Ignore" class="sf-sec__fill" style="width: 0%;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore" class="sf-sec__node" />
+                        </ui:VisualElement>
+                        <ui:Label text="S8" picking-mode="Ignore" class="sf-sec__lbl" />
+                        <ui:Label text="GRAND" picking-mode="Ignore" class="sf-sec__rw" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
