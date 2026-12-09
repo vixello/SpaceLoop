@@ -27,24 +27,24 @@
         <ui:VisualElement name="dd-catcher" class="layer dd-catcher dd--hidden" />
         <ui:VisualElement name="hud" picking-mode="Ignore" class="layer hud">
             <ui:VisualElement picking-mode="Ignore" class="top-bar">
-<ui:Button name="btn-profile" class="btn profile accent-cyan">
-    <ui:VisualElement picking-mode="Ignore" class="sheen" />
-    <ui:VisualElement picking-mode="Ignore" class="avatar">
-        <ui:VisualElement name="avatar-image" picking-mode="Ignore" class="avatar__img" />
-        <ui:VisualElement picking-mode="Ignore" class="avatar__lvl">
-            <ui:Label name="player-level" text="27" picking-mode="Ignore" class="avatar__lvl-text" />
-        </ui:VisualElement>
-    </ui:VisualElement>
-    <ui:VisualElement picking-mode="Ignore" class="profile__info">
-        <ui:VisualElement picking-mode="Ignore" class="profile__row">
-            <ui:Label name="player-name" text="NOVA_RUNNER" picking-mode="Ignore" class="profile__name" />
-            <ui:Label text="PLATINUM II" picking-mode="Ignore" class="profile__title" />
-        </ui:VisualElement>
-        <ui:VisualElement picking-mode="Ignore" class="profile__xp">
-            <ui:VisualElement name="xp-fill" picking-mode="Ignore" class="profile__xp-fill" style="width: 62%;" />
-        </ui:VisualElement>
-    </ui:VisualElement>
-</ui:Button>
+            <ui:Button name="btn-profile" class="btn profile accent-cyan">
+                <ui:VisualElement picking-mode="Ignore" class="sheen" />
+                <ui:VisualElement picking-mode="Ignore" class="avatar">
+                    <ui:VisualElement name="avatar-image" picking-mode="Ignore" class="avatar__img" />
+                    <ui:VisualElement picking-mode="Ignore" class="avatar__lvl">
+                        <ui:Label name="player-level" text="27" picking-mode="Ignore" class="avatar__lvl-text" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" class="profile__info">
+                    <ui:VisualElement picking-mode="Ignore" class="profile__row">
+                        <ui:Label name="player-name" text="NOVA_RUNNER" picking-mode="Ignore" class="profile__name" />
+                        <ui:Label text="PLATINUM II" picking-mode="Ignore" class="profile__title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="profile__xp">
+                        <ui:VisualElement name="xp-fill" picking-mode="Ignore" class="profile__xp-fill" style="width: 62%;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:Button>
                 <ui:VisualElement picking-mode="Ignore" class="top-right">
                     <ui:Instance template="Currencies" picking-mode="Ignore" />
                     <ui:Button name="btn-mail" class="btn mailbtn accent-amber">
