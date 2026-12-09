@@ -1,3 +1,4 @@
+using Assets.Scripts.Core;
 using System;
 using System.Linq; // Wymagane dla ToArray() na kolekcjach UI Toolkit
 using UnityEngine;
@@ -5,8 +6,8 @@ using UnityEngine.UIElements;
 
 namespace Assets.Scripts.UI
 {
-   // [RequireComponent(typeof(UIDocument))]
-   // [RequireComponent(typeof(ShooterMinigameController))]
+    // [RequireComponent(typeof(UIDocument))]
+    // [RequireComponent(typeof(ShooterMinigameController))]
     public class LoginController : UIController
     {
         [Header("Tachometer Animation Settings")]
@@ -52,13 +53,15 @@ namespace Assets.Scripts.UI
         private bool _isAuthenticating = false;
 
         // Events
-        public event Action OnMinigameRequested;
-        public event Action<string> OnGoogleSignInRequested;
-        public event Action OnGuestSignInRequested;
-        public event Action OnContinueRequested;
+        private event Action OnMinigameRequested;
+        private event Action<string> OnGoogleSignInRequested;
+        private event Action OnGuestSignInRequested;
+        private event Action OnContinueRequested;
 
         private ShooterMinigameController _minigameController;
-        
+
+        private EventBinding<LoginSucceded> _loginSuccededBinding;
+
         public override void OnShow()
         {
             if (_root == null) return;
@@ -72,6 +75,15 @@ namespace Assets.Scripts.UI
                 OnMinigameRequested += _minigameController.ShowMinigame;
             }
             SetInitialState();
+
+            _loginSuccededBinding = new EventBinding<LoginSucceded>(OnLoginSucceded);
+            EventBus<LoginSucceded>.Register(_loginSuccededBinding);
+        }
+
+        private void OnLoginSucceded(LoginSucceded succeded)
+        {
+            _isAuthenticating = false;
+            EndAuthenticationLoading();
         }
 
         public override void OnHide()
@@ -80,7 +92,9 @@ namespace Assets.Scripts.UI
             if (_minigameController != null)
             {
                 OnMinigameRequested -= _minigameController.ShowMinigame;
-            }        
+            }
+
+            EventBus<LoginSucceded>.Deregister(_loginSuccededBinding);
         }
 
         public override void Tick()
@@ -88,7 +102,7 @@ namespace Assets.Scripts.UI
             if (Mathf.Abs(_currentNeedleAngle - _targetNeedleAngle) > 0.1f)
             {
                 _currentNeedleAngle = Mathf.Lerp(_currentNeedleAngle, _targetNeedleAngle, Time.deltaTime * tachAnimationSpeed);
-                
+
                 if (_tachNeedle != null)
                 {
                     _tachNeedle.style.rotate = new Rotate(new Angle(_currentNeedleAngle, AngleUnit.Degree));
@@ -227,12 +241,21 @@ namespace Assets.Scripts.UI
         private void HandleGoogleSignIn()
         {
             StartAuthenticating();
+            EventBus<LoginEvent>.Raise(new LoginEvent
+            {
+                LoginType = LoginType.GoogleId
+            });
+
             OnGoogleSignInRequested?.Invoke("google_id_token");
         }
 
         private void HandleGuestSignIn()
         {
             StartAuthenticating();
+            EventBus<LoginEvent>.Raise(new LoginEvent
+            {
+                LoginType = LoginType.DeviceId
+            });
             OnGuestSignInRequested?.Invoke();
         }
 
@@ -247,6 +270,11 @@ namespace Assets.Scripts.UI
             _isAuthenticating = true;
             if (_overlaySigning != null) _overlaySigning.RemoveFromClassList("hidden");
             SetNeedleAngle(70f);
+        }
+
+        private void EndAuthenticationLoading()
+        {
+            if (_overlaySigning != null) _overlaySigning.AddToClassList("hidden");
         }
 
         public void CancelAuthentication()
